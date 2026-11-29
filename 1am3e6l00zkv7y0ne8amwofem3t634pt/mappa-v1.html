@@ -228,6 +228,45 @@ footer .contenitore{padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (max-width:999px){#dettagli .griglia{display:flex;flex-direction:column}#dettagli .griglia>*{width:auto;min-width:0}body{padding-bottom:0}}
 #dettagli .gruppo-spostato{margin:8px 0}
 .semplice-nascosto{display:none !important}
+/* passo 19 */
+.scheda72 .pa19,.scheda72 .dove19{margin:8px 0;font-size:1rem;line-height:1.4}
+.scheda72 .pa19{border-left:4px solid var(--accento);padding:2px 8px}
+.scheda72 .cr19{margin:4px 0;font-size:.8rem;color:var(--tenue)}
+.bl72 .pm19{display:block;font-size:.85rem;color:var(--tenue)}
+.scheda-semplice .msg19{border-left:4px solid #c98a00;background:var(--avviso-fondo);padding:8px;border-radius:4px;margin:8px 0}
+#btn-approf-punto{margin-top:6px}
+.come19{margin:8px 0}.come19>summary{font-weight:700;cursor:pointer}
+#reggio19{font-size:.9rem;margin:6px 0 0;line-height:1.4}
+#semplice-mappa-aria .stz19{pointer-events:none}
+
+/* 19.4 zoom sull'area */
+.cattura19{position:absolute;inset:0;z-index:30;cursor:crosshair;touch-action:none;background:rgba(240,165,0,.06);outline:3px dashed #f0a500;outline-offset:-3px}
+.area19{position:absolute;z-index:25;border:3px dashed #f0a500;background:rgba(240,165,0,.10);pointer-events:none;box-sizing:border-box}
+.area19 .man19{position:absolute;width:44px;height:44px;min-height:44px !important;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid #1c2530;background:#fff;pointer-events:auto;cursor:move;touch-action:none;padding:0;font-size:0}
+.area19 .man19:focus-visible{outline:3px solid #1f4e79;outline-offset:2px}
+.area19 .man19::after{content:'';position:absolute;inset:14px;background:#f0a500;border-radius:50%}
+.area19 .man19.ang19{cursor:nwse-resize}
+.area19 .man19.ang19.ne19,.area19 .man19.ang19.so19{cursor:nesw-resize}
+#rett19-sposta{left:50%;top:50%}
+.rett-area{display:none !important}
+#zoom19{margin:12px 0;border:1px solid var(--linea);border-radius:12px;padding:10px;background:var(--carta)}
+#zoom19 h3{margin:0 0 6px;font-size:1.05rem}
+#zoom19 .com19{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+#zoom19 .com19 button{font:inherit;min-height:44px;padding:6px 14px;border:2px solid var(--accento);border-radius:10px;background:var(--carta);color:var(--accento);font-weight:700;cursor:pointer}
+#zoom19 .com19 button[aria-pressed="true"]{background:var(--accento);color:#fff}
+#zoom19 .com19 button:disabled{opacity:.5;cursor:default}
+#zoom19 .vp19{position:relative;overflow:hidden;background:#dfe3e0;border:1px solid var(--linea);border-radius:8px;margin:6px 0}
+#zoom19 .vp19 img{position:absolute;display:block;max-width:none;user-select:none;-webkit-user-drag:none}
+#zoom19 .vp19 img.ov19{image-rendering:pixelated;pointer-events:none}
+#zoom19 .nota19{font-size:.85rem;color:var(--tenue);margin:4px 0;line-height:1.4}
+
+/* 19.5 dettaglio fine */
+#fine19-box{margin:8px 0}
+#fine19-btn{font:inherit;font-weight:700;min-height:44px;padding:8px 14px;border:2px solid #8a4b00;border-radius:10px;background:var(--carta);color:#8a4b00;cursor:pointer}
+#fine19-btn[aria-pressed="true"]{background:#8a4b00;color:#fff}
+#fine19-avviso{border-left:6px solid #c98a00;background:var(--avviso-fondo);padding:8px 10px;border-radius:4px;margin:8px 0;font-size:.95rem;line-height:1.4}
+#fine19-pixel{margin:6px 0;font-size:.95rem;line-height:1.4}
+
 .scala72{margin:6px 0}.scala72 .scala-barra{height:16px;border-radius:3px;border:1px solid var(--linea)}
 .tacche72{position:relative;height:20px;font-size:.8rem;color:var(--tenue);margin-top:2px}.tacche72 span{position:absolute;transform:translateX(-50%);top:0;white-space:nowrap}
 .tacche72 span:first-child{transform:none}.tacche72 span:last-child{transform:translateX(-100%)}
@@ -237,16 +276,13 @@ footer .contenitore{padding-bottom:env(safe-area-inset-bottom,0px)}
 .bl72 .n72{display:block;font-size:1.9rem;font-weight:800;line-height:1.15}.bl72 .t72{display:block;font-size:.8rem;color:var(--tenue);overflow-wrap:anywhere}
 .bl72 .caldo72{color:#b3261e}.bl72 .freddo72{color:#1f56a8}
 .vic72{margin:6px 0;padding:0;list-style:none}.vic72 li{border-top:1px solid var(--linea);padding:6px 0;font-size:.92rem;overflow-wrap:anywhere}
-#reggio72{margin:12px 0}#reggio72 svg{display:block;width:100%;height:auto}
-#reggio72 .elenco72{margin:6px 0;padding:0;list-style:none}#reggio72 .elenco72 li{border-top:1px solid var(--linea);padding:6px 0;font-size:.92rem;overflow-wrap:anywhere}
-#reggio72 .tenue72{font-size:.85rem;color:var(--tenue);margin:4px 0}
 @media (max-width:480px){.bl72{gap:6px}.bl72>div{padding:6px}.bl72 .n72{font-size:1.6rem}}
 
 .scelta-tipo{display:flex;gap:8px;margin:14px 0 6px}
 .scelta-tipo button{flex:1 1 0;font:inherit;font-size:1.05rem;font-weight:700;min-height:52px;border:2px solid var(--accento);border-radius:12px;background:var(--carta);color:var(--accento);cursor:pointer;padding:6px 10px;line-height:1.2}
 .scelta-tipo button[aria-pressed="true"]{background:var(--accento);color:#fff}
 .scelta-tipo small{display:block;font-size:.78rem;font-weight:400}
-#semplice.tipo-aria #semplice-mappa-reggio,#semplice.tipo-aria #semplice-mappa-provincia,#semplice.tipo-aria .scelta-luogo,#semplice.tipo-aria .area-comandi,#semplice.tipo-aria #area-aiuto,#semplice.tipo-aria #area-semplice{display:none !important}
+#semplice.tipo-aria #semplice-mappa-reggio,#semplice.tipo-aria #semplice-mappa-provincia,#semplice.tipo-aria #area-semplice,#semplice.tipo-aria #area-aiuto,#semplice.tipo-aria #area-semplice{display:none !important}
 #semplice.tipo-suolo #semplice-mappa-aria{display:none !important}
 #aria-etichetta{font-weight:700;margin:8px 0 6px;font-size:1rem;line-height:1.35}
 #aria-mappa{display:block;width:100%;height:100%}
@@ -2395,7 +2431,7 @@ var S61 = {};
   dx.appendChild(gs);
   var SC = nuovo('section', {'class':'scheda-semplice ordine-3', id:'scheda-semplice', 'aria-labelledby':'tit-scheda-semplice', 'aria-live':'polite'},
     '<h3 id="tit-scheda-semplice">Il punto che hai toccato</h3><div id="scheda-semplice-testo"><p>Tocca un punto della mappa: qui leggi dove sei e quanto è caldo il suolo.</p></div>' +
-    '<button type="button" class="bottone-approf" id="btn-approf-punto" hidden>Clicca qui se vuoi l\'approfondimento</button>' +
+    '<button type="button" class="bottone-approf" id="btn-approf-punto" hidden>Spiegazione avanzata</button>' +
     '<div class="area-intorno" id="area-intorno" role="group" aria-labelledby="area-intorno-tit" hidden><p id="area-intorno-tit">Area intorno a questo punto:</p><div>' +
     '<button type="button" data-m="300">300 m</button><button type="button" data-m="1000">1 km</button><button type="button" data-m="3000">3 km</button></div></div>' +
     '<p class="attribuzione-luoghi" id="attribuzione-luoghi" hidden></p>');
@@ -2681,10 +2717,11 @@ var S61 = {};
         if (ci.incerto && q.tipo !== 'verificato') h.push('<p class="riga-incerta">Attenzione: il valore di quest\'anno in ' + (NOMI_FASCE[ci.f] === 'Po' ? 'zona Po' : NOMI_FASCE[ci.f]) + ' è incerto. Il suolo non va d\'accordo con l\'aria e la causa non è confermata.</p>');
       }
     }
-    ULTIMO = {v:v, q:q, r:r, cmp:cmp, ll:ll, ip:ip};
-    var html = h.join('');
+    ULTIMO = {v:v, q:q, r:r, cmp:cmp, ll:ll, ip:ip, avanz:h.slice(1).join('')};
+    SMART19.rifai = aggiornaScheda;
+    var html = (annoSenzaSuolo(v) || (q && !q.attesa && !q.fuori)) ? SMART19.suolo(v, q, r, h, SP) : h.join('');
     if (box.innerHTML !== html) box.innerHTML = html;
-    bt.hidden = false; $('area-intorno').hidden = false;
+    bt.hidden = false; bt.textContent = 'Spiegazione avanzata'; $('area-intorno').hidden = false;
     if (APERTA === 'punto') riempiApprofPunto();
   }
 
@@ -2731,10 +2768,11 @@ var S61 = {};
     return '<table><tbody>' + t.map(function(x){ return '<tr><th scope="row">' + esc(x[0]) + '</th><td>' + esc(x[1]) + '</td></tr>'; }).join('') + '</tbody></table>';
   }
   function riempiApprofPunto(){
+    if (window.ARIA69 && ARIA69.attivo()) { $('approf-tit').textContent = 'Spiegazione avanzata: il punto che hai toccato'; $('approf-corpo').innerHTML = ARIA69.avanzata(); return; }
     var U = ULTIMO, h = '';
     if (!U.v) { $('approf-corpo').innerHTML = '<p>Tocca prima un punto della mappa.</p>'; return; }
-    $('approf-tit').textContent = 'Approfondimento: il punto che hai toccato';
-    h += '<h3>Dove</h3>' + righeDove(U.r, U.ll);
+    $('approf-tit').textContent = 'Spiegazione avanzata: il punto che hai toccato';
+    h += (U.avanz ? '<h3>Spiegazione</h3>' + U.avanz : '') + '<h3>Dove</h3>' + righeDove(U.r, U.ll);
     h += '<h3>Valore nella mappa</h3>';
     if (SP.tipo === 'reggio') h += '<p class="provenienza">' + esc($('det-stato').textContent) + '</p>' + $('pannello-punto').innerHTML;
     else { var vl = vistaLettura(U.v); h += '<p class="provenienza">' + esc(testoProv(vl, cellaProv(vl, SP.i, SP.j))) + '</p>'; }
@@ -3338,7 +3376,7 @@ function avvia69(){
   };
   notaAnni = function(v){
     if (A69.tipo !== 'aria') return notaOrig(v);
-    return 'La barra del tempo va dal 2003 al 2026. Dal 2006 ci sono le centraline ARPAE; prima non ci sono, e i valori vengono da Eraclito 91 corretto per la quota (segno a righe). Il 2026 è provvisorio: l\'anno non è finito.';
+    return 'Dal 2006 ci sono le centraline ARPAE. 2003-2005: valori da Eraclito 91 (segno a righe). Il 2026 è provvisorio.';
   };
   segnoAria = function(id, v, r){
     if (A69.tipo !== 'aria') return segnoOrig(id, v, r);
@@ -3594,7 +3632,7 @@ function carta69(){
 // ===== fine report 69 =====
 
 
-// ===== passo 17: palette V2 assoluta, scheda C, prima contro adesso, picchi, vista Reggio (prova_passo17_v1.py) =====
+// ===== passo 17: palette V2 assoluta, scheda C, prima contro adesso, picchi (prova_passo17_v1.py; la vista Reggio e' stata tolta nel passo 19) =====
 var LUT72 = ["#1b1464", "#1b1464", "#1b1464", "#1b1464", "#1b1464", "#1b1464", "#1b1464", "#1b1464", "#1b1464", "#1b1464", "#1b1464", "#1b1464", "#1b1464", "#1b1464", "#1b1464", "#1c1769", "#1d1b6f", "#1f1e74", "#202279", "#21257f", "#222884", "#232c8a", "#242f8f", "#253395", "#26369a", "#2739a0", "#283da6", "#2940ac", "#2944b1", "#2a47b7", "#2b4bbd", "#3154c1", "#375ec5", "#3c67c9", "#4070ce", "#447ad2", "#4883d6", "#4b8dda", "#4e96de", "#559ee0", "#60a3e1", "#6aa9e2", "#73aee3", "#7cb4e4", "#84bae5", "#8cbfe6", "#94c5e7", "#9ccbe8", "#f2e194", "#f3e08c", "#f4df83", "#f5de7b", "#f6dd72", "#f7db65", "#f7da58", "#f7d84a", "#f8cf44", "#f8c73d", "#f9be36", "#f9b530", "#f9ac29", "#f8a324", "#f79823", "#f68d21", "#f48220", "#f2761e", "#f06a1d", "#ee651d", "#ec611d", "#ea5c1e", "#e8571e", "#e6521e", "#e44d1e", "#e2471e", "#e0411e", "#dd3b1e", "#db351e", "#d92e1e", "#d7261e", "#d32422", "#ce2225", "#c92028", "#c51e2b", "#c01c2e", "#bc1b31", "#b71934", "#b31736", "#ae1539", "#aa133b", "#a4123b", "#9d1139", "#961037", "#8f0f35", "#890e33", "#820d31", "#7b0c2f", "#750b2d", "#6e0a2b", "#670a28", "#600925", "#590921", "#52081e", "#4b071b", "#440717", "#3d0614", "#3d0614", "#3d0614", "#3d0614", "#3d0614", "#3d0614", "#3d0614", "#3d0614", "#3d0614"], LUTRGB72 = LUT72.map(hex2rgb), ERR_PICCHI72 = {"tx": {"inverno": {"rmse": 1.56, "p90_abs": 2.46}, "primavera": {"rmse": 0.96, "p90_abs": 1.54}, "estate": {"rmse": 0.98, "p90_abs": 1.54}, "autunno": {"rmse": 1.1, "p90_abs": 1.82}, "tutte": {"n": 4108, "bias": 0.05, "rmse": 1.17, "mae": 0.86, "p90_abs": 1.84}}};
 var STAGIONI72 = ["inverno", "primavera", "estate", "autunno"];
 // colore: scala assoluta unica, da -5 a 40 °C, uguale per aria e suolo, stagioni e anni; l'argomento dei limiti si ignora
@@ -3634,7 +3672,7 @@ scala = function(pal, a, m, b){ return pal === PAL ? scala72() : scalaO72(pal, a
 })();
 // ---------- picchi (dati per stagione, caricati solo quando servono)
 var P72 = {S:{}, caricando:{}};
-window.datiAriaP = function(s, d){ P72.S[s] = {anni0:d.anni0, est:u8_69(d.est), mis:d.mis}; if (A69.tipo === 'aria') { carta69(); reggio72(); } };
+window.datiAriaP = function(s, d){ P72.S[s] = {anni0:d.anni0, est:u8_69(d.est), mis:d.mis}; if (A69.tipo === 'aria') { carta69(); } };
 function caricaP72(s){ if (P72.S[s] || P72.caricando[s]) return; P72.caricando[s] = 1; caricaScript('aria/picchi_' + s + '.js'); }
 var MESI72 = ['', 'gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
 function giorno72(md, s, anno){ var m = Number(md.substr(0, 2)), g = Number(md.substr(2, 2)); return g + ' ' + MESI72[m] + (s === 'inverno' ? ' ' + (m === 12 ? anno - 1 : anno) : ''); }
@@ -3740,73 +3778,478 @@ carta69 = function(){
   var bt = g69('btn-approf-punto'); if (bt) bt.hidden = true;
   var ai = g69('area-intorno'); if (ai) ai.hidden = true;
 };
-// ---------- vista Reggio per l'aria: 816 celle intorno alla centralina urbana, centraline con il valore misurato, serie storica
-var REG72 = {i0:40, j0:61, ri:12, rj:17, on:false};
-function reggioCreato72(){
-  if (g69('reggio72')) return;
-  var c = document.createElement('section'); c.id = 'reggio72'; c.className = 'ordine-4'; c.setAttribute('aria-labelledby', 'tit-reggio72');
-  var lg = g69('aria-legenda'); lg.parentNode.insertBefore(c, lg);
-}
-function reggio72(){
-  if (A69.tipo !== 'aria' || !A69.pronta) return;
-  reggioCreato72();
-  var c = g69('reggio72'), s = stato.stagione, anno = stato.anno;
-  if (!(anno !== null || REG72.on)) { c.innerHTML = '<h3 id="tit-reggio72">Reggio, l\'aria in dettaglio</h3><p>Mappa delle celle intorno a Reggio, centraline e serie storica. Servono altri dati (circa 0,5 MB).</p><button type="button" id="reggio72-btn" class="bottone">Mostra Reggio in dettaglio</button>'; g69('reggio72-btn').addEventListener('click', function(){ REG72.on = true; reggio72(); }); return; }
-  caricaP72(s); if (!A69.A[s]) { carica69('a', s); }
-  if (!servono69(s, anno) || !A69.A[s]) { c.innerHTML = '<h3 id="tit-reggio72">Reggio, l\'aria in dettaglio</h3><p>Sto caricando i dati…</p>'; return; }
-  var i0 = REG72.i0, j0 = REG72.j0, W = (2 * REG72.rj + 2) * PR, H = 2 * REG72.ri + 2, sv_ = [], n = 0, vmin = 99, vmax = -99;
-  var kc = A69.kOf[i0 * PW + j0];
-  sv_.push('<svg viewBox="0 0 ' + W.toFixed(2) + ' ' + H + '" role="img" aria-label="Mappa di Reggio per l\'aria: celle da circa 1 km e centraline"><defs><pattern id="nd72b" width="0.3" height="0.3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="0.3" height="0.3" fill="#fff"/><rect width="0.07" height="0.3" fill="#6b6b6b"/></pattern></defs>');
-  for (var a = -REG72.ri; a < REG72.ri; a++) for (var b = -REG72.rj; b < REG72.rj; b++) {
-    var ii = i0 + a, jj = j0 + b, k = A69.kOf[ii * PW + jj], vv = k >= 0 ? valori69(s, anno, k) : null, fill;
-    if (vv) { var tm = (vv[0] + vv[1]) / 2; fill = colCss72(coloreDet(tm)); n++; vmin = Math.min(vmin, tm); vmax = Math.max(vmax, tm); } else fill = 'url(#nd72b)';
-    sv_.push('<rect x="' + ((b + REG72.rj) * PR).toFixed(3) + '" y="' + (a + REG72.ri) + '" width="' + PR + '" height="1" fill="' + fill + '" stroke="#fff" stroke-width="0.03"/>');
-  }
-  sv_.push('<rect x="' + (REG72.rj * PR).toFixed(3) + '" y="' + REG72.ri + '" width="' + PR + '" height="1" fill="none" stroke="#1c2530" stroke-width="0.12"/>');
-  // centraline dentro la finestra, con il valore misurato della stagione e dell'anno scelti
-  var P = P72.S[s], elenco = [], lat0 = PG.lat_angolo_alto_sinistra, lon0 = PG.lon_angolo_alto_sinistra, pg = PG.passo_gradi;
-  A69.stz.forEach(function(z, q){
-    var ri = (lat0 - z.lat) / pg - i0, rj = (z.lon - lon0) / pg - j0;
-    if (ri < -REG72.ri || ri > REG72.ri || rj < -REG72.rj || rj > REG72.rj) return;
-    var m = null; if (P && anno !== null) P.mis.forEach(function(r){ if (r[0] === q && r[1] === anno) m = r[6]; });
-    var cx = (rj + REG72.rj) * PR, cy = ri + REG72.ri; elenco.push({z:z, m:m, d:distKm69(centro69(i0, j0)[0], centro69(i0, j0)[1], z.lat, z.lon)});
-    sv_.push('<circle cx="' + cx.toFixed(2) + '" cy="' + cy.toFixed(2) + '" r="1.25" fill="' + (m !== null ? colCss72(coloreDet(m)) : '#fff') + '" stroke="#1c2530" stroke-width="0.12"/><text x="' + cx.toFixed(2) + '" y="' + (cy + 0.32).toFixed(2) + '" text-anchor="middle" font-size="0.9" font-weight="800" fill="#1c2530">' + (m !== null ? n1_69(m) : '–') + '</text>');
-  });
-  sv_.push('<text x="' + (W / 2).toFixed(2) + '" y="' + (REG72.ri + 3.1) + '" text-anchor="middle" font-size="1.1" font-weight="700" fill="#1c2530" stroke="#fff" stroke-width="0.25" paint-order="stroke">Reggio</text></svg>');
-  var spread = vmax - vmin, eM = errore69(s, anno, 'pianura', 'media');
-  var li = elenco.sort(function(x, y){ return x.d - y.d; }).map(function(x){ return '<li>«' + esc(x.z.nome) + '» (' + esc(x.z.rete) + '), quota ' + x.z.z + ' m, a ' + distTesto69(x.d) + ': ' + (x.m !== null ? '<strong>' + n1_69(x.m) + ' °C</strong> misurati' : 'nessun dato in questa stagione') + '</li>'; }).join('');
-  // serie storica della cella di Reggio
-  var an = [], val = []; for (var y = 2003; y <= 2025; y++) { var q2 = valori69(s, y, kc); if (q2) { an.push(y); val.push((q2[0] + q2[1]) / 2); } }
-  var urb = null; A69.stz.forEach(function(z, q){ if (z.rete === 'urbane' && /Reggio/.test(z.nome)) urb = q; });
-  var ptsU = []; if (P && urb !== null) P.mis.forEach(function(r){ if (r[0] === urb && r[6] !== null) ptsU.push([r[1], r[6]]); });
-  var lo = Math.min.apply(null, val.concat(ptsU.map(function(p){ return p[1]; }))) - 1.5, hi = Math.max.apply(null, val.concat(ptsU.map(function(p){ return p[1]; }))) + 1.5;
-  lo = Math.floor(lo); hi = Math.ceil(hi);
-  var x0 = 34, x1 = 378, y0 = 14, y1 = 160;
-  function X(a){ return x0 + (a - 2003) / (2025 - 2003) * (x1 - x0); } function Y(t){ return y1 - (t - lo) / (hi - lo) * (y1 - y0); }
-  var g = ['<svg viewBox="0 0 400 200" role="img" aria-label="Serie storica della media della stagione nella cella di Reggio, dal 2003 al 2025">'];
-  var pas = (hi - lo) > 8 ? 2 : 1; for (var t = lo; t <= hi; t += pas) g.push('<line x1="' + x0 + '" x2="' + x1 + '" y1="' + Y(t) + '" y2="' + Y(t) + '" stroke="#e4e4de"/><text x="' + (x0 - 4) + '" y="' + (Y(t) + 4) + '" text-anchor="end" font-size="11" fill="#5b6672">' + t + '</text>');
-  g.push('<polygon points="' + an.map(function(a, q){ return X(a) + ',' + Y(val[q] + errore69(s, a, 'pianura', 'media')); }).join(' ') + ' ' + an.map(function(a, q){ return X(a) + ',' + Y(val[q] - errore69(s, a, 'pianura', 'media')); }).reverse().join(' ') + '" fill="#f2a22a" opacity="0.28"/>');
-  g.push('<polyline points="' + an.map(function(a, q){ return X(a) + ',' + Y(val[q]); }).join(' ') + '" fill="none" stroke="#c25a00" stroke-width="2.5"/>');
-  g.push('<line x1="' + X(2003) + '" x2="' + X(2005.5) + '" y1="' + (y1 + 8) + '" y2="' + (y1 + 8) + '" stroke="#5b6672" stroke-dasharray="4 3"/><text x="' + X(2003) + '" y="' + (y1 + 21) + '" font-size="10" fill="#5b6672">altro metodo</text>');
-  ptsU.forEach(function(p){ g.push('<circle cx="' + X(p[0]) + '" cy="' + Y(p[1]) + '" r="4" fill="#1c2530"/>'); });
-  [2003, 2010, 2015, 2020, 2025].forEach(function(a){ g.push('<text x="' + X(a) + '" y="196" text-anchor="middle" font-size="11" fill="#5b6672">' + a + '</text>'); }); g.push('</svg>');
-  var testa = '<h3 id="tit-reggio72">Reggio, l\'aria in dettaglio</h3><p class="tenue72">' + (anno === null ? 'Media 2006-2025' : esc(quando69(s, anno))) + '. Celle da circa 1 km (per l\'aria non c\'è un dettaglio più fine). Cerchi = centraline, con il numero misurato.</p>';
-  c.innerHTML = testa + sv_.join('') + '<p>Fra le celle intorno a Reggio ' + (anno === null ? 'la media' : 'in questa stagione') + ' varia da ' + n1_69(vmin) + ' a ' + n1_69(vmax) + ' °C: ' + num(Math.round(spread * 10) / 10, 1) + ' °C di differenza, ' + (spread <= 2 * eM ? 'circa quanto' : 'più di') + ' l\'errore (± ' + n1_69(eM) + ' °C).</p>' +
-    '<p><strong>Centraline ARPAE nella zona</strong></p><ul class="elenco72">' + li + '</ul><p><strong>Media della stagione, anno per anno (cella di Reggio)</strong></p>' + g.join('') +
-    '<p class="tenue72">Linea: stima, con la fascia dell\'errore. Punti neri: media misurata dalla centralina urbana. 2003-2005 senza centraline: altro metodo.</p>';
-}
-// il disegno della mappa dell'aria aggiorna anche la vista di Reggio
-(function(){ var d0 = disegna69; disegna69 = function(){ d0(); reggio72(); }; })();
 // la frase sulle stagioni, sotto la mappa in entrambe le modalita'
 (function(){
   var o = imposta69;
   imposta69 = function(tipo, inizio){
     o(tipo, inizio);
     var e = g69('semplice-onesta');
-    if (e && !g69('stagioni72')) { var p = document.createElement('p'); p.id = 'stagioni72'; p.className = 'onesta ordine-6'; p.textContent = 'Le stagioni sono quelle del meteo. Inverno: da dicembre a febbraio (il dicembre è quello dell\'anno prima). Primavera: da marzo a maggio. Estate: da giugno ad agosto. Autunno: da settembre a novembre. Non sono le stagioni astronomiche, che iniziano il 21 giugno e il 21 settembre.'; e.insertAdjacentElement('beforebegin', p); }
+    if (e && !g69('stagioni72')) { var p = document.createElement('p'); p.id = 'stagioni72'; p.className = 'onesta ordine-6'; p.textContent = 'Stagioni del meteo. Inverno: da dicembre a febbraio. Primavera: da marzo a maggio. Estate: da giugno ad agosto. Autunno: da settembre a novembre.'; e.insertAdjacentElement('beforebegin', p); }
   };
 })();
 // ===== fine passo 17 =====
+
+
+// ===== passo 19: Reggio/Provincia per l'aria, scheda smart, testi corti (prova_passo19_v1.py) =====
+var A19 = {legendaAperta:false};
+TXT69.frasi_aria = '<p>Temperatura media dell\'aria a 2 metri, stimata: ogni numero ha il suo errore. Scegli stagione e anno, poi tocca la mappa.</p>';
+TXT69.frasi_suolo = '<p>Temperatura del suolo vista dal satellite nei giorni sereni: non è la temperatura dell\'aria. Scegli stagione e anno, poi tocca la mappa.</p>';
+TXT69.onesta_aria = 'Aria: stima da centraline ARPAE e da un modello, con l\'errore. Il suolo è nell\'altra mappa. <a href="metodo.html#aria-2m">Metodo</a>.';
+TXT69.onesta_suolo = 'Suolo: satellite della NASA, giorni sereni; non è la temperatura dell\'aria (quella è nell\'altra mappa). <a href="metodo.html">Metodo</a>.';
+var ERR_FINE19 = 0.5; // errore del modello fine mostrato (74f): circa 0,5 gradi (0,58 e 0,60 in primavera e autunno nel controllo su Modena e Parma)
+function n1_19(x){ return num(Math.round(x * 10) / 10, 1); }
+// ---------- 19.2 Reggio / Provincia per l'aria
+A69.luogo = 'prov';
+function vistaReggio19(){
+  var m = 4, wn = (PFI.colonne + 2 * m) * PR, hn = PFI.righe + 2 * m, w = Math.max(wn, hn * A69.WT / A69.HT), h = w * A69.HT / A69.WT, cx = (PFI.colonna + PFI.colonne / 2) * PR, cy = PFI.riga + PFI.righe / 2;
+  w = Math.min(w, A69.WT); h = Math.min(h, A69.HT);
+  return {x:Math.max(0, Math.min(A69.WT - w, cx - w / 2)), y:Math.max(0, Math.min(A69.HT - h, cy - h / 2)), w:w, h:h};
+}
+function pulsantiLuogo19(){
+  var r = g69('semplice-reggio'), p = g69('semplice-provincia'); if (!r || !p) return;
+  var provSuolo = !g69('semplice-mappa-provincia').classList.contains('semplice-nascosto'), prov = A69.tipo === 'aria' ? A69.luogo === 'prov' : provSuolo;
+  r.setAttribute('aria-pressed', String(!prov)); p.setAttribute('aria-pressed', String(prov));
+}
+function luogoAria19(l){
+  A69.luogo = l; pulsantiLuogo19();
+  A69.vista = l === 'reggio' ? vistaReggio19() : {x:0, y:0, w:A69.WT, h:A69.HT};
+  vista69(); reggio19();
+}
+function stazioniVista19(){
+  var v = A69.vista, out = [];
+  (A69.stz || []).forEach(function(z){
+    var x = (z.lon - PG.lon_angolo_alto_sinistra) / PG.passo_gradi * PR, y = (PG.lat_angolo_alto_sinistra - z.lat) / PG.passo_gradi;
+    if (x >= v.x && x <= v.x + v.w && y >= v.y && y <= v.y + v.h) out.push({z:z, x:x, y:y});
+  });
+  return out;
+}
+function reggio19(){
+  var e = g69('reggio19'); if (!e) return;
+  if (A69.tipo !== 'aria' || A69.luogo !== 'reggio' || !A69.pronta) { e.hidden = true; return; }
+  var s = stato.stagione, anno = stato.anno, n = stazioniVista19(), eM = A69.base ? errore69(s, anno, 'pianura', 'media') : null;
+  e.hidden = false;
+  e.innerHTML = '<strong>Reggio, aria a 2 m.</strong> Celle da circa 1 km: per l\'aria non c\'è un dettaglio più fine. ' + (eM !== null ? 'Errore della media: ± ' + n1_19(eM) + ' °C. ' : '') +
+    (n.length === 1 ? 'Il cerchietto è l\'unica centralina ARPAE dell\'area. ' : 'I cerchietti sono le ' + n.length + ' centraline ARPAE dell\'area. ') + 'Dove sono lontane, la minima usa anche un modello (stima, non una misura).';
+}
+(function(){
+  var vo = vista69;
+  vista69 = function(){
+    vo();
+    if (!A69.g || A69.luogo !== 'reggio') return;
+    var pu = (A69.svg.getBoundingClientRect().width || 300) / A69.vista.w;
+    stazioniVista19().forEach(function(q){
+      A69.g.appendChild(sv('circle', {cx:q.x.toFixed(3), cy:q.y.toFixed(3), r:(5 / pu).toFixed(3), fill:'#fff', stroke:'#1c2530', 'stroke-width':(1.6 / pu).toFixed(3), 'class':'stz19', 'pointer-events':'none'}));
+    });
+  };
+  var d0 = disegna69;
+  disegna69 = function(){ d0(); reggio19(); legendaDentro19(); };
+  var o = imposta69;
+  imposta69 = function(tipo, inizio){
+    o(tipo, inizio);
+    var p = g69('semplice-onesta'); if (p && !g69('reggio19')) { var e = document.createElement('p'); e.id = 'reggio19'; e.hidden = true; var st = g69('aria-stato'); st.insertAdjacentElement('afterend', e); }
+    pulsantiLuogo19(); reggio19();
+  };
+  ['semplice-reggio', 'semplice-provincia'].forEach(function(id){
+    var b = g69(id); if (!b) return;
+    b.addEventListener('click', function(ev){
+      if (A69.tipo !== 'aria') return;
+      ev.stopImmediatePropagation(); luogoAria19(id === 'semplice-reggio' ? 'reggio' : 'prov');
+    }, true);
+  });
+})();
+// la legenda lunga sotto la mappa sta dentro un riquadro chiuso
+function legendaDentro19(){
+  var e = g69('aria-legenda'); if (!e || e.querySelector('details.come19')) return;
+  var inner = e.innerHTML; e.innerHTML = '<details class="come19"' + (A19.legendaAperta ? ' open' : '') + '><summary>Come leggere la mappa e quanto fidarsi</summary>' + inner + '</details>';
+  e.querySelector('details').addEventListener('toggle', function(){ A19.legendaAperta = this.open; });
+}
+// ---------- 19.3 scheda smart
+function prima19(s, k){
+  var pa = primaAdesso72(s, k); if (!pa) return '';
+  var segn = Math.abs(pa.dif) >= 2 * pa.se;
+  return '<p class="pa19"><strong>Prima contro adesso: ' + num(Math.round(pa.dif * 10) / 10, 1, true) + ' °C</strong> (media 2003-2012: ' + n1_19(pa.pri) + ' °C, media 2016-2025: ' + n1_19(pa.ade) + ' °C). ' + (segn ? 'È più grande dell\'errore.' : 'Non si distingue dal caso.') + '</p>';
+}
+function doveBreve19(ll, raggio){
+  var API = window.S61API; if (!API) return '';
+  var ok = API.caricaLuoghi(), r = ok ? API.dove(ll[1], ll[0], raggio) : null;
+  if (!ok && A69.luoghiOk < 6) { A69.luoghiOk++; setTimeout(function(){ if (A69.tipo === 'aria') carta69(); else if (window.SMART19 && SMART19.rifai) SMART19.rifai(); }, 1500); }
+  var f = API.frasiDove(r, true); return '<p class="dove19"><strong>Dove sei.</strong> ' + esc(f.slice(0, 2).join(' ')) + '</p>';
+}
+carta69 = function(){
+  var box = g69('scheda-semplice-testo'); if (!box || A69.tipo !== 'aria') return;
+  if (!A69.pronta || !A69.sel) return;
+  var s = stato.stagione, anno = stato.anno, i = A69.sel[0], j = A69.sel[1], h = [], av = [];
+  var leggero = !(A69.toccato || anno !== null);
+  if (!leggero) caricaP72(s);
+  if (!servono69(s, anno) || (!leggero && !A69.A[s])) { if (!leggero && !A69.A[s]) carica69('a', s); var t0 = '<p>Sto caricando i dati dell\'aria…</p>'; if (box.innerHTML !== t0) box.innerHTML = t0; return; }
+  var k = A69.kOf[i * PW + j];
+  if (k < 0) { var t1 = '<p>Qui non ci sono dati: la mappa copre solo la provincia.</p>'; if (box.innerHTML !== t1) box.innerHTML = t1; return; }
+  var ll = centro69(i, j), fas = nomeFascia69(fasciaProv(i, j));
+  var v = valori69(s, anno, k), tx = v[0], tn = v[1], tm = (tx + tn) / 2;
+  var eM = errore69(s, anno, fas, 'media'), eX = errore69(s, anno, fas, 'tx'), eN = errore69(s, anno, fas, 'tn'), era = anno !== null && anno < 2026;
+  var titolo = (anno === null ? NOMI_QUANDO69[s].replace('In ', '').replace(/^./, function(c){ return c.toUpperCase(); }) + ', media 2006-2025' : NELL69[s].replace('Nell\'', '').replace('Nella ', '').replace(/^./, function(c){ return c.toUpperCase(); }) + ' ' + anno) + ' · aria a 2 m';
+  var vic = leggero ? [] : vicine72(s, anno, i, j, 10), pcal = null, pfre = null;
+  vic.forEach(function(x){ if (!pcal && x.pmax !== null) pcal = x; if (!pfre && x.pmin !== null) pfre = x; });
+  var sx = leggero ? null : stimaPiccoCaldo72(s, anno, k), ev = ERR_PICCHI72.tx, evt = ev.tutte;
+  var bCal, bFre, tCal, tFre, misCal = !!pcal, misFre = !!pfre;
+  if (anno === null) { bCal = bFre = '—'; tCal = tFre = leggero ? 'tocca un punto o scegli un anno' : 'scegli un anno'; }
+  else if (anno <= 2005) { bCal = bFre = '—'; tCal = tFre = 'prima del 2006 niente picchi'; }
+  else if (anno === 2026) { bCal = pcal ? n1_69(pcal.pmax) + '°' : '—'; tCal = pcal ? 'misurato, anno in corso' : 'anno in corso'; bFre = pfre ? n1_69(pfre.pmin) + '°' : '—'; tFre = pfre ? 'misurato, anno in corso' : 'anno in corso'; }
+  else {
+    if (pcal) { bCal = n1_69(pcal.pmax) + '°'; tCal = giorno72(pcal.dmax, s, anno) + ' · misurato a ' + distTesto69(pcal.d); }
+    else if (sx !== null) { bCal = '≈ ' + n1_69(sx) + '°'; tCal = fas === 'Po' ? 'errore non noto · stima non validata, zona del Po' : 'stima, ± ' + n1_69(evt.rmse); }
+    else { bCal = '—'; tCal = 'nessuna stima qui'; }
+    if (pfre) { bFre = n1_69(pfre.pmin) + '°'; tFre = giorno72(pfre.dmin, s, anno) + ' · misurato a ' + distTesto69(pfre.d); }
+    else { bFre = '—'; tFre = 'nessuna centralina entro 10 km: non si stima'; }
+  }
+  var misurati = (misCal || misFre) && anno !== null && anno >= 2006;
+  h.push('<div class="scheda72"><span class="et72">' + esc(titolo) + '</span><div class="bl72">' +
+    '<div><span class="et72">Media</span><span class="n72" style="border-bottom:6px solid ' + colCss72(coloreDet(tm)) + '">' + n1_69(tm) + '°</span><span class="t72">' + (anno !== null && anno <= 2005 ? 'senza centraline, ' : '') + 'stima, ± ' + n1_69(eM) + '</span></div>' +
+    '<div><span class="et72 caldo72">Picco caldo</span><span class="n72 caldo72">' + bCal + '</span><span class="t72">' + tCal + '</span></div>' +
+    '<div><span class="et72 freddo72">Picco freddo</span><span class="n72 freddo72">' + bFre + '</span><span class="t72">' + tFre + '</span></div></div>');
+  if (!leggero) h.push(prima19(s, k));
+  if (A69.toccato) h.push(doveBreve19(ll, 500));
+  if (misurati || (sx !== null && anno >= 2006)) h.push('<p class="cr19">Giorni e valori misurati: © Arpae Emilia-Romagna (CC BY 4.0), elaborati dal progetto. Le stime sono calcoli del progetto.</p>');
+  h.push('</div>');
+  // ---- spiegazione avanzata
+  av.push('<h3>La media</h3><p>' + quando69(s, anno) + ', qui la temperatura media dell\'aria ' + (era ? 'è stata' : 'è') + ' di ' + num(tm, 1) + ' °C (stima, ± ' + num(eM, 1) + ' °C: nove volte su dieci l\'errore è più piccolo). La massima è circa ' + num(tx, 1) + ' °C (± ' + num(eX, 1) + '), la minima circa ' + num(tn, 1) + ' °C (± ' + num(eN, 1) + ').</p>');
+  var o = origine69(s, anno, i, j), org;
+  if (fas === 'Po') org = '<p><strong>Zona del Po: stima non validata.</strong> In questa fascia non c\'è nessuna centralina, quindi non possiamo controllare l\'errore. L\'errore della media è quello della pianura; l\'errore del picco non è noto.</p>';
+  else if (anno !== null && anno <= 2005) org = '<p><strong>Da dove viene.</strong> Prima del 2006 non abbiamo le centraline: il valore viene da Eraclito 91 (ARPAE), corretto per la quota. Non si può controllare con le centraline; l\'errore scritto può essere troppo ottimistico.</p>';
+  else { var wm = A69.S[s].wm[k], vc = o.vicina; org = '<p><strong>Da dove viene la media.</strong> La massima viene dalle centraline ARPAE' + (vc ? ': la più vicina è «' + esc(vc.z.nome) + '», a ' + distTesto69(vc.d) + '; ne usiamo fino a 5, entro 60 km' : '') + '. La minima unisce le centraline e un modello: il modello pesa circa il ' + wm + '%.</p>'; }
+  av.push(org);
+  av.push('<h3>I picchi</h3>');
+  if (vic.length) av.push('<p><strong>Centraline entro 10 km, ' + (s === 'inverno' ? 'inverno ' : '') + anno + ':</strong></p><ul class="vic72">' + vic.slice(0, 3).map(function(x){
+    return '<li>«' + esc(x.z.nome) + '», a ' + distTesto69(x.d) + ', quota ' + x.z.z + ' m. ' + (x.pmax !== null ? 'Giorno più caldo ' + n1_69(x.pmax) + ' °C il ' + giorno72(x.dmax, s, anno) + '. ' : '') + (x.pmin !== null ? 'Notte più fredda ' + n1_69(x.pmin) + ' °C il ' + giorno72(x.dmin, s, anno) + '.' : '') + '</li>'; }).join('') + '</ul>');
+  if (anno !== null && anno >= 2006 && anno <= 2025 && sx !== null) av.push(fas === 'Po' ? '<p>Picco caldo stimato per questa cella: circa ' + n1_69(sx) + ' °C, <strong>errore non noto</strong>. <strong>Zona del Po: stima non validata</strong>, qui non ci sono centraline per controllarla.</p>' :
+    '<p>Picco caldo stimato per questa cella: circa ' + n1_69(sx) + ' °C, ± ' + n1_69(evt.rmse) + ' (nove volte su dieci l\'errore è più piccolo di ' + n1_69(evt.p90_abs) + '). Vale dal 2006. L\'errore è più grande in inverno (nove volte su dieci sotto ' + n1_69(ev[s].p90_abs) + ' °C in ' + esc(s) + ') e in montagna.</p>');
+  av.push('<p>Il picco freddo non è validato: lo mostriamo solo se c\'è una centralina entro 10 km, con il valore misurato.</p>');
+  var pa = leggero ? null : primaAdesso72(s, k);
+  if (pa) av.push('<h3>Prima contro adesso</h3><p>Differenza ' + num(Math.round(pa.dif * 10) / 10, 1, true) + ' °C. Errore dovuto agli anni: ± ' + num(pa.se, 1) + ' °C. Non comprende l\'errore del metodo (± ' + num(eM, 1) + ' °C sulla media). Il periodo «prima» include il 2003-2005, senza centraline (altro metodo, cambio nel 2006, vedi il <a href="metodo.html#prima-adesso">metodo</a>). Nei grafici delle anomalie il riferimento è 1991-2010.</p>');
+  if (anno === 2026) av.push('<p><strong>2026: provvisorio.</strong> L\'anno non è finito' + (s === 'autunno' ? ' (autunno: dati fino al 15 novembre, quindi non confrontabile con gli altri autunni)' : '') + '.</p>');
+  var su = suolo69(s, anno, i, j), ora = D.suolo_mappa.sensori.terra.stagioni[s].ora_passaggio.ora_solare_locale.split(':').map(Number), oraT = ora[0] + (ora[1] >= 30 ? 1 : 0);
+  av.push('<h3>Il suolo, in secondo piano</h3>');
+  if (su.attesa) av.push('<p>Sto caricando il suolo di questo punto…</p>');
+  else if (su.x === null || su.x === undefined) av.push('<p>' + (anno !== null && annoSenzaSuolo({stagione:s, sat:'terra', anno:anno, modo:'temperatura'}) ? anno + ': per questi anni il suolo richiede un altro satellite, in studio. Non lo stimiamo dall\'aria, per non confondere suolo e aria.' : (su.daAria ? 'Per questo anno il satellite non ha una misura di questa cella e non la stimiamo dall\'aria, per non confondere suolo e aria.' : 'In questa vista il satellite non ha un valore per questa cella.')) + '</p>');
+  else {
+    av.push('<p>Visto dal satellite nei giorni sereni, verso le ' + oraT + ', il suolo è in media a ' + num(Math.round(su.x), 0) + ' °C' + (su.stima ? ' (una stima, non una misura)' : '') + '. Non è la temperatura dell\'aria: di giorno il suolo al sole è più caldo dell\'aria' + (s === 'inverno' ? ', e con la neve può essere molto più freddo' : '') + '.</p>');
+    if (s === 'inverno' && (anno === 2010 || anno === 2013)) av.push('<p>' + esc(TXT69['neve' + anno]) + ' <a href="metodo.html#neve-suolo-aria">Come l\'abbiamo misurato</a>.</p>');
+  }
+  var API = window.S61API; if (API && A69.toccato && API.caricaLuoghi()) { var rr = API.dove(ll[1], ll[0], 500); av.push('<h3>Dove sei</h3><p>' + esc(API.frasiDove(rr, true).join(' ')) + '</p>'); }
+  av.push('<p>Fonti: centraline © Arpae Emilia-Romagna (CC BY 4.0); Eraclito 91; ERA5-Land. <a href="metodo.html#aria-2m">Come è stimata l\'aria</a> · <a href="metodo.html#picchi">Come sono i picchi</a> · <a href="metodo.html#stagioni">Le stagioni</a></p>');
+  A69.avanz = av.join('');
+  var html = h.join('');
+  if (box.innerHTML !== html) box.innerHTML = html;
+  var bt = g69('btn-approf-punto'); if (bt) { bt.hidden = false; bt.textContent = 'Spiegazione avanzata'; }
+  var ai = g69('area-intorno'); if (ai) ai.hidden = true;
+};
+var FINE_AVANZATO19 = '<h3>Il dettaglio fine</h3><p>Stima del modello, non una misura. Le celle da 1 km restano quelle dei dati e la loro media non cambia.</p>' +
+  '<p><strong>Cosa mostra la mappa.</strong> La mappa mostra la media (massima e minima insieme). Il modello sposta solo la minima, quindi la media si sposta della metà dello spostamento della minima; la massima resta piatta, quella della cella da 1 km.</p>' +
+  '<p><strong>Errore.</strong> Il modello ha un errore di circa ±0,5 °C (nel controllo su Modena e Parma: 0,58 in primavera e 0,60 in autunno). Sommato all\'errore dei dati, l\'errore totale per pixel è circa ±1,0–1,2 °C: dello stesso ordine della differenza fra zone costruite e pianura (circa 1,3 °C). Differenze fra pixel vicini minori di circa 1 °C non si distinguono dall\'errore.</p>' +
+  '<p><strong>Che cosa è stato provato.</strong> Il dettaglio fine corregge lo scarto delle zone costruite: le quattro centraline più costruite sono circa 1,3 °C più calde della media delle centraline di pianura. Provato su 4 centraline in 3 città (calibrato su due città, controllato sulla terza), confrontando con la media delle centraline di pianura e non con la cella da 1 km. Non è provato lo spostamento dentro una cella, né la forma dentro Reggio (c\'è una sola centralina urbana). <a href="metodo.html#dettaglio-fine">Metodo</a></p>';
+ARIA69.avanzata = function(){ var b = A69.avanz || '<p>Tocca prima un punto della mappa.</p>'; return (A69.avanz && window.FINE19 && FINE19.stato.on && A69.tipo === 'aria' && A69.luogo === 'reggio') ? b + FINE_AVANZATO19 : b; };
+// scheda del suolo: stesso schema (numero, picchi non disponibili, prima contro adesso non disponibile, ± compatto, dove sei)
+window.SMART19 = {
+  suolo:function(v, q, r, hh, SP){
+    var s = v.stagione, anno = v.anno, quando = anno === null ? 'Media del periodo' : (anno + ''), ll = [0, 0];
+    if (annoSenzaSuolo(v)) {
+      return '<div class="scheda72"><span class="et72">' + esc(NELL69[s].replace('Nell\'', '').replace('Nella ', '').replace(/^./, function(c){ return c.toUpperCase(); })) + ' ' + anno + ' · suolo</span>' +
+        '<p class="msg19"><strong>' + anno + ': per questi anni il suolo richiede un altro satellite, in studio.</strong> Non c\'è nessuna stima del suolo per questo anno.</p>' +
+        '<button type="button" class="bottone-approf" id="vedi-aria19">Vedi l\'aria nel ' + anno + '</button></div>';
+    }
+    var big, pm, tipo = q.tipo;
+    if (q.x === null || q.x === undefined) return '<div class="scheda72"><p>In questa vista qui non c\'è un valore.</p></div>';
+    big = String(Math.round(q.x)).replace('-', '−') + '°';
+    pm = (tipo === 'misura' ? 'misura del satellite' : 'stima') + (q.err !== null && q.err !== undefined ? ', ± ' + n1_19(q.err) : '');
+    var dove = r ? '<p class="dove19"><strong>Dove sei.</strong> ' + esc(window.S61API.frasiDove(r, SP.tipo === 'prov').slice(0, 2).join(' ')) + '</p>' : '<p class="dove19">Sto caricando i nomi dei luoghi…</p>';
+    return '<div class="scheda72"><span class="et72">' + esc(quando === 'Media del periodo' ? NOMI_QUANDO69[s].replace('In ', '').replace(/^./, function(c){ return c.toUpperCase(); }) + ', media del periodo' : NELL69[s].replace('Nell\'', '').replace('Nella ', '').replace(/^./, function(c){ return c.toUpperCase(); }) + ' ' + anno) + ' · suolo, non aria</span><div class="bl72">' +
+      '<div><span class="et72">Media</span><span class="n72" style="border-bottom:6px solid ' + colCss72(coloreDet(q.x)) + '">' + big + '</span><span class="t72">' + pm + '</span></div>' +
+      '<div><span class="et72 caldo72">Picco caldo</span><span class="n72 caldo72">—</span><span class="t72">non c\'è per il suolo</span></div>' +
+      '<div><span class="et72 freddo72">Picco freddo</span><span class="n72 freddo72">—</span><span class="t72">non c\'è per il suolo</span></div></div>' +
+      '<p class="pa19">Prima contro adesso: per il suolo non c\'è. La differenza per cella non si distingue dal caso.</p>' + dove + '</div>';
+  }
+};
+document.addEventListener('click', function(e){ if (e.target && e.target.id === 'vedi-aria19') imposta69('aria'); });
+// ===== fine passo 19 =====
+
+// ===== 19.4 zoom sull'area (prova_passo19_v1.py): area in gradi {w,n,e,s}; si disegna, si sposta, si ridimensiona (anche da tastiera) e si cancella =====
+var Z19 = {area:null, selezione:false, vista:'foto', colori:true, idx:{"10": ["1_9", "1_10", "2_6", "2_8", "2_9", "2_10", "2_11", "2_12", "3_5", "3_6", "3_7", "3_8", "3_9", "3_10", "3_11", "3_12", "4_5", "4_6", "4_7", "4_8", "4_9", "4_10", "4_11", "4_12", "5_5", "5_6", "5_7", "5_8", "5_9", "5_10", "5_11", "6_5", "6_6", "6_7", "6_8", "6_9", "6_10", "6_11", "7_5", "7_6", "7_7", "7_8", "7_9", "7_10", "7_11", "8_5", "8_6", "8_7", "8_8", "8_9", "8_10", "8_11", "9_5", "9_6", "9_7", "9_8", "9_9", "9_10", "9_11", "10_4", "10_5", "10_6", "10_7", "10_8", "10_9", "10_10", "11_4", "11_5", "11_6", "11_7", "11_8", "11_9", "11_10", "12_2", "12_3", "12_4", "12_5", "12_6", "12_7", "12_8", "12_9", "12_10", "13_2", "13_3", "13_4", "13_5", "13_6", "13_7", "13_8", "14_0", "14_1", "14_2", "14_3", "14_4", "14_5", "14_6", "14_7", "14_8", "15_0", "15_1", "15_2", "15_3", "15_4", "15_5", "15_6", "15_7", "16_1", "16_2", "16_3", "16_4", "16_5", "16_6", "17_2", "17_3", "17_4", "17_5", "17_6", "18_5", "18_6"], "20": ["0_4", "0_5", "1_2", "1_3", "1_4", "1_5", "1_6", "2_2", "2_3", "2_4", "2_5", "2_6", "3_2", "3_3", "3_4", "3_5", "4_2", "4_3", "4_4", "4_5", "5_2", "5_3", "5_4", "5_5", "6_1", "6_2", "6_3", "6_4", "6_5", "7_0", "7_1", "7_2", "7_3", "7_4", "8_0", "8_1", "8_2", "8_3", "9_2", "9_3"], "40": ["0_1", "0_2", "0_3", "1_1", "1_2", "1_3", "2_1", "2_2", "3_0", "3_1", "3_2", "4_0", "4_1"], "80": ["0_0", "0_1", "1_0", "1_1", "2_0"]}, disegno:true, ultimo:'', raf:0};
+var Z19_LON0 = 10.07909748782103, Z19_LAT0 = 45.0594946514352, Z19_COSL = 79260, Z19_MLAT = 110574;
+function mappaAttiva19(){
+  if (A69.tipo === 'aria') return {id:'aria', svg:A69.svg, box:A69.box, strato:A69.strato, k:PR, m:1, lon0:PG.lon_angolo_alto_sinistra, lat0:PG.lat_angolo_alto_sinistra, passo:PG.passo_gradi, WT:A69.WT, HT:A69.HT};
+  var provVisibile = !g69('semplice-mappa-provincia').classList.contains('semplice-nascosto');
+  if (provVisibile && PV.svg) return {id:'prov', svg:PV.svg, box:g69('prov-box'), strato:PV.strato, k:PR, m:1, lon0:PG.lon_angolo_alto_sinistra, lat0:PG.lat_angolo_alto_sinistra, passo:PG.passo_gradi, WT:PV.WT, HT:PV.HT};
+  // suolo nella vista Reggio: lo zoom con foto non e' stato provato, quindi non c'e' (resta lo strumento "Seleziona un'area" di prima)
+  return null;
+}
+function xy19(M, lon, lat){ return [(lon - M.lon0) / M.passo * M.k, (M.lat0 - lat) / M.passo * M.m]; }
+function ll19(M, x, y){ return [M.lon0 + x / M.k * M.passo, M.lat0 - y / M.m * M.passo]; }
+function vb19(M){ var v = (M.svg.getAttribute('viewBox') || '0 0 1 1').split(/[ ,]+/).map(Number), r = M.svg.getBoundingClientRect(); return {x:v[0], y:v[1], w:v[2], h:v[3], r:r}; }
+function pxXY19(M, V, x, y){ return [V.r.left + (x - V.x) / V.w * V.r.width, V.r.top + (y - V.y) / V.h * V.r.height]; }
+function unXY19(M, V, px, py){ return [V.x + (px - V.r.left) / V.r.width * V.w, V.y + (py - V.r.top) / V.r.height * V.h]; }
+function limita19(a){
+  var minW = 0.0045, minH = 0.0035;
+  if (a.e - a.w < minW) { var c = (a.e + a.w) / 2; a.w = c - minW / 2; a.e = c + minW / 2; }
+  if (a.n - a.s < minH) { var d = (a.n + a.s) / 2; a.s = d - minH / 2; a.n = d + minH / 2; }
+  return a;
+}
+function impostaArea19(a, daSuolo){
+  Z19.area = a ? limita19(a) : null;
+  disegnaArea19(); pannello19();
+  var M = mappaAttiva19();
+  if (A69.tipo === 'suolo' && M && M.id === 'prov') {
+    if (Z19.area) { clearTimeout(Z19.t); Z19.t = setTimeout(function(){ try { S61.area(M.id + '-ll', Z19.area.w, Z19.area.n, Z19.area.e, Z19.area.s); } catch (e) { if (window.console) console.error(e); } }, 250); }
+    else { var an = g69('btn-area-annulla'); if (an && !an.hidden) an.click(); }
+  }
+}
+function cancellaArea19(){
+  Z19.area = null; Z19.selezione = false; var c = g69('cattura19'); if (c) c.remove();
+  var b = g69('btn-area'); if (b) b.setAttribute('aria-pressed', 'false');
+  var an = g69('btn-area-annulla'); if (an && !an.hidden) an.click();
+  disegnaArea19(); pannello19(); var ai = g69('area-aiuto'); if (ai) ai.hidden = true;
+}
+// ---------- disegno dell'area sopra la mappa attiva (maniglie 44 px: centro = sposta, angoli = ridimensiona)
+function disegnaArea19(){
+  var vecchi = document.querySelectorAll('.area19'); Array.prototype.forEach.call(vecchi, function(e){ e.remove(); });
+  if (!Z19.area) return;
+  var M = mappaAttiva19(); if (!M || !M.box || M.box.offsetParent === null) return;
+  var e = document.createElement('div'); e.className = 'area19'; e.setAttribute('role', 'group'); e.setAttribute('aria-label', 'Area scelta sulla mappa');
+  e.innerHTML = '<button type="button" class="man19" id="rett19-sposta" aria-label="Sposta l\'area: frecce per spostare, maiusc più frecce per ridimensionare, Canc per cancellare"></button>' +
+    ['no', 'ne', 'so', 'se'].map(function(c){ return '<button type="button" class="man19 ang19 ' + c + '19" data-ang="' + c + '" aria-label="Ridimensiona l\'area dall\'angolo ' + ({no:'in alto a sinistra', ne:'in alto a destra', so:'in basso a sinistra', se:'in basso a destra'})[c] + '"></button>'; }).join('');
+  M.box.appendChild(e); posizionaArea19();
+  var sp = g69('rett19-sposta'), giu = null;
+  function area0(){ return {w:Z19.area.w, n:Z19.area.n, e:Z19.area.e, s:Z19.area.s}; }
+  sp.addEventListener('pointerdown', function(ev){ var V = vb19(M); giu = {m:'sposta', p:unXY19(M, V, ev.clientX, ev.clientY), a:area0()}; sp.setPointerCapture(ev.pointerId); ev.preventDefault(); });
+  Array.prototype.forEach.call(e.querySelectorAll('.ang19'), function(b){
+    b.addEventListener('pointerdown', function(ev){ var V = vb19(M); giu = {m:b.getAttribute('data-ang'), p:unXY19(M, V, ev.clientX, ev.clientY), a:area0()}; b.setPointerCapture(ev.pointerId); ev.preventDefault(); });
+    b.addEventListener('pointermove', muovi); b.addEventListener('pointerup', function(){ giu = null; });
+  });
+  sp.addEventListener('pointermove', muovi); sp.addEventListener('pointerup', function(){ giu = null; });
+  function muovi(ev){
+    if (!giu) return;
+    var V = vb19(M), q = unXY19(M, V, ev.clientX, ev.clientY), a = giu.a, c = ll19(M, q[0], q[1]), p0 = ll19(M, giu.p[0], giu.p[1]), n = {w:a.w, n:a.n, e:a.e, s:a.s};
+    if (giu.m === 'sposta') { var dx = c[0] - p0[0], dy = c[1] - p0[1]; n = {w:a.w + dx, e:a.e + dx, n:a.n + dy, s:a.s + dy}; }
+    else { if (giu.m.charAt(0) === 'n') n.n = c[1]; else n.s = c[1]; if (giu.m.charAt(1) === 'o') n.w = c[0]; else n.e = c[0]; if (n.w > n.e) { var t = n.w; n.w = n.e; n.e = t; } if (n.s > n.n) { var u = n.s; n.s = n.n; n.n = u; } }
+    impostaArea19(n);
+    var nuova = g69('rett19-sposta'); // il disegno e' stato rifatto: il gesto continua sui nuovi elementi non serve, perche' il puntatore e' catturato dal vecchio elemento (che resta vivo finche' non lo si rilascia)
+  }
+  e.addEventListener('keydown', function(ev){
+    var a = Z19.area; if (!a) return;
+    if (ev.key === 'Delete' || ev.key === 'Backspace' || ev.key === 'Escape') { ev.preventDefault(); cancellaArea19(); var b = g69('btn-area'); if (b) b.focus(); return; }
+    var d = {ArrowLeft:[-1, 0], ArrowRight:[1, 0], ArrowUp:[0, 1], ArrowDown:[0, -1]}[ev.key]; if (!d) return;
+    ev.preventDefault();
+    var W = a.e - a.w, H = a.n - a.s, n = {w:a.w, e:a.e, n:a.n, s:a.s}, f = 0.1;
+    if (ev.shiftKey) { n.e = a.e + d[0] * W * f; n.s = a.s + d[1] * H * f; if (d[1]) { n.s = a.s - d[1] * H * f; } }
+    else { n.w += d[0] * W * f; n.e += d[0] * W * f; n.n += d[1] * H * f; n.s += d[1] * H * f; }
+    impostaArea19(n);
+    var f2 = g69('rett19-sposta'); if (f2) f2.focus();
+  });
+}
+function posizionaArea19(){
+  var e = document.querySelector('.area19'); if (!e || !Z19.area) return;
+  var M = mappaAttiva19(); if (!M) return; var V = vb19(M), br = M.box.getBoundingClientRect();
+  var p0 = xy19(M, Z19.area.w, Z19.area.n), p1 = xy19(M, Z19.area.e, Z19.area.s), a = pxXY19(M, V, p0[0], p0[1]), b = pxXY19(M, V, p1[0], p1[1]);
+  e.style.left = (a[0] - br.left) + 'px'; e.style.top = (a[1] - br.top) + 'px'; e.style.width = (b[0] - a[0]) + 'px'; e.style.height = (b[1] - a[1]) + 'px';
+  var pos = {no:[0, 0], ne:[100, 0], so:[0, 100], se:[100, 100]};
+  Array.prototype.forEach.call(e.querySelectorAll('.ang19'), function(g){ var q = pos[g.getAttribute('data-ang')]; g.style.left = q[0] + '%'; g.style.top = q[1] + '%'; });
+  var sp = g69('rett19-sposta'); sp.style.left = '50%'; sp.style.top = '50%';
+}
+function ciclo19(){
+  if (Z19.area) {
+    var M = mappaAttiva19(), k = M ? M.id + '|' + M.svg.getAttribute('viewBox') + '|' + (M.box ? M.box.getBoundingClientRect().width : 0) + '|' + (M.box && M.box.offsetParent !== null) : '';
+    if (k !== Z19.ultimo) { Z19.ultimo = k; if (!document.querySelector('.area19') || (M && document.querySelector('.area19').parentNode !== M.box)) disegnaArea19(); else posizionaArea19(); }
+  }
+  Z19.raf = requestAnimationFrame(ciclo19);
+}
+// ---------- selezione: trascinare sulla mappa attiva
+function avviaSelezione19(){
+  var M = mappaAttiva19(); if (!M) { var ai0 = g69('area-aiuto'); if (ai0) { ai0.hidden = false; ai0.textContent = 'Aspetta che la mappa sia pronta, poi riprova.'; } return; }
+  if (Z19.selezione) { Z19.selezione = false; var c0 = g69('cattura19'); if (c0) c0.remove(); g69('btn-area').setAttribute('aria-pressed', 'false'); g69('area-aiuto').hidden = true; return; }
+  Z19.selezione = true; g69('btn-area').setAttribute('aria-pressed', 'true');
+  var ai = g69('area-aiuto'); ai.hidden = false; ai.textContent = 'Trascina sulla mappa con il mouse o con il dito per disegnare un rettangolo.';
+  var c = document.createElement('div'); c.id = 'cattura19'; c.className = 'cattura19'; M.box.appendChild(c);
+  var giu = null, rt = document.createElement('div'); rt.className = 'area19'; rt.style.display = 'none'; c.appendChild(rt);
+  c.addEventListener('pointerdown', function(ev){ giu = {p:[ev.clientX, ev.clientY]}; c.setPointerCapture(ev.pointerId); ev.preventDefault(); });
+  c.addEventListener('pointermove', function(ev){
+    if (!giu) return; var br = M.box.getBoundingClientRect();
+    rt.style.display = 'block'; rt.style.left = (Math.min(giu.p[0], ev.clientX) - br.left) + 'px'; rt.style.top = (Math.min(giu.p[1], ev.clientY) - br.top) + 'px';
+    rt.style.width = Math.abs(ev.clientX - giu.p[0]) + 'px'; rt.style.height = Math.abs(ev.clientY - giu.p[1]) + 'px';
+  });
+  c.addEventListener('pointerup', function(ev){
+    if (!giu) return; var V = vb19(M), a = unXY19(M, V, giu.p[0], giu.p[1]), b = unXY19(M, V, ev.clientX, ev.clientY), d = Math.abs(ev.clientX - giu.p[0]) + Math.abs(ev.clientY - giu.p[1]); giu = null;
+    if (d < 12) return;
+    var p = ll19(M, Math.min(a[0], b[0]), Math.min(a[1], b[1])), q = ll19(M, Math.max(a[0], b[0]), Math.max(a[1], b[1]));
+    Z19.selezione = false; c.remove(); g69('btn-area').setAttribute('aria-pressed', 'false'); g69('area-aiuto').hidden = true;
+    Z19.ultimo = ''; impostaArea19({w:p[0], n:p[1], e:q[0], s:q[1]});
+    var pz = g69('zoom19'); if (pz && TELEFONO.matches) pz.scrollIntoView({block:'nearest'});
+  });
+}
+// ---------- pannello con la foto (e il disegno) dell'area
+function livello19(W){
+  var a = Z19.area, mm = (a.e - a.w) * Z19_COSL, want = mm / W, best = 10;
+  [10, 20, 40, 80].forEach(function(r){ if (r <= want) best = r; });
+  return best;
+}
+function tesserePerArea19(res){
+  var L = Z19.idx[res]; if (!L) return []; var a = Z19.area, tl = 512 * res / Z19_MLAT, to = 512 * res / Z19_COSL, out = [];
+  L.forEach(function(q){
+    var p = q.split('_'), ty = Number(p[0]), tx = Number(p[1]), w = Z19_LON0 + tx * to, e = w + to, n = Z19_LAT0 - ty * tl, s = n - tl;
+    if (e > a.w && w < a.e && s < a.n && n > a.s) out.push({ty:ty, tx:tx, w:w, n:n, to:to, tl:tl, q:q});
+  });
+  return out;
+}
+function pannello19(){
+  var z = g69('zoom19');
+  if (!Z19.area || (A69.tipo === 'suolo' && !mappaAttiva19())) { if (z) z.hidden = true; return; }  // suolo di Reggio: niente zoom con foto (non provato)
+  if (!z) {
+    z = document.createElement('section'); z.id = 'zoom19'; z.setAttribute('aria-labelledby', 'tit-zoom19');
+    var ac = document.querySelector('#semplice .area-comandi'), hook = g69('area-aiuto') || ac; hook.insertAdjacentElement('afterend', z);
+    z.addEventListener('click', function(ev){
+      var b = ev.target.closest('button'); if (!b) return;
+      if (b.id === 'zoom19-foto') { Z19.vista = 'foto'; pannello19(); }
+      else if (b.id === 'zoom19-disegno') { Z19.vista = 'disegno'; pannello19(); }
+      else if (b.id === 'zoom19-colori') { Z19.colori = !Z19.colori; pannello19(); }
+      else if (b.id === 'zoom19-cancella') { cancellaArea19(); var bb = g69('btn-area'); if (bb) bb.focus(); }
+      else if (b.id === 'zoom19-piu' || b.id === 'zoom19-meno') { var a = Z19.area, f = b.id === 'zoom19-piu' ? 0.5 : 2, cx = (a.w + a.e) / 2, cy = (a.n + a.s) / 2, hw = (a.e - a.w) / 2 * f, hh = (a.n - a.s) / 2 * f; Z19.ultimo = ''; impostaArea19({w:cx - hw, e:cx + hw, n:cy + hh, s:cy - hh}); }
+    });
+  }
+  z.hidden = false;
+  var W = Math.max(240, Math.min(z.clientWidth || 360, 900) - 22), a = Z19.area, asp = ((a.n - a.s) * Z19_MLAT) / ((a.e - a.w) * Z19_COSL), H = W * asp, Hmax = Math.max(220, window.innerHeight * 0.75);
+  if (H > Hmax) { W = W * Hmax / H; H = Hmax; }
+  var res = livello19(W), vista = Z19.vista === 'disegno' && Z19.disegno ? 'disegno' : 'foto', cartella = vista === 'foto' ? 'zoom/foto/' : 'zoom/disegno/', ext = '.jpg';
+  var tes = vista === 'foto' || Z19.disegno ? tesserePerArea19(res) : [], aw = a.e - a.w, ah = a.n - a.s, im = '';
+  tes.forEach(function(t){ im += '<img alt="" decoding="async" src="' + cartella + res + '/' + t.q + ext + '" style="left:' + ((t.w - a.w) / aw * 100).toFixed(4) + '%;top:' + ((a.n - t.n) / ah * 100).toFixed(4) + '%;width:' + (t.to / aw * 100).toFixed(4) + '%;height:' + (t.tl / ah * 100).toFixed(4) + '%">'; });
+  var M = mappaAttiva19(), ov = '';
+  if (Z19.colori && M && M.strato && M.strato.getAttribute('href')) {
+    var x0 = M.lon0, x1 = M.lon0 + M.WT / M.k * M.passo, y0 = M.lat0, y1 = M.lat0 - M.HT / M.m * M.passo;
+    ov = '<img class="ov19" alt="" src="' + M.strato.getAttribute('href') + '" style="left:' + ((x0 - a.w) / aw * 100).toFixed(4) + '%;top:' + ((a.n - y0) / ah * 100).toFixed(4) + '%;width:' + ((x1 - x0) / aw * 100).toFixed(4) + '%;height:' + ((y0 - y1) / ah * 100).toFixed(4) + '%;opacity:.3">';
+  }
+  var credFoto = 'Foto: Contains modified Copernicus Sentinel data 2025 (Sentinel-2, mediana di giugno-agosto 2025, senza nuvole). Non è l\'anno mostrato sulla temperatura.',
+      credDis = 'Disegno: © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium (CC BY 4.0). Trama del verde: Contains modified Copernicus Sentinel data 2025.';
+  var cos = A69.tipo === 'aria' ? 'aria a 2 m' : 'suolo';
+  var h = '<h3 id="tit-zoom19">L\'area che hai scelto, da vicino</h3><div class="com19" role="group" aria-label="Che cosa mostrare">' +
+    '<button type="button" id="zoom19-foto" aria-pressed="' + (vista === 'foto') + '">Foto</button>' + (Z19.disegno ? '<button type="button" id="zoom19-disegno" aria-pressed="' + (vista === 'disegno') + '">Disegno</button>' : '') +
+    '<button type="button" id="zoom19-colori" aria-pressed="' + Z19.colori + '">Colori: ' + (Z19.colori ? 'acceso' : 'spento') + '</button>' +
+    '<button type="button" id="zoom19-piu">Zoom +</button><button type="button" id="zoom19-meno">Zoom −</button><button type="button" id="zoom19-cancella">Cancella l\'area</button></div>' +
+    '<div class="vp19" style="width:' + W.toFixed(0) + 'px;height:' + H.toFixed(0) + 'px" role="img" aria-label="' + (vista === 'foto' ? 'Foto dall\'alto' : 'Disegno') + ' dell\'area scelta, con i colori della temperatura a celle da circa 1 km">' + im + ov + '</div>' +
+    '<p class="nota19">' + (tes.length ? (vista === 'foto' ? credFoto : credDis) : 'Qui non ci sono immagini: l\'area è fuori dalla provincia.') + ' I colori sono la temperatura (' + cos + ') a celle da circa 1 km. La ' + (vista === 'foto' ? 'foto' : 'mappa') + ' mostra cosa c\'è: non misura il calore di ogni edificio. Ogni pixel vale circa ' + res + ' m.</p>' +
+    '<p class="nota19">Per spostare l\'area trascina il cerchio al centro. Per ridimensionarla trascina un angolo. Da tastiera usa le frecce. Con maiusc cambi la misura. Con Canc la cancelli.</p>';
+  if (z.getAttribute('data-h') !== h) { z.innerHTML = h; z.setAttribute('data-h', h); }
+}
+// il pulsante "Seleziona un'area" apre questo strumento (per aria e per suolo); l'area si conserva cambiando mappa
+(function(){
+  var b = g69('btn-area'); if (!b) return;
+  b.addEventListener('click', function(ev){ if (A69.tipo === 'suolo' && !mappaAttiva19()) return; /* suolo di Reggio: strumento di prima */ ev.stopImmediatePropagation(); ev.preventDefault(); avviaSelezione19(); }, true);
+  var an = g69('btn-area-annulla'); an.addEventListener('click', function(ev){ if (ev.isTrusted && Z19.area) { Z19.area = null; disegnaArea19(); pannello19(); } });
+  window.addEventListener('resize', function(){ if (Z19.area) { Z19.ultimo = ''; pannello19(); } });
+  requestAnimationFrame(ciclo19);
+  var oi = imposta69; imposta69 = function(t, i){ oi(t, i); Z19.ultimo = ''; if (Z19.area) { disegnaArea19(); pannello19(); } };
+  ['semplice-reggio', 'semplice-provincia'].forEach(function(id){ var x = g69(id); if (x) x.addEventListener('click', function(){ setTimeout(function(){ Z19.ultimo = ''; if (Z19.area) { disegnaArea19(); pannello19(); } }, 50); }); });
+})();
+window.ZOOM19 = {area:function(){ return Z19.area; }, imposta:function(a){ impostaArea19(a); }, cancella:cancellaArea19, stato:Z19};
+// ===== fine 19.4 =====
+
+// 74d: k_tmax_applicato e' 0 in ogni stagione, quindi il dettaglio fine sposta solo la minima; massima = cella da 1 km.
+// ===== 19.5 dettaglio fine di Reggio: stima del modello, non una misura (prova_passo19_v1.py) =====
+var F19 = {on:false, dati:null, caricando:false, cella:null, key:'', img:null, M:{"finestra": {"ovest": 10.582154046927963, "est": 10.689951881022305, "nord": 44.745084301993366, "sud": 44.65525277358142, "larghezza_px": 854, "altezza_px": 994, "J0": 56, "I0": 35, "colonne": 12, "righe": 10}, "k_tmin": {"inverno": 2.87, "primavera": 3.62, "estate": 3.31, "autunno": 2.7}, "k_tmax": {"inverno": 0.44, "primavera": 0.16, "estate": -0.01, "autunno": -0.09}, "sigma_tmin_loo": {"inverno": 0.53, "primavera": 0.65, "estate": 0.53, "autunno": 0.57}, "sigma_tmax_loo": {"inverno": 0.39, "primavera": 0.5, "estate": 0.43, "autunno": 0.61}, "k_tmax_applicato": {"inverno": 0.0, "primavera": 0.0, "estate": 0.0, "autunno": 0.0}, "frazione_costruita_media_finestra": 0.2696250379085541, "deviazione_dalla_cella": {"std": 0.17638204903866025, "p5": -0.27945560953375925, "p95": 0.31998044369827866, "inverno_media_p5_p95": [-0.4, 0.46], "primavera_media_p5_p95": [-0.51, 0.58], "estate_media_p5_p95": [-0.46, 0.53], "autunno_media_p5_p95": [-0.38, 0.43]}, "dopo_riduzione": {"inverno": {"spostamento_medio_cella_max": 0.109, "quota_pixel_azzerati": 0.821, "p5_p95_dopo_riduzione": [-0.13, 0.22]}, "primavera": {"spostamento_medio_cella_max": 0.139, "quota_pixel_azzerati": 0.818, "p5_p95_dopo_riduzione": [-0.17, 0.29]}, "estate": {"spostamento_medio_cella_max": 0.133, "quota_pixel_azzerati": 0.787, "p5_p95_dopo_riduzione": [-0.21, 0.31]}, "autunno": {"spostamento_medio_cella_max": 0.097, "quota_pixel_azzerati": 0.906, "p5_p95_dopo_riduzione": [0.0, 0.03]}}}};
+function pronto19(){ return A69.pronta && !A69.erroreCelle; }
+function pulsanteFine19(){
+  var b = g69('fine19-btn'), box = g69('fine19-box');
+  if (!box) {
+    box = document.createElement('div'); box.id = 'fine19-box'; box.hidden = true;
+    box.innerHTML = '<button type="button" id="fine19-btn" aria-pressed="false">Dettaglio fine (stima del modello)</button><div id="fine19-avviso" hidden></div><p id="fine19-pixel" hidden></p>';
+    var r = g69('reggio19'); (r || g69('aria-stato')).insertAdjacentElement('afterend', box);
+    g69('fine19-btn').addEventListener('click', function(){ F19.on = !F19.on; F19.key = ''; fine19(); });
+  }
+  box.hidden = !(A69.tipo === 'aria' && A69.luogo === 'reggio');
+}
+function caricaFine19(){
+  if (F19.dati || F19.caricando) return; F19.caricando = true;
+  var im = new Image(); im.onload = function(){
+    var c = document.createElement('canvas'); c.width = im.width; c.height = im.height; var x = c.getContext('2d'); x.drawImage(im, 0, 0);
+    var d = x.getImageData(0, 0, c.width, c.height).data, n = c.width * c.height, a = new Int16Array(n);
+    for (var p = 0; p < n; p++) a[p] = d[p * 4] - 128;
+    F19.dati = {w:c.width, h:c.height, a:a}; precalcolaFine19(); fine19();
+  };
+  im.onerror = function(){ F19.caricando = false; var e = g69('fine19-avviso'); if (e) { e.hidden = false; e.textContent = 'Non riesco a caricare il dettaglio fine. Riprova più tardi.'; } };
+  im.src = 'zoom/fine/forma_reggio.png';
+}
+function precalcolaFine19(){
+  var M = F19.M.finestra, w = F19.dati.w, h = F19.dati.h, cella = new Int16Array(w * h), S = PG.passo_gradi;
+  for (var py = 0; py < h; py++) {
+    var lat = M.nord - (py + 0.5) * (M.nord - M.sud) / h, ci = Math.floor((PG.lat_angolo_alto_sinistra - lat) / S) - M.I0;
+    for (var px = 0; px < w; px++) {
+      var lon = M.ovest + (px + 0.5) * (M.est - M.ovest) / w, cj = Math.floor((lon - PG.lon_angolo_alto_sinistra) / S) - M.J0;
+      cella[py * w + px] = (ci >= 0 && ci < M.righe && cj >= 0 && cj < M.colonne) ? ci * M.colonne + cj : -1;
+    }
+  }
+  F19.dati.cella = cella;
+}
+// riduzione: una differenza piu' piccola dell'errore non viene ingrandita (positive-part: delta - sigma^2/delta, zero sotto sigma)
+function riduci19(d, sg){ var a = Math.abs(d); return a <= sg ? 0 : d - sg * sg / d; }
+function valoriFine19(s, anno){
+  var M = F19.M.finestra, n = M.righe * M.colonne, out = new Array(n);
+  for (var q = 0; q < n; q++) { var ci = Math.floor(q / M.colonne), cj = q % M.colonne, k = A69.kOf[(M.I0 + ci) * PW + (M.J0 + cj)]; out[q] = k >= 0 ? valori69(s, anno, k) : null; }
+  return out;
+}
+function fine19(){
+  pulsanteFine19();
+  var b = g69('fine19-btn'), av = g69('fine19-avviso'), px = g69('fine19-pixel'); if (!b) return;
+  b.setAttribute('aria-pressed', String(F19.on));
+  if (A69.tipo !== 'aria' || A69.luogo !== 'reggio' || !F19.on) { if (F19.img) F19.img.setAttribute('visibility', 'hidden'); av.hidden = !F19.on || A69.tipo !== 'aria'; if (!F19.on) { av.hidden = true; px.hidden = true; } return; }
+  caricaFine19(); if (!F19.dati || !pronto19()) return;
+  var s = stato.stagione, anno = stato.anno; if (!servono69(s, anno)) return;
+  var alfa = COLORI_ACCESI ? OPACITA : 0, key = s + '|' + anno + '|' + alfa; var K = F19.M;
+  if (alfa === 0) { if (F19.img) F19.img.setAttribute('visibility', 'hidden'); return; }
+  var bgc = (getComputedStyle(A69.box).backgroundColor.match(/[0-9.]+/g) || [244, 243, 240]).slice(0, 3).map(Number);
+  var sgm = Math.sqrt(K.sigma_tmin_loo[s] * K.sigma_tmin_loo[s] + K.sigma_tmax_loo[s] * K.sigma_tmax_loo[s]) / 2, eM = errore69(s, anno, 'pianura', 'media');
+  av.hidden = false;
+  av.innerHTML = '<strong>Dettaglio fine: stima del modello, non una misura.</strong> Le celle da 1 km restano quelle dei dati (la loro media non cambia). <strong>La mappa mostra la media</strong>: il modello sposta solo la minima, quindi la media si sposta della metà dello spostamento della minima; la massima resta piatta, quella della cella. ' +
+    'Errore di ogni pixel: circa ± ' + n1_19(Math.sqrt(eM * eM + ERR_FINE19 * ERR_FINE19)) + ' °C (± ' + n1_19(eM) + ' dei dati e circa ± ' + n1_19(ERR_FINE19) + ' del modello), dello stesso ordine dello scarto fra zone costruite e pianura (circa 1,3 °C): differenze fra pixel vicini minori di circa 1 °C non si distinguono dall\'errore. ' +
+    'Corregge lo scarto delle zone costruite; provato su 4 centraline in 3 città, contro la media delle centraline di pianura e non contro la cella da 1 km. Dettagli: «Spiegazione avanzata» (tocca un punto) e il <a href="metodo.html#dettaglio-fine">metodo</a>.';
+  if (F19.key === key && F19.img) { F19.img.setAttribute('visibility', 'visible'); return; }
+  F19.key = key;
+  var D_ = F19.dati, w = D_.w, h = D_.h, cv = F19.cv || (F19.cv = document.createElement('canvas')); cv.width = w; cv.height = h;
+  var cx = cv.getContext('2d'), im = cx.createImageData(w, h), vals = valoriFine19(s, anno), kk = (K.k_tmin[s] + K.k_tmax_applicato[s]) / 2, nn = 0, nc = K.finestra.righe * K.finestra.colonne, som = new Float64Array(nc), cnt = new Float64Array(nc);
+  // la riduzione delle differenze piccole sposta un poco la media di ogni cella: la si toglie, cosi' la media della cella resta quella del dato
+  for (var p0 = 0; p0 < w * h; p0++) { var q0 = D_.cella[p0]; if (q0 < 0) continue; som[q0] += riduci19(kk * D_.a[p0] / 127, sgm); cnt[q0]++; }
+  var spost = new Float64Array(nc); for (var z = 0; z < nc; z++) spost[z] = cnt[z] ? som[z] / cnt[z] : 0; F19.spost = spost; F19.spostKey = key;
+  for (var p = 0; p < w * h; p++) {
+    var q = D_.cella[p]; if (q < 0 || !vals[q]) continue;
+    var tm = (vals[q][0] + vals[q][1]) / 2, d = riduci19(kk * D_.a[p] / 127, sgm) - spost[q], c = coloreDet(tm + d), o = p * 4;
+    // stessi colori della mappa sotto: opacita' scelta dall'utente mescolata con lo sfondo, strato opaco (nasconde la cella da 1 km sotto)
+    im.data[o] = c[0] * alfa + bgc[0] * (1 - alfa); im.data[o + 1] = c[1] * alfa + bgc[1] * (1 - alfa); im.data[o + 2] = c[2] * alfa + bgc[2] * (1 - alfa); im.data[o + 3] = 255; nn++;
+  }
+  cx.putImageData(im, 0, 0);
+  var M = K.finestra, S = PG.passo_gradi;
+  if (!F19.img) { F19.img = sv('image', {preserveAspectRatio:'none', 'class':'strato-fine19', style:'image-rendering:auto', 'pointer-events':'none'}); A69.strato.insertAdjacentElement('afterend', F19.img); }
+  F19.img.setAttribute('x', M.J0 * PR); F19.img.setAttribute('y', M.I0); F19.img.setAttribute('width', M.colonne * PR); F19.img.setAttribute('height', M.righe);
+  F19.img.setAttribute('href', cv.toDataURL('image/png')); F19.img.setAttribute('visibility', 'visible'); F19.img.setAttribute('opacity', 1); F19.img.setAttribute('data-pixel', nn);
+}
+function pixelFine19(ev){
+  if (!F19.on || A69.tipo !== 'aria' || A69.luogo !== 'reggio' || !F19.dati || !pronto19()) return;
+  var s = stato.stagione, anno = stato.anno, r = A69.svg.getBoundingClientRect(), v = A69.vista, M = F19.M.finestra, K = F19.M, S = PG.passo_gradi;
+  var X = v.x + (ev.clientX - r.left) / r.width * v.w, Y = v.y + (ev.clientY - r.top) / r.height * v.h, lon = PG.lon_angolo_alto_sinistra + X / PR * S, lat = PG.lat_angolo_alto_sinistra - Y * S;
+  var px = Math.floor((lon - M.ovest) / (M.est - M.ovest) * F19.dati.w), py = Math.floor((M.nord - lat) / (M.nord - M.sud) * F19.dati.h), e = g69('fine19-pixel');
+  if (px < 0 || py < 0 || px >= F19.dati.w || py >= F19.dati.h) { e.hidden = false; e.textContent = 'Il dettaglio fine copre solo la parte di Reggio con il riquadro colorato in più. Fuori da lì c\'è solo la cella da 1 km.'; return; }
+  var q = F19.dati.cella[py * F19.dati.w + px], vals = valoriFine19(s, anno)[q]; if (!vals) return;
+  var dev = F19.dati.a[py * F19.dati.w + px] / 127, sn = K.sigma_tmin_loo[s], sxx = K.sigma_tmax_loo[s];
+  var kk = (K.k_tmin[s] + K.k_tmax_applicato[s]) / 2, sgm = Math.sqrt(sn * sn + sxx * sxx) / 2, sp = F19.spost ? F19.spost[q] : 0, dm = riduci19(kk * dev, sgm) - sp;
+  var dn = riduci19(K.k_tmin[s] * dev, sn), dx = riduci19(K.k_tmax_applicato[s] * dev, sxx), tn = vals[1] + dn, tx = vals[0] + dx, tm = (vals[0] + vals[1]) / 2 + dm, eM = errore69(s, anno, 'pianura', 'media');
+  e.hidden = false;
+  e.innerHTML = '<strong>Pixel di circa 10 m (stima del modello, non una misura):</strong> aria a 2 m, media circa ' + n1_69(tm) + ' °C, ± ' + n1_69(Math.sqrt(eM * eM + ERR_FINE19 * ERR_FINE19)) + '. Minima circa ' + n1_69(tn) + ' °C, massima circa ' + n1_69(tx) + ' °C (come la cella: il dettaglio fine vale solo per la minima). La cella da 1 km vale ' + n1_69((vals[0] + vals[1]) / 2) + ' °C (dato). Costruito intorno (150 m): ' + Math.round(100 * Math.max(0, Math.min(1, (F19.M.frazione_costruita_media_finestra + dev)))) + '% circa.';
+}
+(function(){
+  var d0 = disegna69; disegna69 = function(){ d0(); fine19(); };
+  var o0 = opacita69; opacita69 = function(){ o0(); if (F19.on) { F19.key = ''; fine19(); } };
+  var oi = imposta69; imposta69 = function(t, i){ oi(t, i); fine19(); };
+  var ol = luogoAria19; luogoAria19 = function(l){ ol(l); fine19(); };
+  ['semplice-reggio', 'semplice-provincia'].forEach(function(id){ var x = g69(id); if (x) x.addEventListener('click', function(){ setTimeout(fine19, 0); }); });
+  window.addEventListener('load', function(){ A69.svg.addEventListener('pointerup', pixelFine19); });
+  if (document.readyState === 'complete') A69.svg.addEventListener('pointerup', pixelFine19);
+})();
+window.FINE19 = {stato:F19, vals:valoriFine19};
+// ===== fine 19.5 =====
 
 disegnaLegenda(); disegnaPiede(); fissaAltezze(); ARIA69.avvia(); aggiorna();
 if (stato.schedaAperta) scheda(true);
