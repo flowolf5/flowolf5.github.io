@@ -228,6 +228,18 @@ footer .contenitore{padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (max-width:999px){#dettagli .griglia{display:flex;flex-direction:column}#dettagli .griglia>*{width:auto;min-width:0}body{padding-bottom:0}}
 #dettagli .gruppo-spostato{margin:8px 0}
 .semplice-nascosto{display:none !important}
+/* 33: selezione di punti e aree */
+#semplice.tipo-aria .area-comandi,#semplice.tipo-aria #area-aiuto{display:none !important}
+#area33{margin:8px 0}
+#area33 .com33{display:flex;flex-wrap:wrap;gap:8px}
+#area33 button{font:inherit;min-height:44px;padding:6px 14px;border:2px solid var(--accento);border-radius:10px;background:var(--carta);color:var(--accento);font-weight:700;cursor:pointer}
+#area33 button[aria-pressed="true"]{background:var(--accento);color:#fff}
+#area33 button:disabled{opacity:.5;cursor:default}
+#area33 button:focus-visible{outline:3px solid #1f4e79;outline-offset:2px}
+#area33-msg{margin:6px 0 0;font-size:.95rem;line-height:1.4}
+#area33-scheda{margin:8px 0 0;border:1px solid var(--linea);border-radius:10px;padding:2px 10px;background:var(--carta)}
+#area33-scheda p{margin:6px 0;font-size:1rem;line-height:1.45}
+
 #viste24{margin:8px 0}
 #viste24 button{font:inherit;min-height:44px;padding:6px 14px;border:2px solid #8a4b00;border-radius:10px;background:var(--carta);color:#8a4b00;font-weight:700;cursor:pointer}
 #viste24 button[aria-pressed="true"]{background:#8a4b00;color:#fff}
@@ -3331,7 +3343,7 @@ function legendaProv(v){
 
 // ===== report 69 (passo 14): mappa ARIA a 2 m aperta all'ingresso, mappa SUOLO come seconda (prova_aria_v1.py) =====
 var A69 = {intAria:90, intSuolo:50, tipo:'aria', base:null, S:{}, A:{}, sel:null, pronta:false, WT:PW * PR, HT:PH, vista:{x:0, y:0, w:PW * PR, h:PH}, riquadro:false, ci:null, cj:null, kOf:null, cache:{}, caricando:{}, luoghiOk:0};
-var NOTE_ANNI_ARIA = {"estate|2003":"Estate 2003: per ARPAE la più calda dal 1961 in Emilia-Romagna.","estate|2014":"Estate 2014: fresca e piovosa (ISPRA, ARPAE).","estate|2022":"Estate 2022: la seconda più calda dal 1961 in Emilia-Romagna (ARPAE) e la più calda mai registrata in Europa (Copernicus).","autunno|2005":"Autunno 2005: non abbiamo trovato una fonte che lo descriva per intero. Si sa solo che a fine novembre ci furono freddo e neve in pianura (ISPRA).","autunno|2018":"Autunno 2018: il più caldo dal 1961 in Italia (ISPRA). In Emilia-Romagna ottobre fu più caldo del solito di 2,3 °C e novembre fino a 3 °C (temperature massime, ARPAE).","inverno|2006":"Inverno 2006: gennaio freddo in tutta Italia (ISPRA, −0,85 °C rispetto alla media). Per l'Emilia-Romagna non abbiamo trovato un dato.","inverno|2010":"Inverno 2009-2010: molto nevoso (ARPAE); l'aria era di poco sotto la media (ISPRA).","inverno|2013":"Inverno 2013: molto nevoso e piovoso (ARPAE); l'aria era vicina alla media (ISPRA)."}, TXT69 = {"tit_aria":"Che temperatura ha l'aria a Reggio Emilia","frasi_aria":"<p>La mappa mostra la temperatura media dell'aria, a 2 metri da terra. È una stima: ogni numero ha il suo errore.</p><p>Dove ci sono le centraline ARPAE si parte da loro. Dove mancano, si usa un modello.</p><p>Scegli la stagione e l'anno. Poi tocca la mappa: qui a fianco leggi la temperatura, l'errore e da dove viene il valore.</p>","tit_suolo":"Quanto si scalda il suolo a Reggio Emilia","frasi_suolo":"<p>La mappa mostra quanto è caldo il suolo. I dati vengono da un satellite, nei giorni sereni e a un'ora fissa: non è la temperatura dell'aria.</p><p>Il grafico mostra se l'aria di Reggio è stata più calda o più fresca del solito, anno per anno.</p><p>Scegli la stagione e l'anno. Poi tocca la mappa: qui a fianco leggi cosa c'è in quel punto.</p>","onesta_aria":"Aria: stima da centraline ARPAE e da un modello; l'errore è scritto per ogni punto. Suolo: satellite della NASA, nell'altra mappa: non è la temperatura dell'aria. Ogni spiegazione è nei dettagli qui sotto e nel <a href=\"metodo.html#aria-2m\">metodo</a>.","credito_aria":"Fonti: centraline © Arpae Emilia-Romagna (CC BY 4.0) ed Eraclito 91 (Creative Commons Attribution). Contains modified Copernicus Climate Change Service information 2026 (ERA5-Land, CC BY 4.0). Quota: produced using Copernicus WorldDEM-30 (GLO-30) © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. Confini e nomi dei luoghi: ISTAT (CC BY 4.0) e © OpenStreetMap contributors (ODbL). <a href=\"metodo.html#fonti\">Fonti e licenze</a>.","credito_suolo":"Fonti: temperatura del suolo NASA MODIS (MOD11A2 e MYD11A2, dati aperti, fonte NASA). Sfondo: Contains modified Copernicus Sentinel data 2017-2021. Zone: © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium (CC BY 4.0). Aria dei confronti: © Arpae Emilia-Romagna (CC BY 4.0), Contains modified Copernicus Climate Change Service information 2026. Quota: produced using Copernicus WorldDEM-30 (GLO-30) © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. Confini e nomi dei luoghi: ISTAT (CC BY 4.0) e © OpenStreetMap contributors (ODbL). <a href=\"metodo.html#fonti\">Fonti e licenze</a>.","onesta_suolo":"Suolo: satellite della NASA, giorni sereni, non è la temperatura dell'aria. Aria: dati ARPAE, nell'altra mappa. Le celle stimate hanno lo stesso colore delle misure: la scheda del punto dice se è una stima. Ogni spiegazione è nei dettagli qui sotto e nel <a href=\"metodo.html\">metodo</a>.","neve2010":"Rispetto all'aria, il satellite vede il suolo più freddo del solito (in collina e in montagna). La neve spiega in parte questa differenza: nelle medie stagionali, da circa un terzo a due terzi. Il resto non sappiamo spiegarlo.","neve2013":"Rispetto all'aria, il satellite vede il suolo più freddo del solito (in collina e in montagna). La neve spiega in parte questa differenza: nelle medie stagionali, da circa un terzo a due terzi. Il resto non sappiamo spiegarlo."};
+var NOTE_ANNI_ARIA = {"estate|2003":"Estate 2003: per ARPAE la più calda dal 1961 in Emilia-Romagna.","estate|2014":"Estate 2014: fresca e piovosa (ISPRA, ARPAE).","estate|2022":"Estate 2022: la seconda più calda dal 1961 in Emilia-Romagna (ARPAE) e la più calda mai registrata in Europa (Copernicus).","autunno|2005":"Autunno 2005: non abbiamo trovato una fonte che lo descriva per intero. Si sa solo che a fine novembre ci furono freddo e neve in pianura (ISPRA).","autunno|2018":"Autunno 2018: il più caldo dal 1961 in Italia (ISPRA). In Emilia-Romagna ottobre fu più caldo del solito di 2,3 °C e novembre fino a 3 °C (temperature massime, ARPAE).","inverno|2006":"Inverno 2006: gennaio freddo in tutta Italia (ISPRA, −0,85 °C rispetto alla media). Per l'Emilia-Romagna non abbiamo trovato un dato.","inverno|2010":"Inverno 2009-2010: molto nevoso (ARPAE); l'aria era di poco sotto la media (ISPRA).","inverno|2013":"Inverno 2013: molto nevoso e piovoso (ARPAE); l'aria era vicina alla media (ISPRA)."}, TXT69 = {"tit_aria":"Che temperatura ha l'aria a Reggio Emilia","frasi_aria":"<p>La mappa mostra la temperatura media dell'aria, a 2 metri da terra. È una stima: ogni numero ha il suo grado di precisione.</p><p>Dove ci sono le centraline ARPAE si parte da loro. Dove mancano, si usa un modello.</p><p>Scegli la stagione e l'anno. Poi tocca la mappa: qui a fianco leggi la temperatura, l'errore e da dove viene il valore.</p>","tit_suolo":"Quanto si scalda il suolo a Reggio Emilia","frasi_suolo":"<p>La mappa mostra quanto è caldo il suolo. I dati vengono da un satellite, nei giorni sereni e a un'ora fissa: non è la temperatura dell'aria.</p><p>Il grafico mostra se l'aria di Reggio è stata più calda o più fresca del solito, anno per anno.</p><p>Scegli la stagione e l'anno. Poi tocca la mappa: qui a fianco leggi cosa c'è in quel punto.</p>","onesta_aria":"Aria: stima da centraline ARPAE e da un modello; l'errore è scritto per ogni punto. Suolo: satellite della NASA, nell'altra mappa: non è la temperatura dell'aria. Ogni spiegazione è nei dettagli qui sotto e nel <a href=\"metodo.html#aria-2m\">metodo</a>.","credito_aria":"Fonti: centraline © Arpae Emilia-Romagna (CC BY 4.0) ed Eraclito 91 (Creative Commons Attribution). Contains modified Copernicus Climate Change Service information 2026 (ERA5-Land, CC BY 4.0). Quota: produced using Copernicus WorldDEM-30 (GLO-30) © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. Confini e nomi dei luoghi: ISTAT (CC BY 4.0) e © OpenStreetMap contributors (ODbL). <a href=\"metodo.html#fonti\">Fonti e licenze</a>.","credito_suolo":"Fonti: temperatura del suolo NASA MODIS (MOD11A2 e MYD11A2, dati aperti, fonte NASA). Sfondo: Contains modified Copernicus Sentinel data 2017-2021. Zone: © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium (CC BY 4.0). Aria dei confronti: © Arpae Emilia-Romagna (CC BY 4.0), Contains modified Copernicus Climate Change Service information 2026. Quota: produced using Copernicus WorldDEM-30 (GLO-30) © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. Confini e nomi dei luoghi: ISTAT (CC BY 4.0) e © OpenStreetMap contributors (ODbL). <a href=\"metodo.html#fonti\">Fonti e licenze</a>.","onesta_suolo":"Suolo: satellite della NASA, giorni sereni, non è la temperatura dell'aria. Aria: dati ARPAE, nell'altra mappa. Le celle stimate hanno lo stesso colore delle misure: la scheda del punto dice se è una stima. Ogni spiegazione è nei dettagli qui sotto e nel <a href=\"metodo.html\">metodo</a>.","neve2010":"Rispetto all'aria, il satellite vede il suolo più freddo del solito (in collina e in montagna). La neve spiega in parte questa differenza: nelle medie stagionali, da circa un terzo a due terzi. Il resto non sappiamo spiegarlo.","neve2013":"Rispetto all'aria, il satellite vede il suolo più freddo del solito (in collina e in montagna). La neve spiega in parte questa differenza: nelle medie stagionali, da circa un terzo a due terzi. Il resto non sappiamo spiegarlo."};
 var NOMI_QUANDO69 = {primavera:'In primavera', estate:'In estate', autunno:'In autunno', inverno:'In inverno'}, NELL69 = {primavera:'Nella primavera', estate:'Nell\'estate', autunno:'Nell\'autunno', inverno:'Nell\'inverno'};
 function g69(id){ return document.getElementById(id); }
 function u8_69(s){ var b = atob(s), n = b.length, a = new Uint8Array(n); for (var k = 0; k < n; k++) a[k] = b.charCodeAt(k); return a; }
@@ -3351,7 +3363,7 @@ function avvia69(){
   // pulsanti Aria / Suolo davanti a Reggio / Provincia
   var S = g69('semplice'), t = document.createElement('div');
   t.className = 'scelta-tipo'; t.id = 'scelta-tipo'; t.setAttribute('role', 'group'); t.setAttribute('aria-label', 'Mappa dell\'aria o del suolo');
-  t.innerHTML = '<button type="button" id="tipo-aria" aria-pressed="true">Aria a 2 m<small>stima, con l\'errore</small></button><button type="button" id="tipo-suolo" aria-pressed="false">Suolo<small>satellite, giorni sereni</small></button>';
+  t.innerHTML = '<button type="button" id="tipo-aria" aria-pressed="true">Aria a 2 m<small>stima</small></button><button type="button" id="tipo-suolo" aria-pressed="false">Suolo<small>satellite, giorni sereni</small></button>';
   var sl = S.querySelector('.scelta-luogo'); sl.parentNode.insertBefore(t, sl);
   g69('tipo-aria').addEventListener('click', function(){ imposta69('aria'); });
   g69('tipo-suolo').addEventListener('click', function(){ imposta69('suolo'); });
@@ -3576,8 +3588,7 @@ function erroriFasce69(s, anno){
 function disegna69(){
   if (A69.tipo !== 'aria' || !A69.pronta || A69.erroreCelle) return;
   var s = stato.stagione, anno = stato.anno, ok = servono69(s, anno), sc = A69.base.scale[s].scala, C = mappaC();
-  g69('aria-etichetta').textContent = 'Aria a 2 m, media giornaliera · ' + (anno === null ? NOMI_QUANDO69[s].replace('In ', '').replace(/^./, function(c){ return c.toUpperCase(); }) + ', media 2006-2025' : NELL69[s].replace('Nell\'', '').replace('Nella ', '').replace(/^./, function(c){ return c.toUpperCase(); }) + ' ' + anno) + ' · stima (affidabilità 90 %: errore sotto ' +
-    num(Math.min.apply(null, ['pianura', 'collina', 'montagna'].map(function(f){ return errore69(s, anno, f, 'media'); })), 1) + ' – ' + num(Math.max.apply(null, ['pianura', 'collina', 'montagna'].map(function(f){ return errore69(s, anno, f, 'media'); })), 1) + ' °C, secondo la fascia)';
+  g69('aria-etichetta').textContent = 'Aria a 2 m, media giornaliera · ' + (anno === null ? NOMI_QUANDO69[s].replace('In ', '').replace(/^./, function(c){ return c.toUpperCase(); }) + ', media 2006-2025' : NELL69[s].replace('Nell\'', '').replace('Nella ', '').replace(/^./, function(c){ return c.toUpperCase(); }) + ' ' + anno) + ' · stima';
   if (ok) { A69.strato.setAttribute('href', immagine69(s, anno)); opacita69(); }
   A69.svg.setAttribute('data-colorate', ok ? A69.colorate : 0); A69.svg.setAttribute('data-mappa', C ? 'differenza' : 'temperatura');
   if (A69.sel) { A69.marca.setAttribute('x', A69.sel[1] * PR); A69.marca.setAttribute('y', A69.sel[0]); A69.marca.setAttribute('visibility', 'visible'); }
@@ -3591,7 +3602,7 @@ function disegna69(){
   if (anno !== null && anno <= 2005) p.push('<p class="po"><strong>' + anno + ': senza centraline.</strong> Nel nostro archivio le centraline ARPAE partono dal 2006. Qui i valori vengono da Eraclito 91 (ARPAE), corretto per la quota e per la sua distorsione media. Non li possiamo controllare con le centraline: l\'errore scritto è quello degli anni dopo il 2006 e può essere troppo ottimistico.</p>');
   if (anno === 2026) p.push('<p class="po"><strong>2026: provvisorio.</strong> L\'anno non è finito' + (s === 'autunno' ? ': l\'autunno ha i dati fino al 15 novembre' : '') + '. I numeri possono cambiare.</p>');
   p.push('<p class="po"><strong>Zona del Po: stima non validata.</strong> In questa fascia non c\'è nessuna centralina. L\'errore della media è quello della pianura; l\'errore del picco non è noto.</p>');
-  p.push('<p><strong>In pianura la mappa sembra uniforme.</strong> In pianura l\'aria varia meno dell\'errore (poco più di 0,7 °C contro un errore sotto 0,9 °C, con affidabilità 90 %): per questo, qui, la mappa sembra quasi uniforme. Non è un difetto della scala: i dati sono così.</p>');
+  p.push('<p><strong>In pianura la mappa sembra uniforme.</strong> In pianura l\'aria varia meno dell\'errore (poco più di 0,7 °C contro un errore che in 9 casi su 10 è sotto 0,9 °C): per questo, qui, la mappa sembra quasi uniforme. Non è un difetto della scala: i dati sono così.</p>');
   p.push('<p>Fonti: centraline ARPAE e Eraclito 91 (ARPAE, CC BY 4.0), ERA5-Land, MODIS, quota e copertura del suolo. Licenze, numeri e limiti sono nel <a href="metodo.html#aria-2m">metodo</a>.</p>');
   g69('aria-legenda').innerHTML = p.join('');
   stato69(); riga69(); carta69();
@@ -3605,7 +3616,7 @@ function stato69(){
   if (k < 0) { e.textContent = 'Fuori dalla provincia.'; return; }
   var v = valori69(s, anno, k), f = nomeFascia69(fasciaProv(A69.sel[0], A69.sel[1]));
   var vv30 = (typeof C24 !== 'undefined' && typeof F19 !== 'undefined' && F19.on) ? C24.v : 'media', n30 = vv30 === 'giorno' ? ['massima giornaliera', v[0], 'tx'] : vv30 === 'notte' ? ['minima giornaliera', v[1], 'tn'] : ['media giornaliera', (v[0] + v[1]) / 2, 'media'];
-  e.textContent = 'Cella toccata (' + (f === 'Po' ? 'zona del Po' : f) + '): aria a 2 m, ' + n30[0] + ' ' + num(n30[1], 1) + ' °C, stima (affidabilità 90 %: errore sotto ' + num(errore69(s, anno, f, n30[2]), 1) + ' °C).';
+  e.textContent = 'Cella toccata (' + (f === 'Po' ? 'zona del Po' : f) + '): aria a 2 m, ' + n30[0] + ' ' + num(n30[1], 1) + ' °C, stima.';
 }
 // riga sotto la mappa e scala nel blocco semplice
 function riga69(){
@@ -3613,7 +3624,7 @@ function riga69(){
   var d = g69('semplice-scala'), sc = A69.base ? A69.base.scale[stato.stagione].scala : null;
   if (sc) { var t = tacche65(sc), h = mappaC() ? scalaSemplice(RDBU, '−2 °C o meno', '0 = come zone simili', '+2 °C o più') : scalaSemplice(PAL, t[0], t[1], t[2]); if (d.innerHTML !== h) d.innerHTML = h; }
   var r = mappaC() ? 'Azzurro vuol dire più fresco di zone simili alla stessa quota, terracotta più caldo. Differenze sotto circa 1 °C non si distinguono.' :
-    'Dal blu (freddo) al rosso scuro (caldo). La scala è la stessa per ogni stagione e ogni anno, da −5 a 40 °C. Il numero e l\'errore sono nella scheda del punto.';
+    'Dal blu (freddo) al rosso scuro (caldo). La scala è la stessa per ogni stagione e ogni anno, da −5 a 40 °C. Il numero è nella scheda del punto.';
   if (g69('semplice-riga').textContent !== r) g69('semplice-riga').textContent = r;
   var nk = stato.anno === null ? null : stato.stagione + '|' + stato.anno, nt = nk && NOTE_ANNI_ARIA[nk], ne = g69('nota-anno65'), hh = nt ? esc(nt) + ' <a href="metodo.html#fonti-anni">Fonti</a>' : '';
   if (ne.innerHTML !== hh) { ne.innerHTML = hh; ne.hidden = !nt; }
@@ -3731,7 +3742,7 @@ function vicine72(s, anno, i, j, maxKm){
   P.mis.forEach(function(r){
     if (r[1] !== anno) return;
     var z = A69.stz[r[0]], d = distKm69(ll[0], ll[1], z.lat, z.lon);
-    if (d <= maxKm) out.push({z:z, d:d, pmax:r[2], dmax:r[3], pmin:r[4], dmin:r[5], media:r[6]});
+    if (d <= maxKm) out.push({z:z, d:d, pmax:r[2], dmax:r[3], pmin:r[4], dmin:r[5], media:r[6], nx:r[7], nn:r[8], nd:r[9]});
   });
   return out.sort(function(a, b){ return a.d - b.d; });
 }
@@ -3780,14 +3791,14 @@ carta69 = function(){
   else if (anno <= 2005) { bCal = bFre = '—'; tCal = tFre = 'prima del 2006 niente picchi'; }
   else if (anno === 2026) { bCal = pcal ? n1_69(pcal.pmax) + '°' : '—'; tCal = pcal ? 'misurato, anno in corso' : 'anno in corso'; bFre = pfre ? n1_69(pfre.pmin) + '°' : '—'; tFre = pfre ? 'misurato, anno in corso' : 'anno in corso'; }
   else {
-    if (pcal) { bCal = n1_69(pcal.pmax) + '°'; tCal = giorno72(pcal.dmax, s, anno) + ' · misurato a ' + distTesto69(pcal.d); }
-    else if (sx !== null) { bCal = '≈ ' + n1_69(sx) + '°'; tCal = fas === 'Po' ? 'errore non noto · stima non validata, zona del Po' : 'stima (' + aff22(ev.p90_abs) + ')'; }
+    if (pcal) { bCal = n1_69(pcal.pmax) + '°'; tCal = giorno72(pcal.dmax, s, anno) + ' · misurato dalla centralina di ' + esc(pcal.z.nome) + ', a ' + distTesto69(pcal.d); }
+    else if (sx !== null) { bCal = '≈ ' + n1_69(sx) + '°'; tCal = fas === 'Po' ? 'errore non noto · stima non validata, zona del Po' : 'stima'; }
     else { bCal = '—'; tCal = 'nessuna stima qui'; }
-    if (pfre) { bFre = n1_69(pfre.pmin) + '°'; tFre = giorno72(pfre.dmin, s, anno) + ' · misurato a ' + distTesto69(pfre.d); }
-    else { bFre = '—'; tFre = 'nessuna centralina entro 10 km: non si stima'; }
+    if (pfre) { bFre = n1_69(pfre.pmin) + '°'; tFre = giorno72(pfre.dmin, s, anno) + ' · misurato dalla centralina di ' + esc(pfre.z.nome) + ', a ' + distTesto69(pfre.d); }
+    else { bFre = '—'; tFre = 'nessuna centralina vicina con dati sufficienti: non si stima'; }
   }
   h.push('<div class="scheda72"><span class="et72">' + esc(titolo) + '</span><div class="bl72">' +
-    '<div><span class="et72">Media</span><span class="n72" style="border-bottom:6px solid ' + colCss72(coloreDet(tm)) + '">' + n1_69(tm) + '°</span><span class="t72">stima (' + aff22(eM) + ')</span></div>' +
+    '<div><span class="et72">Media</span><span class="n72" style="border-bottom:6px solid ' + colCss72(coloreDet(tm)) + '">' + n1_69(tm) + '°</span><span class="t72">stima</span></div>' +
     '<div><span class="et72 caldo72">Picco caldo</span><span class="n72 caldo72">' + bCal + '</span><span class="t72">' + tCal + '</span></div>' +
     '<div><span class="et72 freddo72">Picco freddo</span><span class="n72 freddo72">' + bFre + '</span><span class="t72">' + tFre + '</span></div></div></div>');
   h.push('<p>' + quando69(s, anno) + ', qui la temperatura media dell\'aria ' + (era ? 'è stata' : 'è') + ' di ' + num(tm, 1) + ' °C (stima, ' + aff22(eM) + '). ' +
@@ -3840,15 +3851,15 @@ carta69 = function(){
 
 // ===== passo 19: Reggio/Provincia per l'aria, scheda smart, testi corti (prova_passo19_v1.py) =====
 var A19 = {legendaAperta:false};
-TXT69.frasi_aria = '<p>Temperatura dell\'aria a 2 metri, stimata (media, massima o minima, secondo la vista):  ogni numero ha il suo errore. Scegli stagione e anno, poi tocca la mappa.</p>';
+TXT69.frasi_aria = '<p>Temperatura dell\'aria a 2 metri, stimata. Media, massima o minima, secondo la vista: ogni numero ha il suo grado di precisione. Scegli stagione e anno, poi tocca la mappa.</p>';
 TXT69.frasi_suolo = '<p>Temperatura del suolo vista dal satellite nei giorni sereni: non è la temperatura dell\'aria. Scegli stagione e anno, poi tocca la mappa.</p>';
-TXT69.onesta_aria = 'Aria: stima da centraline ARPAE e da un modello, con l\'errore. Il suolo è nell\'altra mappa. <a href="metodo.html#aria-2m">Metodo</a>.';
+TXT69.onesta_aria = 'Aria: stima da centraline ARPAE e da un modello. Il suolo è nell\'altra mappa. <a href="metodo.html#aria-2m">Metodo</a>.';
 TXT69.onesta_suolo = 'Suolo: satellite della NASA, giorni sereni; non è la temperatura dell\'aria (quella è nell\'altra mappa). <a href="metodo.html">Metodo</a>.';
 var ERR_FINE19 = 0.5; // errore del modello fine mostrato (74f): circa 0,5 gradi (0,58 e 0,60 in primavera e autunno nel controllo su Modena e Parma)
 function n1_19(x){ return num(Math.round(x * 10) / 10, 1); }
-// 76: «affidabilità 90 %»: nove volte su dieci l'errore è più piccolo di questo margine (la percentuale va sempre scritta con il margine)
-function aff22(x, dec){ return 'affidabilità 90 %: errore sotto ' + num(Math.round(x * Math.pow(10, dec || 1)) / Math.pow(10, dec || 1), dec || 1) + ' °C'; }
-var ERR90_FINE19 = 0.8; // 76: errore del modello fine con affidabilità 90 % (errore tipico 0,5 x 1,645, errori circa normali)
+// 76: nove volte su dieci l'errore è più piccolo di questo margine (si scrive «in 9 casi su 10 la stima sbaglia meno di X»)
+function aff22(x, dec){ return 'in 9 casi su 10 la stima sbaglia meno di ' + num(Math.round(x * Math.pow(10, dec || 1)) / Math.pow(10, dec || 1), dec || 1) + ' °C'; }
+var ERR90_FINE19 = 0.8; // 76: errore del modello fine, 90 % dei casi (errore tipico 0,5 x 1,645, errori circa normali)
 // ---------- 19.2 Reggio / Provincia per l'aria
 A69.luogo = 'prov';
 function vistaReggio19(){
@@ -3914,7 +3925,7 @@ function reggio19(){
 // la legenda lunga sotto la mappa sta dentro un riquadro chiuso
 function legendaDentro19(){
   var e = g69('aria-legenda'); if (!e || e.querySelector('details.come19')) return;
-  var inner = e.innerHTML; e.innerHTML = '<details class="come19"' + (A19.legendaAperta ? ' open' : '') + '><summary>Come leggere la mappa e quanto fidarsi</summary><p id="reggio19-lungo">' + (typeof F19 !== 'undefined' && F19.reggioLungo && A69.luogo === 'reggio' ? F19.reggioLungo : '') + '</p>' + inner + '</details>';
+  var inner = e.innerHTML; e.innerHTML = '<details class="come19"' + (A19.legendaAperta ? ' open' : '') + '><summary>Come leggere la mappa e quanto fidarsi</summary><p id="reggio19-lungo">' + (typeof F19 !== 'undefined' && F19.reggioLungo && A69.luogo === 'reggio' ? F19.reggioLungo : '') + '</p><p id="nota34"></p><p id="metodo34">Prima del 2006 i dati sono di Eraclito, un\'analisi di ARPAE su griglia. Dal 2006 ci sono le centraline.</p>' + inner + '</details>';
   e.querySelector('details').addEventListener('toggle', function(){ A19.legendaAperta = this.open; });
 }
 // ---------- 19.3 scheda smart
@@ -3928,7 +3939,7 @@ function prima19(s, k, fas){
   return '<div class="pa19"><strong>Confronto medie precedenti</strong><span class="per22">2003-2012 contro 2016-2025</span>' +
     '<p>Nel 2016-2025 la temperatura media ' + nomeStag72(s) + ' è stata ' + num(Math.abs(c.d), 2) + ' °C ' + (c.d >= 0 ? 'più alta' : 'più bassa') + ' che nel 2003-2012 (' + num(c.pa.ade, 2) + ' °C contro ' + num(c.pa.pri, 2) + ' °C; ' + aff22(c.er, 2) + '). ' +
     (c.segn ? 'È più grande dell\'errore.' : 'Non si distingue dall\'errore.') + '</p>' +
-    '<p class="per22">Il metodo cambia nel 2006: prima, Eraclito (analisi ARPAE su griglia, non centraline singole).</p></div>';
+    '</div>';
 }
 function doveBreve19(ll, raggio){
   var API = window.S61API; if (!API) return '';
@@ -3957,18 +3968,22 @@ carta69 = function(){
   else if (anno <= 2005) { bCal = bFre = '—'; tCal = tFre = 'prima del 2006 niente picchi'; }
   else if (anno === 2026) { bCal = pcal ? n1_69(pcal.pmax) + '°' : '—'; tCal = pcal ? 'misurato, anno in corso' : 'anno in corso'; bFre = pfre ? n1_69(pfre.pmin) + '°' : '—'; tFre = pfre ? 'misurato, anno in corso' : 'anno in corso'; }
   else {
-    if (pcal) { bCal = n1_69(pcal.pmax) + '°'; tCal = giorno72(pcal.dmax, s, anno) + ' · misurato a ' + distTesto69(pcal.d); }
-    else if (sx !== null) { bCal = '≈ ' + n1_69(sx) + '°'; tCal = fas === 'Po' ? 'errore non noto · stima non validata, zona del Po' : 'stima (' + aff22(evt.p90_abs) + ')'; }
+    if (pcal) { bCal = n1_69(pcal.pmax) + '°'; tCal = giorno72(pcal.dmax, s, anno) + ' · misurato dalla centralina di ' + esc(pcal.z.nome) + ', a ' + distTesto69(pcal.d); }
+    else if (sx !== null) { bCal = '≈ ' + n1_69(sx) + '°'; tCal = fas === 'Po' ? 'errore non noto · stima non validata, zona del Po' : 'stima'; }
     else { bCal = '—'; tCal = 'nessuna stima qui'; }
-    if (pfre) { bFre = n1_69(pfre.pmin) + '°'; tFre = giorno72(pfre.dmin, s, anno) + ' · misurato a ' + distTesto69(pfre.d); }
-    else { bFre = '—'; tFre = 'nessuna centralina entro 10 km: non si stima'; }
+    if (pfre) { bFre = n1_69(pfre.pmin) + '°'; tFre = giorno72(pfre.dmin, s, anno) + ' · misurato dalla centralina di ' + esc(pfre.z.nome) + ', a ' + distTesto69(pfre.d); }
+    else { bFre = '—'; tFre = 'nessuna centralina vicina con dati sufficienti: non si stima'; }
   }
   var misurati = (misCal || misFre) && anno !== null && anno >= 2006;
   h.push('<div class="scheda72"><span class="et72">' + esc(titolo) + '</span><div class="bl72">' +
     (function(){ var v24 = (typeof F19 !== 'undefined' && F19.on && typeof C24 !== 'undefined' && A69.luogo === 'reggio') ? C24.v : 'media', ve = v24 === 'giorno' ? tx : v24 === 'notte' ? tn : tm, er = v24 === 'giorno' ? eX : v24 === 'notte' ? eN : eM, lb = v24 === 'giorno' ? 'Massima' : v24 === 'notte' ? 'Minima' : 'Media';
-      return '<div data-vista="' + v24 + '"><span class="et72">' + lb + '</span><span class="n72" style="border-bottom:6px solid ' + colCss72(coloreDet(ve)) + '">' + n1_69(ve) + '°</span><span class="t72">' + (v24 !== 'media' ? 'cella da 1 km, come la vista ' + (v24 === 'giorno' ? 'Giorno' : 'Notte') + ' · ' : '') + (anno !== null && anno <= 2005 ? 'senza centraline, ' : '') + 'stima (' + aff22(er) + ')</span></div>'; })() +
+      return '<div data-vista="' + v24 + '"><span class="et72">' + lb + '</span><span class="n72" style="border-bottom:6px solid ' + colCss72(coloreDet(ve)) + '">' + n1_69(ve) + '°</span><span class="t72">' + (v24 !== 'media' ? 'cella da 1 km, come la vista ' + (v24 === 'giorno' ? 'Giorno' : 'Notte') + ' · ' : '') + (anno !== null && anno <= 2005 ? 'senza centraline, ' : '') + 'stima</span></div>'; })() +
     '<div><span class="et72 caldo72">Picco caldo</span><span class="n72 caldo72">' + bCal + '</span><span class="t72">' + tCal + '</span></div>' +
     '<div><span class="et72 freddo72">Picco freddo</span><span class="n72 freddo72">' + bFre + '</span><span class="t72">' + tFre + '</span></div></div>');
+  var SOGLIA_NOTA34 = 0.9;   // sotto questa frazione di giorni la scheda dice «mancano alcuni giorni» (la soglia minima del 50 % sta nei dati: test91/picchi92.py)
+  var n34c = pcal && pcal.nx < SOGLIA_NOTA34 * pcal.nd ? 'Picco caldo: mancano alcuni giorni (' + pcal.nx + ' su ' + pcal.nd + '): il picco può essere più basso del vero.' : '';
+  var n34f = pfre && pfre.nn < SOGLIA_NOTA34 * pfre.nd ? 'Picco freddo: mancano alcuni giorni (' + pfre.nn + ' su ' + pfre.nd + '): il picco può essere più alto del vero.' : '';
+  if (anno !== null && anno >= 2006 && anno <= 2025 && (n34c || n34f)) h.push('<p class="aria-nota nota-giorni36">' + (n34c ? esc(n34c) : '') + (n34c && n34f ? ' ' : '') + (n34f ? esc(n34f) : '') + '</p>');
   if (!leggero) h.push(prima19(s, k, fas));
   if (A69.toccato) h.push(doveBreve19(ll, 500));
   if (misurati || (sx !== null && anno >= 2006)) h.push('<p class="cr19">Giorni e valori misurati: © Arpae Emilia-Romagna (CC BY 4.0), elaborati dal progetto. Le stime sono calcoli del progetto.</p>');
@@ -3993,9 +4008,19 @@ carta69 = function(){
     return '<li>«' + esc(x.z.nome) + '», a ' + distTesto69(x.d) + ', quota ' + x.z.z + ' m. ' + (x.pmax !== null ? 'Giorno più caldo ' + n1_69(x.pmax) + ' °C il ' + giorno72(x.dmax, s, anno) + '. ' : '') + (x.pmin !== null ? 'Notte più fredda ' + n1_69(x.pmin) + ' °C il ' + giorno72(x.dmin, s, anno) + '.' : '') + '</li>'; }).join('') + '</ul>');
   if (anno !== null && anno >= 2006 && anno <= 2025 && sx !== null) av.push(fas === 'Po' ? '<p>Picco caldo stimato per questa cella: circa ' + n1_69(sx) + ' °C, <strong>errore non noto</strong>. <strong>Zona del Po: stima non validata</strong>, qui non ci sono centraline.</p>' :
     '<p>Picco caldo stimato per questa cella: circa ' + n1_69(sx) + ' °C (' + aff22(evt.p90_abs) + '). Vale dal 2006. In inverno e in montagna l\'errore è più grande (in ' + esc(s) + ': ' + aff22(ev[s].p90_abs) + ').</p>');
-  av.push('<p>Il picco freddo non è validato: lo mostriamo solo se c\'è una centralina entro 10 km, con il valore misurato.</p>');
-  var cf = leggero ? null : confronto22(s, k, fas);
-  if (cf) av.push('<h3>Confronto medie precedenti</h3><p>Nel 2016-2025 la temperatura media ' + nomeStag72(s) + ' è stata ' + num(Math.abs(cf.d), 2) + ' °C ' + (cf.d >= 0 ? 'più alta' : 'più bassa') + ' che nel 2003-2012 (' + num(cf.pa.ade, 2) + ' °C contro ' + num(cf.pa.pri, 2) + ' °C; ' + aff22(cf.er, 2) + '). ' + (cf.segn ? 'La differenza è più grande dell\'errore.' : 'La differenza non si distingue dall\'errore.') + ' Sono due blocchi di anni, non un ritmo di crescita. Il margine tiene conto della variabilità fra gli anni e del metodo. Dal 2006 ci sono le centraline; nel 2003-2005 i valori vengono da Eraclito (analisi di dati misurati da ARPAE su griglia, non da centraline singole): il metodo cambia nel 2006. Nei grafici delle anomalie il riferimento è 1991-2010. <a href="metodo.html#prima-adesso">Come lo abbiamo controllato</a></p>');
+  av.push('<p>Il picco freddo non è validato: lo mostriamo solo se c\'è una centralina entro 10 km con dati per metà dei giorni. Il valore è misurato.</p>');
+  var cf = leggero ? null : confronto22(s, k, fas), c34 = leggero ? null : conf34(s, k);
+  if (c34 && c34.attesa) av.push('<h3>Confronto medie precedenti</h3><p>Sto caricando il riferimento 1986-2006…</p>');
+  else if (c34 && c34.manca) av.push('<h3>Confronto medie precedenti</h3><p>Per questo punto non c\'è il riferimento 1986-2006: mancano i dati di Eraclito. Non inventiamo un numero.</p>');
+  else if (c34) av.push('<h3>Confronto medie precedenti</h3><p>La temperatura media ' + nomeStag72(s) + ' è stata di ' + num(c34.r, 2) + ' °C nel riferimento 1986-2006. Nel 2003-2012 è stata di ' + num(c34.a, 2) + ' °C. Nel 2016-2025 è stata di ' + num(c34.b, 2) + ' °C.</p>' +
+    '<p>La differenza dal riferimento è ' + num(c34.d1, 2) + ' °C nel 2003-2012. Nel 2016-2025 è ' + num(c34.d2, 2) + ' °C.</p>' +
+    '<p>I centri dei periodi sono 1996 (riferimento), 2007,5 e 2020,5. Dal riferimento al 2003-2012 passano ' + num(c34.n1, 1) + ' anni: ' + num(c34.x1, 2) + ' °C ogni 10 anni. Dal riferimento al 2016-2025 ne passano ' + num(c34.n2, 1) + ': ' + num(c34.x2, 2) + ' °C ogni 10 anni.</p>' +
+    '<p>Il riferimento usa Eraclito 61 fino al 2005. Sono dati ARPAE su una griglia da 5 km. Sono corretti per la quota.</p>' +
+    '<p>Per il 2006 la fonte è l\'aria di questa pagina: centraline ARPAE e modello. L\'inverno 2006 usa ancora Eraclito.</p>' +
+    '<p>Eraclito 61 e 91 possono differire fino a 0,62 °C. Vale prima del 2006.</p><p>Il 2003-2012 e il riferimento condividono gli anni 2003-2006.</p><p>Nel 2003-2005 il 2003-2012 usa Eraclito 91. Il riferimento usa Eraclito 61.</p>' +
+    '<p>Il metodo cambia nel 2006: prima, Eraclito (analisi ARPAE su griglia, non centraline singole). Dopo, le centraline.</p>' +
+    (cf ? '<p>Fra il 2016-2025 e il 2003-2012 la differenza è ' + num(Math.abs(cf.d), 2) + ' °C (' + aff22(cf.er, 2) + '). ' + (cf.segn ? 'La differenza è più grande dell\'errore.' : 'La differenza non si distingue dall\'errore.') + '</p>' : '') +
+    '<p>Il confronto con il riferimento è meno solido in pianura. Vale per la primavera e per l\'estate. Lì l\'errore è vicino alla differenza.</p><p>Nei grafici delle anomalie il riferimento è 1991-2010.</p><p><a href="metodo.html#prima-adesso">Come lo abbiamo controllato</a></p>');
   else av.push('<h3>Confronto medie precedenti</h3><p>Per questo punto non c\'è il confronto (mancano dati).</p>');
   var T86 = {"r": {"inverno|pianura": {"a": 3.53, "b": 4.19, "d": 0.66, "e": 0.25}, "inverno|collina": {"a": 3.27, "b": 4.53, "d": 1.26, "e": 0.3}, "inverno|montagna": {"a": 1.75, "b": 3.01, "d": 1.26, "e": 0.29}, "primavera|pianura": {"a": 13.14, "b": 13.59, "d": 0.46, "e": 0.46}, "primavera|collina": {"a": 11.46, "b": 12.37, "d": 0.91, "e": 0.16}, "primavera|montagna": {"a": 8.22, "b": 9.08, "d": 0.85, "e": 0.25}, "estate|pianura": {"a": 23.51, "b": 24.45, "d": 0.94, "e": 0.67}, "estate|collina": {"a": 21.49, "b": 22.93, "d": 1.44, "e": 0.34}, "estate|montagna": {"a": 17.88, "b": 19.25, "d": 1.36, "e": 0.57}, "autunno|pianura": {"a": 14.02, "b": 14.96, "d": 0.94, "e": 0.43}, "autunno|collina": {"a": 12.74, "b": 14.02, "d": 1.28, "e": 0.2}, "autunno|montagna": {"a": 10.1, "b": 11.2, "d": 1.09, "e": 0.31}}, "ordine": ["inverno|pianura", "inverno|collina", "inverno|montagna", "primavera|pianura", "primavera|collina", "primavera|montagna", "estate|pianura", "estate|collina", "estate|montagna", "autunno|pianura", "autunno|collina", "autunno|montagna"], "frase": "Per gli anni prima del 2006 usiamo Eraclito 61 (ARPAE). Eraclito 61 e 91 non concordano: differiscono fino a 0,62 °C. Prima del 2006 non c'è nulla per dire quale sia più giusto. In pianura, d'estate e in primavera, l'errore è vicino alla differenza. Per questo il confronto lungo è meno solido."};
   if (!leggero) {
@@ -4034,7 +4059,7 @@ window.SMART19 = {
     var big, pm, tipo = q.tipo;
     if (q.x === null || q.x === undefined) return '<div class="scheda72"><p>In questa vista qui non c\'è un valore.</p></div>';
     big = String(Math.round(q.x)).replace('-', '−') + '°';
-    pm = (tipo === 'misura' ? 'misura del satellite' : 'stima') + (q.err !== null && q.err !== undefined ? ', errore tipico di circa ' + n1_19(q.err) + ' °C' : '');
+    pm = (tipo === 'misura' ? 'misura del satellite' : 'stima');
     var dove = r ? '<p class="dove19"><strong>Dove sei.</strong> ' + esc(window.S61API.frasiDove(r, SP.tipo === 'prov').slice(0, 2).join(' ')) + '</p>' : '<p class="dove19">Sto caricando i nomi dei luoghi…</p>';
     return '<div class="scheda72"><span class="et72">' + esc(quando === 'Media del periodo' ? NOMI_QUANDO69[s].replace('In ', '').replace(/^./, function(c){ return c.toUpperCase(); }) + ', media del periodo' : NELL69[s].replace('Nell\'', '').replace('Nella ', '').replace(/^./, function(c){ return c.toUpperCase(); }) + ' ' + anno) + ' · suolo, non aria</span><div class="bl72">' +
       '<div><span class="et72">Media</span><span class="n72" style="border-bottom:6px solid ' + colCss72(coloreDet(q.x)) + '">' + big + '</span><span class="t72">' + pm + '</span></div>' +
@@ -4086,7 +4111,7 @@ function cancellaArea19(){
 function disegnaArea19(){
   var vecchi = document.querySelectorAll('.area19'); Array.prototype.forEach.call(vecchi, function(e){ e.remove(); });
   if (!Z19.area) return;
-  var M = mappaAttiva19(); if (!M || !M.box || M.box.offsetParent === null) return;
+  var M = mappaAttiva19(); if (A69.tipo === 'aria' || !M || !M.box || M.box.offsetParent === null) return;
   var e = document.createElement('div'); e.className = 'area19'; e.setAttribute('role', 'group'); e.setAttribute('aria-label', 'Area scelta sulla mappa');
   e.innerHTML = '<button type="button" class="man19" id="rett19-sposta" aria-label="Sposta l\'area: frecce per spostare, maiusc più frecce per ridimensionare, Canc per cancellare"></button>' +
     ['no', 'ne', 'so', 'se'].map(function(c){ return '<button type="button" class="man19 ang19 ' + c + '19" data-ang="' + c + '" aria-label="Ridimensiona l\'area dall\'angolo ' + ({no:'in alto a sinistra', ne:'in alto a destra', so:'in basso a sinistra', se:'in basso a destra'})[c] + '"></button>'; }).join('');
@@ -4174,7 +4199,7 @@ function tesserePerArea19(res){
 }
 function pannello19(){
   var z = g69('zoom19');
-  if (!Z19.area || (A69.tipo === 'suolo' && !mappaAttiva19())) { if (z) z.hidden = true; return; }  // suolo di Reggio: niente zoom con foto (non provato)
+  if (!Z19.area || A69.tipo === 'aria' || (A69.tipo === 'suolo' && !mappaAttiva19())) { if (z) z.hidden = true; return; }  // suolo di Reggio: niente zoom con foto (non provato)
   if (!z) {
     z = document.createElement('section'); z.id = 'zoom19'; z.setAttribute('aria-labelledby', 'tit-zoom19');
     var ac = document.querySelector('#semplice .area-comandi'), hook = g69('area-aiuto') || ac; hook.insertAdjacentElement('afterend', z);
@@ -4364,13 +4389,13 @@ function fine19(){
     var tx24 = et24.textContent; if (!/ (massima|minima) giornaliera · /.test(tx24)) F19.etBase = tx24;
     var b24 = F19.etBase || tx24;
     if (C24.v === 'media') et24.textContent = b24;
-    else { var pz24 = b24.split(' · '); et24.textContent = 'Aria a 2 m, ' + (C24.v === 'giorno' ? 'massima' : 'minima') + ' giornaliera · ' + (pz24[1] || '') + ' · stima del modello, errore stimato circa ' + n1_19(ev) + ' °C per pixel'; }
+    else { var pz24 = b24.split(' · '); et24.textContent = 'Aria a 2 m, ' + (C24.v === 'giorno' ? 'massima' : 'minima') + ' giornaliera · ' + (pz24[1] || '') + ' · stima del modello'; }
   }
   av.hidden = false;
   F19.vistaTesto = '<strong>Vista ' + VISTE24.filter(function(v){ return v[0] === C24.v; })[0][1].toLowerCase() + ': stima del modello da satellite e studi pubblicati, non una misura.</strong> Le celle da 1 km restano quelle dei dati: al centro di ogni cella il valore è quello del dato, e fra una cella e l\'altra la mappa è continua. ' +
     'Dentro Reggio il modello aggiunge uno scarto che dipende da cosa c\'è sul posto: parchi, viali alberati, verde diffuso, piazze, edificato denso, acqua. Dove sono lo dicono i satelliti e OpenStreetMap, a 10 m. Quanto cambia l\'aria lo dicono gli studi pubblicati per parchi e verde, e le centraline ARPAE di Modena, Reggio e Parma per campagna ed edificato denso (di notte circa 3 °C in più in città, in estate). ' +
     'Errore stimato di ogni pixel: circa ' + n1_19(ev) + ' °C. Differenze fra pixel vicini minori di circa 1 °C non si distinguono dall\'errore. Dettagli: «Spiegazione avanzata» (tocca un punto) e il <a href="metodo.html#dettaglio-fine">metodo</a>.';
-  av.innerHTML = '<strong>Dettaglio fine: stima del modello da satellite e studi pubblicati, non una misura.</strong> Tocca un punto per la scheda.';
+  av.innerHTML = '<strong>Dettaglio fine: stima del modello da satellite e studi pubblicati, non una misura.</strong> Tocca la mappa per scegliere la cella. Tocca di nuovo dentro la cella per scegliere un pixel da 10 m.';
   if (F19.key === key && F19.img) { F19.img.setAttribute('visibility', 'visible'); return; }
   F19.key = key;
   var w = D_.w, h = D_.h, cv = F19.cv || (F19.cv = document.createElement('canvas')); cv.width = w; cv.height = h;
@@ -4417,12 +4442,12 @@ function conf30(p, s, tx, tn, eg, D){
   var q = q30, qs = qs30, R = {g:'', n:'', s:'', pg:'', pn:'', ps:''};
   var t4 = D.tab[4], t6 = D.tab[6], a4 = t4.g, a6 = eff24(t6, s).g, dd = a4[0] - a6[0], ref = Math.max(a6[2] - a6[0], a6[0] - a6[1]);
   var lo = dd - Math.sqrt(Math.pow(a4[0] - a4[1], 2) + Math.pow(a6[2] - a6[0], 2)), hi = dd + Math.sqrt(Math.pow(a4[2] - a4[0], 2) + Math.pow(a6[0] - a6[1], 2));
-  R.g = 'qui circa ' + q(tx) + ' °C; una strada simile senza alberi circa ' + q(tx - dd) + ' °C. Differenza ' + q(dd) + ' °C (da ' + q(lo) + ' a ' + qs(hi) + '). ' + (Math.abs(dd) > eg ? 'È più grande dell\'errore.' : 'È più piccola dell\'errore (' + q(eg) + ' °C): non è certa.');
-  R.n = 'qui circa ' + q(tn) + ' °C; una strada simile senza alberi circa ' + q(tn) + ' °C. Non sappiamo se sia più fresco o più caldo: il modello la pone a zero (da ' + q(t4.n[1]) + ' a ' + qs(t4.n[2]) + ' °C).';
-  R.pg = '<p><strong>Da dove viene la differenza di giorno.</strong> È l\'effetto preso da Knight 2021 (media di studi, non significativa), uguale per tutti i viali, con variazione fino al 50 % dentro la classe. Non è una misura di questo viale. Per l\'aria, la strada simile senza alberi è l\'edificato denso del modello.</p>' +
+  R.g = 'qui circa ' + q(tx) + ' °C; una strada simile senza alberi circa ' + q(tx - dd) + ' °C. Differenza ' + q(dd) + ' °C: ' + (Math.abs(dd) > eg ? 'abbastanza grande da essere sicura.' : 'troppo piccola per essere sicura.');
+  R.n = 'qui circa ' + q(tn) + ' °C; una strada simile senza alberi circa ' + q(tn) + ' °C. Non sappiamo se sia più fresco o più caldo: il modello la pone a zero.';
+  R.pg = '<p><strong>Margine della differenza di giorno.</strong> La differenza è ' + q(dd) + ' °C, da ' + q(lo) + ' a ' + qs(hi) + ' °C. L\'errore stimato è ' + q(eg) + ' °C: ' + (Math.abs(dd) > eg ? 'la differenza è più grande dell\'errore.' : 'la differenza è più piccola dell\'errore, quindi non è certa.') + '</p>' + '<p><strong>Da dove viene la differenza di giorno.</strong> È l\'effetto preso da Knight 2021 (media di studi, non significativa), uguale per tutti i viali, con variazione fino al 50 % dentro la classe. Non è una misura di questo viale. Per l\'aria, la strada simile senza alberi è l\'edificato denso del modello.</p>' +
     '<p><strong>Intervallo di giorno.</strong> Knight dà per gli alberi in strada da −0,84 a +0,09 °C (p = 0,12). Nella tabella degli effetti del modello l\'intervallo va da ' + q(a4[1]) + ' a ' + qs(a4[2]) + ' °C: viene da Knight, da Meili 2020 (Zurigo, da −0,4 con 20 % di chioma a −0,8 con 80 %: numeri di un modello, non misure) e da Armson 2013. Qui il viale è confrontato con una strada senza alberi, che ha un\'incertezza sua (circa ' + q(ref) + ' °C). Le due incertezze sono sommate: per questo l\'intervallo va da ' + q(lo) + ' a ' + qs(hi) + ' °C. I numeri di Knight non sono cambiati: è stata aggiunta l\'incertezza della strada di riferimento.</p>';
   R.pm = '<p><strong>Meili 2020.</strong> I numeri per Zurigo vengono da un modello (UT&amp;C), non da misure: lo stesso canyon con e senza alberi, simulato. Gli studi sul campo che Meili riporta (Göteborg, Negev, Melbourne) li cita di seconda mano.</p>';
-  R.pn = '<p><strong>Notte.</strong> Knight non dà un numero notturno per l\'aria; dice che sotto gli alberi l\'aria può essere più calda che nei siti aperti. Meili 2020 per Zurigo è neutro (anche questo è un modello, non una misura). A Göteborg +0,2 e +0,6 °C, citati da Meili (seconda mano). Zero e intervallo da ' + q(t4.n[1]) + ' a ' + qs(t4.n[2]) + ' °C sono una scelta del progetto.</p>';
+  R.pn = '<p><strong>Notte.</strong> Per la notte il modello la pone a zero, con un intervallo da ' + q(t4.n[1]) + ' a ' + qs(t4.n[2]) + ' °C.</p><p><strong>Da dove viene.</strong> Knight non dà un numero notturno per l\'aria; dice che sotto gli alberi l\'aria può essere più calda che nei siti aperti. Meili 2020 per Zurigo è neutro (anche questo è un modello, non una misura). A Göteborg +0,2 e +0,6 °C, citati da Meili (seconda mano). Zero e intervallo da ' + q(t4.n[1]) + ' a ' + qs(t4.n[2]) + ' °C sono una scelta del progetto.</p>';
   var C = F19.c82, v = C.su[p], g = C.gr[p], r = g ? C.gruppi[String(g)] : null;
   if (!v || !r) { R.s = 'per questo punto non c\'è il dato del satellite o una strada vicina per il confronto.'; return R; }
   if (!(r.strade_senza_alberi >= 5 && r.pixel_senza_alberi >= 30 && r.ref_mediana !== undefined)) { R.s = 'per le strade «' + esc(r.nome) + '» non ci sono abbastanza strade simili senza alberi: nessun confronto.'; R.ps = '<p><strong>Superficie.</strong> Strade simili senza alberi: ' + r.strade_senza_alberi + ' strade, ' + r.pixel_senza_alberi + ' punti. Ne servono almeno 5 e 30.</p>'; return R; }
@@ -4439,8 +4464,8 @@ function schedaFine30(e, X, D){
     else if (F19.c82err) car = 'Non riesco a caricare il confronto con una strada simile senza alberi.';
     else { F19.ult82 = X.ev; carica82(); car = 'Sto caricando il confronto con una strada simile senza alberi.'; }
   }
-  var g = 'Giorno (massima), ' + esc(t.nome) + ': ' + (R ? R.g : 'qui circa ' + q(X.tx) + ' °C (errore stimato ' + q(X.eg) + ' °C).' + (c === 4 && s !== 'estate' ? ' Il confronto con una strada simile senza alberi vale solo in estate.' : ''));
-  var n = 'Notte (minima): ' + (R ? R.n : 'qui circa ' + q(X.tn) + ' °C (errore stimato ' + q(X.en) + ' °C).');
+  var g = 'Giorno (massima), ' + esc(t.nome) + ': ' + (R ? R.g : 'qui circa ' + q(X.tx) + ' °C.' + (c === 4 && s !== 'estate' ? ' Il confronto con una strada simile senza alberi vale solo in estate.' : ''));
+  var n = 'Notte (minima): ' + (R ? R.n : 'qui circa ' + q(X.tn) + ' °C.');
   var h = '<div class="sc30"><p>' + g + '</p><p>' + n + '</p>';
   if (R) h += '<p>Superficie vista dal satellite (mattina): ' + R.s + '</p>';
   if (car) h += '<p>' + car + '</p>';
@@ -4471,8 +4496,8 @@ function pixelFine19(ev){
   var oi = imposta69; imposta69 = function(t, i){ oi(t, i); fine19(); };
   var ol = luogoAria19; luogoAria19 = function(l){ ol(l); fine19(); };
   ['semplice-reggio', 'semplice-provincia'].forEach(function(id){ var x = g69(id); if (x) x.addEventListener('click', function(){ setTimeout(fine19, 0); }); });
-  window.addEventListener('load', function(){ A69.svg.addEventListener('pointerup', pixelFine19); });
-  if (document.readyState === 'complete') A69.svg.addEventListener('pointerup', pixelFine19);
+  // 33: il pixel si sceglie con il secondo tocco dentro la cella (vedi passo 33)
+  
 })();
 window.FINE19 = {stato:F19, vals:valoriFine19, campi24:campi24, fraseDiff22:fraseDiff22};
 // ===== fine 19.5 =====
@@ -4627,14 +4652,15 @@ function legenda22(){
     f.hidden = !(loc);
     if (loc) {
       var P = F22.perc, dd = P ? P.p95 - P.p5 : null, ee = P && F22.errRep ? F22.errRep : null, tx = 'Colori adattati a Reggio: non confrontabili con la mappa della provincia.';
-      if (dd !== null && ee !== null) tx += '<span id="frase22b">Dentro Reggio la differenza fra i punti è di circa ' + fx(dd) + ', ' + fraseDiff22(dd, ee) + ' (circa ' + fx(ee) + '): i colori dicono dove è più probabile che faccia più caldo, non valori precisi.</span>';
+      if (dd !== null && ee !== null) tx += '<span id="frase22b">I colori mostrano dove è più probabile che faccia più caldo, non valori precisi.</span>';
+      var n34 = g69('nota34'); if (n34) n34.textContent = 'Dentro Reggio la differenza fra i punti è di circa ' + fx(dd) + ', ' + fraseDiff22(dd, ee) + ' (circa ' + fx(ee) + ').';
       if (f.getAttribute('data-k') !== tx) { f.innerHTML = tx; f.setAttribute('data-k', tx); }
     }
   }
 }
 function frecce22(){
   var q = g69('quadrati22'); if (!q) return;
-  q.textContent = A69.luogo === 'reggio' ? 'Il quadratino nero è la cella da circa 1 km che hai toccato. Dentro, il dettaglio fine mostra pixel da 10 m.' : 'Il riquadro grande segna l\'area di Reggio. Il quadratino nero è la cella da circa 1 km che hai toccato.';
+  q.textContent = A69.luogo === 'reggio' ? 'Il quadratino nero è la cella da circa 1 km che hai toccato. Tocca di nuovo dentro il quadratino per scegliere un pixel da 10 m.' : 'Il riquadro grande segna l\'area di Reggio. Il quadratino nero è la cella da circa 1 km che hai toccato.';
 }
 function trasf22(){
   var r = A69.box.getBoundingClientRect(), ctm = A69.svg.getScreenCTM(), M = F19.M.finestra; if (!ctm) return null;
@@ -4731,6 +4757,253 @@ function dopo22(l){
   var o = imposta69;
   imposta69 = function(tipo, inizio){ o(tipo, inizio); colonna22(); if (tipo !== 'aria') sync22(); };
 })();
+
+
+// ===== passo 33: selezione di punti e aree sulla mappa dell'aria (prova_passo33_v1.py) =====
+// Vertici dell'area in unita' della mappa (stesse di A69.vista): restano giusti con lo zoom e il passaggio Reggio/Provincia.
+var P33 = {on:false, v:[], chiusa:false, ver:0, cardKey:'', pix:null, pixKey:'', pixPend:null, sec:false, g:null, giu:null, pronto:false};
+function ok33(){ return !!(A69 && A69.svg && A69.tipo === 'aria'); }
+function pt33(ev){ var r = A69.svg.getBoundingClientRect(), v = A69.vista; return [v.x + (ev.clientX - r.left) / r.width * v.w, v.y + (ev.clientY - r.top) / r.height * v.h]; }
+function sc33(X, Y){ var r = A69.svg.getBoundingClientRect(), v = A69.vista; return [r.left + (X - v.x) / v.w * r.width, r.top + (Y - v.y) / v.h * r.height]; }
+function gr33(X, Y){ return [PG.lon_angolo_alto_sinistra + X / PR * PG.passo_gradi, PG.lat_angolo_alto_sinistra - Y * PG.passo_gradi]; }
+function giro33(a, b, c){ var d = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]); return Math.abs(d) < 1e-9 ? 0 : d; }
+function dentroSeg33(a, b, c){ return Math.min(a[0], b[0]) - 1e-9 <= c[0] && c[0] <= Math.max(a[0], b[0]) + 1e-9 && Math.min(a[1], b[1]) - 1e-9 <= c[1] && c[1] <= Math.max(a[1], b[1]) + 1e-9; }
+// vero se i due segmenti hanno almeno un punto in comune
+function incrocia33(p1, p2, p3, p4){
+  var d1 = giro33(p3, p4, p1), d2 = giro33(p3, p4, p2), d3 = giro33(p1, p2, p3), d4 = giro33(p1, p2, p4);
+  if (((d1 > 0 && d2 < 0) || (d1 < 0 && d2 > 0)) && ((d3 > 0 && d4 < 0) || (d3 < 0 && d4 > 0))) return true;
+  return (d1 === 0 && dentroSeg33(p3, p4, p1)) || (d2 === 0 && dentroSeg33(p3, p4, p2)) || (d3 === 0 && dentroSeg33(p1, p2, p3)) || (d4 === 0 && dentroSeg33(p1, p2, p4));
+}
+function msg33(t){ var m = g69('area33-msg'); if (!m) return; m.innerHTML = t || ''; m.hidden = !t; }   // solo testi fissi, mai testi dell'utente
+function modo33(on){
+  P33.on = on; var b = g69('area33-btn'); if (b) b.setAttribute('aria-pressed', String(on));
+  if (A69.box) A69.box.classList.toggle('box-area-attivo', on);
+}
+function aggiungi33(q){
+  if (P33.chiusa) return;
+  var n = P33.v.length, pu = A69.svg.getBoundingClientRect().width / A69.vista.w;
+  if (n >= 1 && Math.hypot((q[0] - P33.v[0][0]) * pu, (q[1] - P33.v[0][1]) * pu) <= 16) { if (n >= 3) chiudi33(); else msg33("Servono almeno tre punti per chiudere l'area."); return; }
+  if (n >= 1 && Math.hypot((q[0] - P33.v[n - 1][0]) * pu, (q[1] - P33.v[n - 1][1]) * pu) < 6) return;
+  for (var i = 0; i <= n - 3; i++) if (incrocia33(P33.v[n - 1], q, P33.v[i], P33.v[i + 1])) { msg33('Il punto non è stato aggiunto: il lato taglierebbe un altro lato.'); return; }
+  P33.v.push(q); P33.ver++; msg33('');
+  aggiorna33();
+}
+function chiudi33(){
+  var n = P33.v.length;
+  if (P33.chiusa) return;
+  if (n < 3) { msg33("Servono almeno tre punti per chiudere l'area."); return; }
+  for (var i = 1; i <= n - 3; i++) if (incrocia33(P33.v[n - 1], P33.v[0], P33.v[i], P33.v[i + 1])) { msg33("L'area non si chiude: l'ultimo lato taglierebbe un altro lato."); return; }
+  P33.chiusa = true; P33.ver++; modo33(false); msg33('');
+  if (A69.luogo === 'reggio') caricaFine19();   // i pixel da 10 m servono solo ora che l'area è chiusa
+  aggiorna33();
+}
+function annulla33(){
+  if (!P33.v.length) return;
+  var eraChiusa = P33.chiusa; P33.v.pop(); P33.chiusa = false; P33.ver++; P33.cardKey = '';
+  if (eraChiusa && P33.v.length) { modo33(true); msg33("L'area è di nuovo aperta. Tocca la mappa per aggiungere punti."); } else msg33('');
+  aggiorna33();
+}
+function cancella33(){
+  P33.v = []; P33.chiusa = false; P33.ver++; P33.cardKey = ''; msg33(''); aggiorna33();
+}
+// ---------- pixel da 10 m (secondo tocco dentro la cella)
+function pxpy33(X, Y){
+  var D = F19.dati; if (!D) return null; var M = F19.M.finestra, g = gr33(X, Y);
+  var px = Math.floor((g[0] - M.ovest) / (M.est - M.ovest) * D.w), py = Math.floor((M.nord - g[1]) / (M.nord - M.sud) * D.h);
+  return (px < 0 || py < 0 || px >= D.w || py >= D.h) ? null : [px, py];
+}
+function chiavePix33(){ return stato.stagione + '|' + stato.anno + '|' + (typeof C24 !== 'undefined' ? C24.v : ''); }
+function cancellaPixel33(){
+  P33.pix = null; P33.pixPend = null; var e = g69('fine19-pixel'); if (e && !e.hidden) { e.hidden = true; e.innerHTML = ''; }
+  ridisegna33();
+}
+function pixel33(q){
+  if (!(A69.tipo === 'aria' && A69.luogo === 'reggio')) return;
+  if (!F19.on) { F19.on = true; F19.key = ''; fine19(); }   // la lettura del pixel vuole il dettaglio fine acceso
+  var e = g69('fine19-pixel');
+  if (!F19.dati || !pronto19()) { P33.pixPend = q; caricaFine19(); e.hidden = false; e.textContent = 'Sto caricando il dettaglio fine…'; return; }
+  P33.pixPend = null; P33.pix = pxpy33(q[0], q[1]) ? {X:q[0], Y:q[1]} : null; P33.pixKey = chiavePix33();
+  var s = sc33(q[0], q[1]); pixelFine19({clientX:s[0], clientY:s[1]}); ridisegna33();
+  msg33(P33.pix ? 'Pixel scelto, segnato sulla mappa. <a href="#fine19-pixel">Vai alla scheda del pixel</a>.' : '');   // la pagina non scorre da sola: la scheda si raggiunge con il collegamento
+}
+function aggiornaPixel33(){
+  if (P33.pixPend && F19.dati && pronto19() && ok33() && A69.luogo === 'reggio') { pixel33(P33.pixPend); return; }
+  if (!P33.pix || !F19.on || !F19.dati || !ok33() || A69.luogo !== 'reggio') return;
+  var k = chiavePix33(); if (k === P33.pixKey) return; P33.pixKey = k;
+  var s = sc33(P33.pix.X, P33.pix.Y); pixelFine19({clientX:s[0], clientY:s[1]});   // stagione, anno o vista cambiati: i numeri del pixel si rifanno
+}
+// ---------- disegno sopra la mappa: area, punti e pixel scelto (misure in pixel dello schermo)
+function ridisegna33(){
+  if (!P33.pronto) return;
+  var svg = A69.svg, g = P33.g; if (!g) g = P33.g = sv('g', {id:'poli33', 'pointer-events':'none'});
+  if (g.parentNode !== svg || svg.lastChild !== g) svg.appendChild(g);
+  while (g.firstChild) g.removeChild(g.firstChild);
+  if (A69.tipo !== 'aria') return;
+  var r = svg.getBoundingClientRect(), pu = (r.width || 300) / A69.vista.w, bl = '#0b3d91', V = P33.v, f = function(x){ return (x / pu).toFixed(4); };
+  var pts = V.map(function(p){ return p[0].toFixed(3) + ',' + p[1].toFixed(3); }).join(' ');
+  if (V.length >= 2) {
+    var tag = P33.chiusa ? 'polygon' : 'polyline';
+    g.appendChild(sv(tag, {points:pts, fill:'none', stroke:'#fff', 'stroke-width':f(6), 'stroke-linejoin':'round'}));
+    g.appendChild(sv(tag, {points:pts, fill:P33.chiusa ? 'rgba(11,61,145,0.14)' : 'none', stroke:bl, 'stroke-width':f(3), 'stroke-linejoin':'round', 'class':'lin33'}));
+  }
+  V.forEach(function(p, i){ g.appendChild(sv('circle', {cx:p[0].toFixed(3), cy:p[1].toFixed(3), r:f(i === 0 ? 9 : 6), fill:i === 0 ? '#ffd23f' : '#fff', stroke:bl, 'stroke-width':f(2.5), 'class':'v33' + (i === 0 ? ' primo33' : '')})); });
+  if (P33.pix && F19.on && A69.luogo === 'reggio') {
+    var X = P33.pix.X.toFixed(3), Y = P33.pix.Y.toFixed(3), L = 13 / pu;
+    [['#fff', 6], ['#000', 2.5]].forEach(function(c){
+      g.appendChild(sv('circle', {cx:X, cy:Y, r:f(7), fill:'none', stroke:c[0], 'stroke-width':f(c[1]), 'class':'pix33'}));
+      g.appendChild(sv('path', {d:'M' + (P33.pix.X - L).toFixed(3) + ' ' + Y + 'L' + (P33.pix.X + L).toFixed(3) + ' ' + Y + 'M' + X + ' ' + (P33.pix.Y - L).toFixed(3) + 'L' + X + ' ' + (P33.pix.Y + L).toFixed(3), fill:'none', stroke:c[0], 'stroke-width':f(c[1]), 'stroke-linecap':'round', 'class':'pix33'}));
+    });
+  }
+}
+// ---------- numeri dell'area
+function q33(x){ return q30(x); }
+function righeArea33(cosa, nome, st, er, unita){
+  var out = '';
+  [['Media', 0], ['Giorno (massima)', 1], ['Notte (minima)', 2]].forEach(function(r){
+    out += '<p>' + r[0] + ': circa ' + q33(st.sm[r[1]] / st.n) + ' °C (da ' + q33(st.mn[r[1]]) + ' a ' + q33(st.mx[r[1]]) + ' °C ' + unita + ').</p>';
+  });
+  return out;
+}
+function perche38(er, quale, perche){
+  return '<details class="pq30"><summary>Perché?</summary><p><strong>Errore stimato.</strong> Media: fino a ' + q33(er[0]) + ' °C. Giorno (massima): fino a ' + q33(er[1]) + ' °C. Notte (minima): fino a ' + q33(er[2]) + ' °C.</p>' +
+    '<p>L\'errore è quello del ' + quale + ', il più alto dentro l\'area. Non si riduce con la media: ' + perche + ' sbagliano insieme.</p></details>';
+}
+function schedaCelle33(s, anno){
+  var V = P33.v, xmin = 1e9, xmax = -1e9, ymin = 1e9, ymax = -1e9; V.forEach(function(p){ xmin = Math.min(xmin, p[0]); xmax = Math.max(xmax, p[0]); ymin = Math.min(ymin, p[1]); ymax = Math.max(ymax, p[1]); });
+  var st = {n:0, sm:[0, 0, 0], mn:[1e9, 1e9, 1e9], mx:[-1e9, -1e9, -1e9]}, er = [0, 0, 0], tipi = ['media', 'tx', 'tn'];
+  for (var i = Math.max(0, Math.floor(ymin)); i <= Math.min(PH - 1, Math.floor(ymax)); i++) {
+    var y = i + 0.5, xs = [];
+    for (var k = 0; k < V.length; k++) { var a = V[k], b = V[(k + 1) % V.length]; if ((a[1] <= y) !== (b[1] <= y)) xs.push(a[0] + (y - a[1]) / (b[1] - a[1]) * (b[0] - a[0])); }
+    xs.sort(function(p, q){ return p - q; });
+    for (var m = 0; m + 1 < xs.length; m += 2) for (var j = Math.max(0, Math.ceil(xs[m] / PR - 0.5)); j <= Math.min(PW - 1, Math.floor(xs[m + 1] / PR - 0.5)); j++) {
+      var kk = A69.kOf[i * PW + j]; if (kk < 0) continue; var v = valori69(s, anno, kk); if (!v) continue;
+      var vv = [(v[0] + v[1]) / 2, v[0], v[1]], fas = nomeFascia69(fasciaProv(i, j));
+      for (var u = 0; u < 3; u++) { st.sm[u] += vv[u]; if (vv[u] < st.mn[u]) st.mn[u] = vv[u]; if (vv[u] > st.mx[u]) st.mx[u] = vv[u]; var e = errore69(s, anno, fas, tipi[u]); if (e !== null && e > er[u]) er[u] = e; }
+      st.n++;
+    }
+  }
+  if (!st.n) return '<p>Nell\'area non c\'è nessun centro di cella da 1 km. Disegna un\'area più grande.</p><p><strong>Stima del modello da satellite e studi pubblicati, non una misura.</strong></p>';
+  return '<div class="sc30 ar33"><p>Area: ' + st.n + (st.n === 1 ? ' cella da circa 1 km, con il centro dentro l\'area.' : ' celle da circa 1 km, con il centro dentro l\'area.') + '</p>' + righeArea33('', '', st, er, 'nelle celle') +
+    '<p>Il dettaglio da 10 m c\'è solo nella vista Reggio.</p><p>Sono stime: i numeri sono più o meno precisi.</p>' +
+    '<p><strong>Stima del modello da satellite e studi pubblicati, non una misura.</strong></p>' + perche38(er, 'singola cella', 'le celle vicine') + '</div>';
+}
+function schedaPixel33(s, anno){
+  var D = F19.dati, M = F19.M.finestra, W = D.w, H = D.h, gr = griglia24(s, anno), cm = campi24(s);
+  var poly = P33.v.map(function(p){ var g = gr33(p[0], p[1]); return [(g[0] - M.ovest) / (M.est - M.ovest) * W, (M.nord - g[1]) / (M.nord - M.sud) * H]; });
+  var fuori = poly.some(function(p){ return p[0] < 0 || p[0] > W || p[1] < 0 || p[1] > H; }), ymin = 1e9, ymax = -1e9;
+  poly.forEach(function(p){ ymin = Math.min(ymin, p[1]); ymax = Math.max(ymax, p[1]); });
+  var st = {n:0, sm:[0, 0, 0], mn:[1e9, 1e9, 1e9], mx:[-1e9, -1e9, -1e9]}, cnt = D.tab.map(function(){ return 0; });
+  for (var py = Math.max(0, Math.floor(ymin)); py <= Math.min(H - 1, Math.ceil(ymax)); py++) {
+    var y = py + 0.5, xs = [];
+    for (var k = 0; k < poly.length; k++) { var a = poly[k], b = poly[(k + 1) % poly.length]; if ((a[1] <= y) !== (b[1] <= y)) xs.push(a[0] + (y - a[1]) / (b[1] - a[1]) * (b[0] - a[0])); }
+    xs.sort(function(p, q){ return p - q; });
+    for (var m = 0; m + 1 < xs.length; m += 2) for (var px = Math.max(0, Math.ceil(xs[m] - 0.5)); px <= Math.min(W - 1, Math.floor(xs[m + 1] - 0.5)); px++) {
+      var p = py * W + px, ci = interp24(gr, px, py), tx = ci[0] + cm.g[p], tn = ci[1] + cm.n[p], vv = [(tx + tn) / 2, tx, tn];
+      for (var u = 0; u < 3; u++) { st.sm[u] += vv[u]; if (vv[u] < st.mn[u]) st.mn[u] = vv[u]; if (vv[u] > st.mx[u]) st.mx[u] = vv[u]; }
+      cnt[D.cl[p]]++; st.n++;
+    }
+  }
+  if (!st.n) return '<p>Nell\'area non c\'è nessun pixel del dettaglio fine. Disegna un\'area più grande, dentro Reggio.</p><p><strong>Stima del modello da satellite e studi pubblicati, non una misura.</strong></p>';
+  var er = [0, 0, 0], v3 = ['media', 'giorno', 'notte'];
+  cnt.forEach(function(c, id){ if (c > 0) for (var u = 0; u < 3; u++) er[u] = Math.max(er[u], errClasse24(D, s, anno, id, v3[u])); });
+  var ha = st.n * ((M.est - M.ovest) * Z19_COSL / W) * ((M.nord - M.sud) * Z19_MLAT / H) / 10000;
+  var ord = cnt.map(function(c, id){ return [D.tab[id].nome, c]; }).filter(function(x){ return x[1] > 0; }).sort(function(a, b){ return b[1] - a[1]; }), parti = [], altro = 0;
+  ord.forEach(function(x){ var pc = Math.round(100 * x[1] / st.n); if (pc >= 5 && parti.length < 4) parti.push(x[0] + ' ' + pc + ' %'); else altro += x[1]; });
+  if (altro > 0) parti.push('altro ' + Math.round(100 * altro / st.n) + ' %');
+  return '<div class="sc30 ar33"><p>Area: circa ' + num(Math.round(ha * 10) / 10, 1) + ' ettari, ' + st.n + ' pixel da 10 m.</p>' + (fuori ? '<p>Una parte dell\'area è fuori dal dettaglio fine: conto solo la parte dentro.</p>' : '') + righeArea33('', '', st, er, 'nei pixel') +
+    '<p>Dentro l\'area: ' + parti.join(', ') + '.</p><p>Sono stime: i numeri sono più o meno precisi.</p>' +
+    '<p><strong>Stima del modello da satellite e studi pubblicati, non una misura.</strong></p>' + perche38(er, 'singolo pixel', 'i pixel vicini') + '</div>';
+}
+function schedaArea33(sch){
+  var s = stato.stagione, anno = stato.anno, reg = A69.luogo === 'reggio', chiave = [P33.ver, s, anno, reg ? 'r' : 'p'].join('|');
+  if (P33.cardKey === chiave) { sch.hidden = false; return; }
+  if (!A69.pronta || A69.erroreCelle || !servono69(s, anno)) { sch.hidden = false; sch.innerHTML = '<p>Sto caricando i dati dell\'aria…</p>'; return; }
+  if (reg && (!F19.dati || !pronto19())) { caricaFine19(); sch.hidden = false; sch.innerHTML = '<p>Sto caricando il dettaglio fine (circa 360 KB)…</p>'; return; }
+  var h = reg ? schedaPixel33(s, anno) : schedaCelle33(s, anno);
+  sch.innerHTML = h; sch.hidden = false; P33.cardKey = chiave;
+}
+function aggiorna33(){
+  if (!P33.pronto) return;
+  var aria = ok33(), gp = g69('area33'); if (gp) { gp.hidden = !aria; if (gp.previousElementSibling !== A69.box) A69.box.insertAdjacentElement('afterend', gp); }   // sempre subito sotto la mappa
+  var n = P33.v.length;
+  g69('area33-chiudi').disabled = P33.chiusa || n < 3; g69('area33-annulla').disabled = n === 0; g69('area33-cancella').disabled = n === 0 && !P33.on;
+  ridisegna33();
+  var sch = g69('area33-scheda');
+  if (!aria || !P33.chiusa) { sch.hidden = true; } else schedaArea33(sch);
+  aggiornaPixel33();
+}
+function init33(){
+  if (P33.pronto || !A69 || !A69.svg || !A69.box) return;
+  var g = document.createElement('div'); g.id = 'area33'; g.setAttribute('role', 'group'); g.setAttribute('aria-label', 'Area sulla mappa');
+  g.innerHTML = '<div class="com33"><button type="button" id="area33-btn" aria-pressed="false">Seleziona un\'area</button><button type="button" id="area33-chiudi" disabled>Chiudi area</button><button type="button" id="area33-annulla" disabled>Annulla ultimo punto</button><button type="button" id="area33-cancella" disabled>Cancella area</button></div><p id="area33-msg" aria-live="polite" hidden></p><div id="area33-scheda" aria-live="polite" hidden></div>';
+  A69.box.insertAdjacentElement('afterend', g);
+  g69('area33-btn').addEventListener('click', function(){
+    if (P33.on) { modo33(false); msg33(P33.v.length ? 'La selezione è ferma. I punti restano sulla mappa.' : ''); aggiorna33(); return; }
+    if (P33.chiusa) { P33.v = []; P33.chiusa = false; P33.ver++; P33.cardKey = ''; }
+    cancellaPixel33(); modo33(true); msg33("Tocca la mappa per mettere i punti. Per chiudere l'area, tocca di nuovo il primo punto. Per spostare la mappa, trascinala."); aggiorna33();
+  });
+  g69('area33-chiudi').addEventListener('click', chiudi33); g69('area33-annulla').addEventListener('click', annulla33); g69('area33-cancella').addEventListener('click', cancella33);
+  var s = A69.svg;
+  s.addEventListener('pointerdown', function(e){ P33.giu = {x:e.clientX, y:e.clientY}; });
+  s.addEventListener('pointerup', function(e){
+    var g0 = P33.giu; P33.giu = null;
+    if (ok33() && g0 && Math.abs(e.clientX - g0.x) + Math.abs(e.clientY - g0.y) <= 6) {
+      if (P33.on) { aggiungi33(pt33(e)); P33.sec = false; return; }
+      if (P33.sec) { P33.sec = false; pixel33(pt33(e)); return; }
+    }
+    P33.sec = false;
+  });
+  window.addEventListener('resize', ridisegna33);
+  if (window.ResizeObserver) new ResizeObserver(function(){ ridisegna33(); }).observe(A69.box);
+  P33.pronto = true; aggiorna33();
+}
+(function(){
+  var sc0 = scegli69;
+  scegli69 = function(i, j, daTocco){
+    if (daTocco && P33.on) return;                               // con la selezione attiva i tocchi aggiungono punti, non scelgono la cella
+    if (daTocco && A69.luogo === 'reggio' && A69.toccato && A69.sel && A69.sel[0] === i && A69.sel[1] === j) { P33.sec = true; return; }   // secondo tocco dentro la cella: il pixel
+    P33.sec = false; cancellaPixel33();
+    if (daTocco) { sc0(i, j, false); msg33(A69.luogo === 'reggio' ? 'Cella scelta. Tocca di nuovo dentro il quadratino nero per scegliere un pixel da 10 m. <a href="#scheda-semplice">Vai alla scheda della cella</a>.' : 'Cella scelta. <a href="#scheda-semplice">Vai alla scheda della cella</a>.'); return; }   // 33: la pagina non scorre da sola, cosi la mappa resta dov\'e
+    sc0(i, j, daTocco);
+  };
+  var v0 = vista69; vista69 = function(){ v0(); ridisegna33(); };
+  var f0 = fine19; fine19 = function(){ f0(); aggiorna33(); };
+  var i0 = imposta69; imposta69 = function(t, i){ i0(t, i); aggiorna33(); };
+  if (document.readyState === 'complete') init33(); else window.addEventListener('load', init33);
+})();
+window.AREA33 = {stato:P33, vertici:function(){ return P33.v.map(function(p){ return [p[0], p[1]]; }); }, incrocia:incrocia33, schermo:sc33, mappa:pt33, pixel:function(){ return P33.pix; }, griglia:griglia24, interp:interp24, err:errClasse24, campi:campi24, valori:valori69};   // per i controlli automatici
+// ===== fine passo 33 =====
+
+
+// ===== passo 34: riferimento 1986-2006 (dati per stagione, caricati solo quando si tocca un punto)
+var R34 = {S:{}, car:{}};
+function u16_34(b){ var t = atob(b), n = t.length >> 1, o = new Uint16Array(n); for (var i = 0; i < n; i++) o[i] = t.charCodeAt(2 * i) | (t.charCodeAt(2 * i + 1) << 8); return o; }
+window.datiAriaR = function(s, b){ R34.S[s] = u16_34(b); if (A69.tipo === 'aria') carta69(); };
+function rif34(s, k){
+  var P = R34.S[s];
+  if (!P) { if (!R34.car[s]) { R34.car[s] = 1; caricaScript('aria/rif86_' + s + '.js'); } return undefined; }
+  var v = P[k]; return v === 65535 ? null : v / 1000 - 20;
+}
+// centri dei periodi: riferimento 1986-2006 = 1996; 2003-2012 = 2007,5; 2016-2025 = 2020,5 (anni veri, non «20» a occhio)
+var C34 = {rif:1996, p1:2007.5, p2:2020.5};
+function conf34(s, k){
+  var pa = primaAdesso72(s, k); if (!pa) return null;
+  var r = rif34(s, k); if (r === undefined) return {attesa:true}; if (r === null) return {manca:true};
+  var d1 = pa.pri - r, d2 = pa.ade - r, n1 = C34.p1 - C34.rif, n2 = C34.p2 - C34.rif;
+  return {r:r, a:pa.pri, b:pa.ade, d1:d1, d2:d2, n1:n1, n2:n2, x1:d1 / n1 * 10, x2:d2 / n2 * 10};
+}
+function piu34(d, corto){ return (corto ? '' : (d >= 0 ? 'più alta ' : 'più bassa ')) + 'di ' + num(Math.abs(d), 1) + ' °C'; }
+prima19 = function(s, k, fas){
+  var c = conf34(s, k); if (!c) return '';
+  var t = '<div class="pa19"><strong>Confronto medie precedenti</strong><span class="per22">Riferimento 1986-2006</span>';
+  if (c.attesa) return t + '<p>Sto caricando il riferimento…</p></div>';
+  if (c.manca) return t + '<p>Per questo punto non c\'è il riferimento 1986-2006: mancano i dati di Eraclito.</p></div>';
+  return t + '<p>Nel 2003-2012 la temperatura media ' + nomeStag72(s) + ' è ' + piu34(c.d1) + '. Nel 2016-2025 ' + ((c.d1 >= 0) === (c.d2 >= 0) ? 'lo è ' + piu34(c.d2, true) : 'è ' + piu34(c.d2)) + '.</p>' +
+    '<p>Dal riferimento al 2016-2025 è ' + (c.d2 >= 0 ? 'salita' : 'scesa') + ' di circa ' + num(Math.abs(c.d2), 1) + ' °C in ' + num(c.n2, 1) + ' anni. Di media ' + (c.x2 >= 0 ? 'sale' : 'scende') + ' di circa ' + num(Math.abs(c.x2), 1) + ' °C ogni 10 anni.</p></div>';
+};
+// attrezzi per i controlli: esistono solo quando la pagina e' servita dal proprio computer (127.0.0.1, localhost); nella pagina pubblicata non ci sono
+function prova34(h){ return /^(127\.0\.0\.1|localhost|\[::1\])$/.test(h); }
+if (prova34(location.hostname)) window.CONF34 = {conf:conf34, centri:C34, simula:function(s, k, v){ var P = R34.S[s]; if (!P) return null; var o = P[k]; P[k] = v; return o; }, rifai:function(){ carta69(); }};
 
 disegnaLegenda(); disegnaPiede(); fissaAltezze(); ARIA69.avvia(); aggiorna();
 if (stato.schedaAperta) scheda(true);
