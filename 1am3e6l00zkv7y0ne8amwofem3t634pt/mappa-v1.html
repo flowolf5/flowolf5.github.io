@@ -150,7 +150,7 @@ dl.legenda dt{margin:0}
 dl.legenda dd{margin:0}
 /* mappa unica: sfondo Sentinel-2 e strato a circa 100 m; scelte e barra del tempo cambiano solo i colori */
 .det-box{border-radius:6px;overflow:hidden;background:#ddd;touch-action:none}
-#det-mappa{width:100%;height:auto;display:block;cursor:crosshair}
+#det-mappa{width:100%;height:auto;display:block;cursor:pointer}
 #det-mappa image.strato.blocchi{image-rendering:auto}
 /* report 53 (A7): interruttore e trasparenza dei colori della mappa di Reggio; zona di tocco di almeno 44 px */
 .det-colori{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:8px 0 0}
@@ -228,6 +228,24 @@ footer .contenitore{padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (max-width:999px){#dettagli .griglia{display:flex;flex-direction:column}#dettagli .griglia>*{width:auto;min-width:0}body{padding-bottom:0}}
 #dettagli .gruppo-spostato{margin:8px 0}
 .semplice-nascosto{display:none !important}
+/* 39: finestrella sulla mappa al clic */
+#fin39{position:absolute;z-index:6;box-sizing:border-box;width:min(236px,calc(100% - 12px));padding:6px 10px 8px;background:#fff;color:#1c1f24;border:1px solid #5f6b7a;border-radius:10px;box-shadow:0 3px 12px rgba(0,0,0,.3);font-size:.9rem;line-height:1.25;text-align:left;touch-action:manipulation;text-transform:none;letter-spacing:0}
+#fin39[hidden]{display:none !important}
+#fin39 p{margin:0}
+#fin39 .f39-t{font-weight:700;font-size:.85rem}
+#fin39 .f39-m{margin-top:1px}
+#fin39 .f39-n{font-size:1.45rem;font-weight:800;line-height:1.15}
+#fin39 .f39-s{font-size:.85rem;color:#3d4653}
+#fin39 .f39-d{margin-top:1px;font-size:.88rem}
+#fin39 .f39-dn{font-weight:800}
+#fin39 .f39-dn.piu{color:#b3261e}#fin39 .f39-dn.meno{color:#1f56a8}
+#fin39 .f39-p{display:block;font-size:.8rem;color:#3d4653}
+#fin39 .f39-b{display:flex;gap:6px;margin-top:5px}
+#fin39 button{font:inherit;font-size:.88rem;min-height:44px;min-width:44px;padding:0 8px;border:2px solid var(--accento);border-radius:8px;background:#fff;color:var(--accento);font-weight:700;cursor:pointer}
+#fin39 #f39-det{flex:3 1 0;background:var(--accento);color:#fff}
+#fin39 #f39-x{flex:2 1 0}
+#fin39 button:focus-visible{outline:3px solid #1f4e79;outline-offset:2px}
+
 /* 33: selezione di punti e aree */
 #semplice.tipo-aria .area-comandi,#semplice.tipo-aria #area-aiuto{display:none !important}
 #area33{margin:8px 0}
@@ -299,7 +317,7 @@ details.avanz22 p{font-size:.9rem;line-height:1.4}
 #semplice-mappa-aria .stz19{pointer-events:none}
 
 /* 19.4 zoom sull'area */
-.cattura19{position:absolute;inset:0;z-index:30;cursor:crosshair;touch-action:none;background:rgba(240,165,0,.06);outline:3px dashed #f0a500;outline-offset:-3px}
+.cattura19{position:absolute;inset:0;z-index:30;cursor:pointer;touch-action:none;background:rgba(240,165,0,.06);outline:3px dashed #f0a500;outline-offset:-3px}
 .area19{position:absolute;z-index:25;border:3px dashed #f0a500;background:rgba(240,165,0,.10);pointer-events:none;box-sizing:border-box}
 .area19 .man19{position:absolute;width:44px;height:44px;min-height:44px !important;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid #1c2530;background:#fff;pointer-events:auto;cursor:move;touch-action:none;padding:0;font-size:0}
 .area19 .man19:focus-visible{outline:3px solid #1f4e79;outline-offset:2px}
@@ -369,7 +387,7 @@ input[type=range]{height:44px !important}
 .area-comandi{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
 .area-comandi .bottone{min-height:44px}
 .area-aiuto{font-size:.85rem;color:var(--tenue);margin:4px 0 0}
-.box-area-attivo{outline:3px dashed #f0a500;outline-offset:2px;cursor:crosshair}
+.box-area-attivo{outline:3px dashed #f0a500;outline-offset:2px;cursor:pointer}
 .attribuzione-luoghi{font-size:.75rem;color:var(--tenue);margin:6px 0 0}
 .area-intorno{margin:10px 0 0}
 .area-intorno p{margin:0 0 4px;font-size:.92rem;font-weight:700}
@@ -3951,6 +3969,7 @@ carta69 = function(){
   var box = g69('scheda-semplice-testo'); if (!box || A69.tipo !== 'aria') return;
   if (!A69.pronta || !A69.sel) return;
   var s = stato.stagione, anno = stato.anno, i = A69.sel[0], j = A69.sel[1], h = [], av = [];
+  A69.f39 = null;
   var leggero = !(A69.toccato || anno !== null);
   if (!leggero) caricaP72(s);
   if (!servono69(s, anno) || (!leggero && !A69.A[s])) { if (!leggero && !A69.A[s]) carica69('a', s); var t0 = '<p>Sto caricando i dati dell\'aria…</p>'; if (box.innerHTML !== t0) box.innerHTML = t0; return; }
@@ -4039,6 +4058,7 @@ carta69 = function(){
   }
   var API = window.S61API; if (API && A69.toccato && API.caricaLuoghi()) { var rr = API.dove(ll[1], ll[0], 500); av.push('<h3>Dove sei</h3><p>' + esc(API.frasiDove(rr, true).join(' ')) + '</p>'); }
   av.push('<h3>Fonti</h3><p>Centraline © Arpae Emilia-Romagna (CC BY 4.0); Eraclito (ARPAE); ERA5-Land. <a href="metodo.html#aria-2m">Come è stimata l\'aria</a> · <a href="metodo.html#picchi">Come sono i picchi</a> · <a href="metodo.html#stagioni">Le stagioni</a></p>');
+  A69.f39 = {s:s, anno:anno, titolo:titolo.split(' · ')[0], tm:tm, c34:c34};   // passo 39: i numeri della scheda per la finestrella sulla mappa
   A69.avanz = av.join('');
   var html = h.join('');
   if (box.innerHTML !== html) box.innerHTML = html;
@@ -4848,10 +4868,11 @@ function ridisegna33(){
   }
   V.forEach(function(p, i){ g.appendChild(sv('circle', {cx:p[0].toFixed(3), cy:p[1].toFixed(3), r:f(i === 0 ? 9 : 6), fill:i === 0 ? '#ffd23f' : '#fff', stroke:bl, 'stroke-width':f(2.5), 'class':'v33' + (i === 0 ? ' primo33' : '')})); });
   if (P33.pix && F19.on && A69.luogo === 'reggio') {
-    var X = P33.pix.X.toFixed(3), Y = P33.pix.Y.toFixed(3), L = 13 / pu;
-    [['#fff', 6], ['#000', 2.5]].forEach(function(c){
-      g.appendChild(sv('circle', {cx:X, cy:Y, r:f(7), fill:'none', stroke:c[0], 'stroke-width':f(c[1]), 'class':'pix33'}));
-      g.appendChild(sv('path', {d:'M' + (P33.pix.X - L).toFixed(3) + ' ' + Y + 'L' + (P33.pix.X + L).toFixed(3) + ' ' + Y + 'M' + X + ' ' + (P33.pix.Y - L).toFixed(3) + 'L' + X + ' ' + (P33.pix.Y + L).toFixed(3), fill:'none', stroke:c[0], 'stroke-width':f(c[1]), 'stroke-linecap':'round', 'class':'pix33'}));
+    var L = 6.5 / pu;
+    [['#fff', 5], ['#000', 2.4]].forEach(function(c){
+      [[-1, -1, 1, 1], [-1, 1, 1, -1]].forEach(function(d){
+        g.appendChild(sv('path', {d:'M' + (P33.pix.X + d[0] * L).toFixed(3) + ' ' + (P33.pix.Y + d[1] * L).toFixed(3) + 'L' + (P33.pix.X + d[2] * L).toFixed(3) + ' ' + (P33.pix.Y + d[3] * L).toFixed(3), fill:'none', stroke:c[0], 'stroke-width':f(c[1]), 'stroke-linecap':'round', 'class':'pix33 x40'}));
+      });
     });
   }
 }
@@ -5004,6 +5025,162 @@ prima19 = function(s, k, fas){
 // attrezzi per i controlli: esistono solo quando la pagina e' servita dal proprio computer (127.0.0.1, localhost); nella pagina pubblicata non ci sono
 function prova34(h){ return /^(127\.0\.0\.1|localhost|\[::1\])$/.test(h); }
 if (prova34(location.hostname)) window.CONF34 = {conf:conf34, centri:C34, simula:function(s, k, v){ var P = R34.S[s]; if (!P) return null; var o = P[k]; P[k] = v; return o; }, rifai:function(){ carta69(); }};
+
+
+// ===== passo 39: finestrella sulla mappa al clic (prova_passo39_v1.py) =====
+// I numeri sono quelli della scheda: l'aria li prende da A69.f39 (scritto da carta69, con valori69 e conf34); il suolo dal testo che SMART19.suolo fa per la scheda.
+var F39 = {el:null, box:null, tipo:'', aperta:false, X:0, Y:0, ex:null, tap:null, giu:null, lato:''};
+function fin39crea(){
+  if (F39.el) return F39.el;
+  var e = document.createElement('div'); e.id = 'fin39'; e.setAttribute('role', 'group'); e.setAttribute('aria-label', 'Risultato per il punto scelto'); e.hidden = true;
+  e.innerHTML = '<p class="f39-t" id="f39-t"></p><p class="f39-m" id="f39-m"></p><p class="f39-d" id="f39-d"></p><div class="f39-b"><button type="button" id="f39-det">Vedi dettagli</button><button type="button" id="f39-x">Chiudi</button></div>';
+  e.querySelector('#f39-x').addEventListener('click', function(){ fin39chiudi(true); });
+  e.querySelector('#f39-det').addEventListener('click', function(){
+    var sc = g69('scheda-semplice'), t = g69('tit-scheda-semplice'); if (!sc) return;
+    sc.scrollIntoView({behavior:'smooth', block:'start'});
+    if (t) { t.setAttribute('tabindex', '-1'); t.focus({preventScroll:true}); }
+  });
+  F39.el = e; return e;
+}
+function fin39chiudi(rendiFocus){
+  var e = F39.el; if (!e) return;
+  var dentro = e.contains(document.activeElement);
+  e.hidden = true; F39.aperta = false; F39.ex = null;
+  if (rendiFocus && dentro) { var m = F39.tipo === 'aria' ? A69.svg : (F39.box && F39.box.querySelector('svg')); if (m && m.focus) m.focus({preventScroll:true}); }
+}
+// riempie i testi; false se non c'e' nulla da mostrare
+function fin39testi(t, m, ms, d){
+  var e = fin39crea();
+  e.querySelector('#f39-t').textContent = t;
+  var pm = e.querySelector('#f39-m'); pm.innerHTML = '<span class="f39-n"></span> <span class="f39-s"></span>';
+  pm.firstChild.textContent = m; pm.lastChild.textContent = ms;
+  var pd = e.querySelector('#f39-d'); pd.innerHTML = '';
+  if (d.valore) {
+    var a = document.createElement('span'); a.className = 'f39-dn ' + (d.segno > 0 ? 'piu' : d.segno < 0 ? 'meno' : ''); a.textContent = d.valore;
+    pd.appendChild(a); pd.appendChild(document.createTextNode(' rispetto al 1986-2006'));
+    var p = document.createElement('span'); p.className = 'f39-p'; p.textContent = d.periodo; pd.appendChild(p);
+  } else pd.textContent = d.testo;
+  return true;
+}
+// aria: stessi numeri della scheda (A69.f39 lo scrive carta69)
+function fin39riempiAria(){
+  var f = A69.f39;
+  if (!f) {
+    var k = A69.sel ? A69.kOf[A69.sel[0] * PW + A69.sel[1]] : -1;
+    if (k === undefined || k < 0) return false;                              // fuori dalla provincia: nessuna finestrella
+    return fin39testi('Sto caricando i dati…', '', '', {testo:''});
+  }
+  var c = f.c34, d;
+  if (c && c.attesa) d = {testo:'Sto caricando il riferimento…'};
+  else if (!c || c.manca) d = {testo:'Riferimento non disponibile per questo punto'};
+  else { var a = num(Math.abs(c.d2), 1); d = {valore:(a === '0,0' ? '' : (c.d2 > 0 ? '+' : '−')) + a + ' °C', segno:a === '0,0' ? 0 : (c.d2 > 0 ? 1 : -1), periodo:'media 2016-2025'}; }
+  return fin39testi(f.titolo, n1_69(f.tm) + ' °C', 'stima', d);
+}
+function fin39posiziona(){
+  var e = F39.el, b = F39.box; if (!e || e.hidden || !b || !F39.ex) return;
+  var W = b.clientWidth, H = b.clientHeight, M = 6, G = 12, ex = F39.ex;
+  e.style.visibility = 'hidden'; e.style.left = '0px'; e.style.top = '0px';
+  var w = e.offsetWidth, h = e.offsetHeight, x, y, lato;
+  function cl(v, lo, hi){ return Math.max(lo, Math.min(hi, v)); }
+  var xc = cl((ex[0] + ex[2]) / 2 - w / 2, M, W - w - M), yc = cl((ex[1] + ex[3]) / 2 - h / 2, M, H - h - M);
+  if (ex[1] - G - h >= M) { x = xc; y = ex[1] - G - h; lato = 'sopra'; }
+  else if (ex[3] + G + h <= H - M) { x = xc; y = ex[3] + G; lato = 'sotto'; }
+  else if (ex[2] + G + w <= W - M) { x = ex[2] + G; y = yc; lato = 'destra'; }
+  else if (ex[0] - G - w >= M) { x = ex[0] - G - w; y = yc; lato = 'sinistra'; }
+  else { lato = 'coperto'; x = xc; y = ex[1] >= H - ex[3] ? cl(ex[1] - G - h, M, H - h - M) : cl(ex[3] + G, M, H - h - M); }   // nessun lato libero (mappa troppo piccola): resta dentro la mappa
+  e.style.left = Math.round(x) + 'px'; e.style.top = Math.round(y) + 'px'; e.style.visibility = ''; e.setAttribute('data-lato', lato); F39.lato = lato;
+}
+function fin39mostra(box, ex, tipo){
+  var e = fin39crea();
+  F39.box = box; F39.tipo = tipo; F39.ex = ex;
+  var ref = box.querySelector('svg'); if (e.parentNode !== box) { if (ref && ref.nextSibling) box.insertBefore(e, ref.nextSibling); else box.appendChild(e); }
+  e.hidden = false; F39.aperta = true;
+  fin39posiziona();
+}
+// aria: zona da non coprire, in pixel della mappa (cella in Provincia, il punto toccato in Reggio)
+function fin39exAria(){
+  var b = A69.box, rb = b.getBoundingClientRect();
+  if (A69.luogo === 'prov' && A69.sel) {                                       // Provincia: la cella (la parte che si vede), anche se il tocco e' vicino al bordo
+    var a = sc33(A69.sel[1] * PR, A69.sel[0]), z = sc33((A69.sel[1] + 1) * PR, A69.sel[0] + 1);
+    var x0 = Math.max(0, a[0] - rb.left), y0 = Math.max(0, a[1] - rb.top), x1 = Math.min(rb.width, z[0] - rb.left), y1 = Math.min(rb.height, z[1] - rb.top);
+    if (x1 <= x0 || y1 <= y0) return null;                                    // la cella e' uscita dalla mappa (zoom o spostamento): niente finestrella
+    return [x0 - 8, y0 - 8, x1 + 8, y1 + 8];
+  }
+  var p = sc33(F39.X, F39.Y), px = p[0] - rb.left, py = p[1] - rb.top;        // Reggio: il punto toccato
+  if (px < 0 || py < 0 || px > rb.width || py > rb.height) return null;
+  return [px - 14, py - 14, px + 14, py + 14];
+}
+function fin39aria(X, Y){
+  if (A69.tipo !== 'aria' || !A69.sel) return;
+  F39.X = X; F39.Y = Y;
+  if (!fin39riempiAria()) { fin39chiudi(false); return; }
+  var ex = fin39exAria(); if (!ex) { fin39chiudi(false); return; }
+  fin39mostra(A69.box, ex, 'aria');
+}
+function fin39aggiorna(){
+  if (!F39.aperta || F39.tipo !== 'aria') return;
+  if (!fin39riempiAria()) { fin39chiudi(false); return; }
+  var ex = fin39exAria(); if (!ex) { fin39chiudi(false); return; }
+  F39.ex = ex; fin39posiziona();
+}
+// ---- aria: dove compare
+(function(){
+  var s0 = scegli69;
+  scegli69 = function(i, j, daTocco){
+    var p33 = P33.on; s0(i, j, daTocco);
+    if (daTocco && p33) return;                                               // con la selezione di un'area i tocchi non scelgono il punto
+    if (daTocco && A69.luogo === 'reggio' && P33.sec) return;                 // secondo tocco dentro la cella: ci pensa pixel33
+    if (A69.luogo === 'reggio') { fin39chiudi(false); return; }               // Reggio, primo tocco (la cella): la finestrella viene dopo, con il pixel
+    fin39aria((j + 0.5) * PR, i + 0.5);                                       // Provincia: esiste solo la cella
+  };
+  var p0 = pixel33;
+  pixel33 = function(q){ p0(q); if (A69.tipo === 'aria' && A69.luogo === 'reggio' && A69.sel) fin39aria(q[0], q[1]); };
+  var c0 = carta69; carta69 = function(){ c0(); fin39aggiorna(); };
+  var v0 = vista69; vista69 = function(){ v0(); fin39aggiorna(); };
+  var i0 = imposta69; imposta69 = function(t, i){ i0(t, i); fin39chiudi(false); };
+})();
+// ---- suolo: i numeri sono quelli del testo della scheda (SMART19.suolo)
+function fin39suolo(html, v, q, SP){
+  var tap = F39.tap, nuovo = tap && !tap.usato && Date.now() - tap.t < 8000;
+  if (!nuovo && !(F39.aperta && F39.tipo === 'suolo')) return;
+  var d = document.createElement('div'); d.innerHTML = html;
+  var et = d.querySelector('.et72'), n = d.querySelector('.bl72 .n72'), t = d.querySelector('.bl72 .t72'), msg = d.querySelector('.msg19 strong');
+  var titolo = et ? et.textContent : '', ok;
+  if (n) ok = fin39testi(titolo, n.textContent.replace('°', '') + ' °C', t ? t.textContent : '', {testo:'Riferimento non disponibile per questo punto'});
+  else ok = fin39testi(titolo, msg ? msg.textContent.replace(/:.*$/, '') + ': nessuna stima del suolo' : 'Qui non c\'è un valore', '', {testo:'Riferimento non disponibile per questo punto'});
+  if (nuovo) {
+    tap.usato = true; var box = g69(tap.id); if (!box) return;
+    F39.ex = [tap.x - 14, tap.y - 14, tap.x + 14, tap.y + 14]; fin39mostra(box, F39.ex, 'suolo');
+    if (tap.id === 'prov-box') { PV.riquadro = false; var rq = g69('prov-riquadro'); if (rq) rq.hidden = true; }   // c'e' una sola finestrella sulla mappa
+  } else fin39posiziona();
+}
+(function(){
+  var sm = window.SMART19, s0 = sm.suolo;
+  sm.suolo = function(v, q, r, hh, SP){ var html = s0(v, q, r, hh, SP); fin39suolo(html, v, q, SP); return html; };
+  ['det-box', 'prov-box'].forEach(function(id){
+    var b = g69(id); if (!b) return;
+    b.addEventListener('pointerdown', function(e){ if (e.target.closest && (e.target.closest('#fin39') || e.target.closest('.zoom'))) return; F39.giu = {x:e.clientX, y:e.clientY}; }, true);
+    b.addEventListener('pointerup', function(e){
+      if (e.target.closest && (e.target.closest('#fin39') || e.target.closest('.zoom'))) return;
+      var g = F39.giu; F39.giu = null; if (!g) return;
+      if (F39.aperta && F39.tipo === 'suolo') fin39chiudi(false);              // il punto cambia o la mappa si sposta: la finestrella si rifa solo se il tocco sceglie un punto
+      if (Math.abs(e.clientX - g.x) + Math.abs(e.clientY - g.y) > 6) { F39.tap = null; return; }
+      var r = b.getBoundingClientRect(); F39.tap = {id:id, x:e.clientX - r.left, y:e.clientY - r.top, t:Date.now(), usato:false};
+    }, true);
+    b.addEventListener('wheel', function(){ if (F39.tipo === 'suolo') fin39chiudi(false); }, {passive:true});
+  });
+  // pulsanti che cambiano mappa, zoom o strumento: la finestrella si chiude (alcuni si creano dopo: si ascolta il documento)
+  document.addEventListener('click', function(e){ if (F39.aperta && e.target.closest && e.target.closest('#det-piu,#det-meno,#prov-piu,#prov-meno,#semplice-reggio,#semplice-provincia,#tipo-aria,#tipo-suolo,#btn-area,#area33-btn')) fin39chiudi(false); }, true);
+})();
+// ---- chiusura: fuori dalla mappa e dalla finestrella, Esc, cambio della larghezza
+document.addEventListener('pointerdown', function(e){
+  if (!F39.aperta) return; var t = e.target; if (!t || !t.closest) return;
+  if (t.closest('#fin39') || t.closest('#aria-box') || t.closest('#det-box') || t.closest('#prov-box')) return;
+  fin39chiudi(false);
+}, true);
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && F39.aperta) { fin39chiudi(true); } });
+window.addEventListener('resize', function(){ if (!F39.aperta) return; if (F39.tipo === 'aria') fin39aggiorna(); else fin39chiudi(false); });
+if (prova34(location.hostname)) window.FIN39 = {stato:F39, dati:function(){ return A69.f39; }};
 
 disegnaLegenda(); disegnaPiede(); fissaAltezze(); ARIA69.avvia(); aggiorna();
 if (stato.schedaAperta) scheda(true);
