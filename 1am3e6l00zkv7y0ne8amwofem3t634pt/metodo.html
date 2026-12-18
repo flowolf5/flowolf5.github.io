@@ -8,7 +8,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Metodo – mappa v1 di Reggio Emilia</title>
 <style>
-:root{color-scheme:light;--fondo:#f6f5f1;--carta:#fff;--testo:#1c1f24;--tenue:#4a515c;--linea:#d5d3cc;--accento:#1f4e79}
+:root{
+  color-scheme: dark;
+  --fondo:#000000; --carta:#0e0e0e; --carta2:#121212; --testo:#f2efe9; --tenue:#b5aea6; --linea:#2a2a2a; --linea2:#3a3a3a;
+  --accento:#ff8a4c; --sulaccento:#000000; --piu:#ff7a55; --meno:#7db4ff; --link:#ffb27a; --focus:#ffd23f;
+  --accento-chiaro:#1c140f; --avviso:#ffcf8a; --avviso-fondo:#1f1708; --avviso-linea:#c98a00;
+  --misurato:#8fdcae; --misurato-fondo:#0f1f15; --derivato:#cdb6f7; --derivato-fondo:#1a1226;
+  --nonval:#ff9f99; --nonval-fondo:#2a0f0e; --parziale:#e8da82; --parziale-fondo:#221f08;
+  --raggio:12px;
+  --font:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
 *{box-sizing:border-box}
 body{margin:0;background:var(--fondo);color:var(--testo);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
 a{color:var(--accento)}
@@ -38,11 +47,27 @@ th{font-size:.8rem;color:var(--tenue)}
 .fonte-voce dd{margin:0;overflow-wrap:anywhere}
 @media (max-width:520px){.fonte-voce dl{grid-template-columns:minmax(0,1fr)}}
 .tag{display:inline-block;font-size:.75rem;font-weight:700;border-radius:4px;padding:1px 7px;line-height:1.6;white-space:nowrap}
-.tag.misurato{background:#e2f1e7;color:#1d5e3a}
-.tag.derivato{background:#efe8f8;color:#5b3a8c}
+
+
 button,summary,select{min-height:44px !important;box-sizing:border-box}
 summary{padding-top:10px;padding-bottom:10px}
 a{overflow-wrap:anywhere}
+
+/* ===== passo 41 A: tema nero (metodo) ===== */
+html,body{background:var(--fondo);color:var(--testo)}
+body{font-family:var(--font);font-size:1rem;line-height:1.6}
+a{color:var(--link)}
+*:focus-visible{outline:3px solid var(--focus) !important;outline-offset:2px}
+main p,main li,main dd,main .fonte,main .fonte-voce dl,main td,main th{font-size:1rem;line-height:1.6}
+main p,main li,main .fonte,main dd,main h2,main h3{max-width:62ch}
+th{font-size:.9rem}
+.segmenti button{background:var(--carta2);color:var(--accento);border-color:var(--accento)}
+.segmenti button[aria-pressed="true"]{background:var(--accento);color:var(--sulaccento);border-color:var(--accento)}
+.fonte,.fonte-voce,table{background:var(--carta);border-color:var(--linea2)}
+table{background:transparent}
+.quad{border-color:#777}
+.tag.misurato{background:var(--misurato-fondo);color:var(--misurato)}
+.tag.derivato{background:var(--derivato-fondo);color:var(--derivato)}
 </style>
 </head>
 <body>
@@ -377,8 +402,11 @@ a{overflow-wrap:anywhere}
 <p>Abbiamo confrontato due forme. Con tessere raster da 256 pixel servirebbero 1160 tessere, circa 9,0 MB in JPEG. La forma vettoriale pesa 0,70 MB inviati (1,14 MB sul disco) e resta nitida a ogni ingrandimento. Il vettoriale con MapLibre e PMTiles avrebbe aggiunto circa 0,26 MB di programma. Abbiamo scelto la nostra forma vettoriale. I dati si scaricano solo quando si entra in Reggio.</p>
 <p>Con il pulsante «Foto» la base diventa la foto del satellite. È Sentinel-2: Contains modified Copernicus Sentinel data 2025. I nomi restano sopra i colori. Non c'è l'ombra del rilievo: la zona è piana e non si vedrebbe.</p>
 <h2 id="scala-reggio">Scala adattata a Reggio</h2>
-<p>Nella vista Reggio i colori partono adattati: la scala va dal 2° al 98° percentile della temperatura dei pixel. Così si vede la differenza dentro la città. La legenda dice i gradi. I colori non sono confrontabili con la mappa della provincia. Con «Scala comune» si torna alla scala da −5 a 40 °C.</p>
+<p>Nella vista Reggio i colori partono adattati: la scala va dal 5° al 95° percentile della temperatura dei pixel. Così si vede la differenza dentro la città. La legenda dice i gradi. I colori non sono confrontabili con la mappa della provincia. Con «Scala comune» si torna alla scala da −5 a 40 °C.</p>
 <p>Il pixel del dettaglio fine è di 10 m. L'informazione ha una forma più larga, perché è calcolata su 150 m intorno a ogni punto. Il contrasto dentro Reggio (dal 5° al 95° percentile dei pixel) va da 0,50 a 1,46 °C secondo stagione e anno, in media 0,95 °C. Dentro una cella la media dei pixel resta quella del dato. Il contrasto è dello stesso ordine dell'errore.</p>
+<h2 id="scala-provincia">Scala adattata alla provincia</h2>
+<p>All'apertura i colori della provincia sono adattati. La scala va dal 5° al 95° percentile delle celle da 1 km della provincia. Non è mai più stretta di 1,5 °C. Si ricalcola per la stagione e l'anno che si vedono.</p>
+<p>I colori valgono per quella mappa e non sono confrontabili con altre mappe. Con «Scala comune» si torna alla scala da −5 a 40 °C, uguale per tutte.</p>
 <h2 id="affidabilita-90">Che cosa vuol dire «in 9 casi su 10 la stima sbaglia meno di X °C»</h2>
 <p>Nel «Perché?», nella spiegazione avanzata e in questa pagina scriviamo «in 9 casi su 10 la stima sbaglia meno di X °C». Vuol dire che nove volte su dieci l'errore è più piccolo di X. Non vuol dire che la stima è giusta al 90 %. Nella scheda corta non scriviamo errori: al massimo la stima è più o meno precisa. Per i dati è il 90° percentile dell'errore assoluto nella prova lasciando fuori una centralina. Per il modello fine l'errore tipico è circa 0,5 °C; con errori circa normali, il 90 % sta sotto 0,8 °C. Il segno ± resta solo in questa pagina. Per il suolo la spiegazione avanzata scrive «errore tipico», non «in 9 casi su 10». La scheda corta del suolo non scrive errori.</p>
 <h2 id="fonti">Fonti e licenze</h2>
