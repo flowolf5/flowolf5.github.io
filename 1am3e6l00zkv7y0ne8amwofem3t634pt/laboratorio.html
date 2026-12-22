@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sperimentazione · Rilievo</title>
+<link rel="icon" href="data:,">
+<style>
+/* 39: finestrella sulla mappa al clic */
+#fin39{position:absolute;z-index:6;box-sizing:border-box;width:min(236px,calc(100% - 12px));padding:6px 10px 8px;background:#fff;color:#1c1f24;border:1px solid #5f6b7a;border-radius:10px;box-shadow:0 3px 12px rgba(0,0,0,.3);font-size:.9rem;line-height:1.25;text-align:left;touch-action:manipulation;text-transform:none;letter-spacing:0}
+#fin39[hidden]{display:none !important}
+#fin39 p{margin:0}
+#fin39 .f39-t{font-weight:700;font-size:.85rem}
+#fin39 .f39-m{margin-top:1px}
+#fin39 .f39-n{font-size:1.45rem;font-weight:800;line-height:1.15}
+#fin39 .f39-s{font-size:.85rem;color:#3d4653}
+#fin39 .f39-d{margin-top:1px;font-size:.88rem}
+#fin39 .f39-dn{font-weight:800}
+#fin39 .f39-dn.piu{color:#b3261e}#fin39 .f39-dn.meno{color:#1f56a8}
+#fin39 .f39-p{display:block;font-size:.8rem;color:#3d4653}
+#fin39 .f39-b{display:flex;gap:6px;margin-top:5px}
+#fin39 button{font:inherit;font-size:.88rem;min-height:44px;min-width:44px;padding:0 8px;border:2px solid var(--accento);border-radius:8px;background:#fff;color:var(--accento);font-weight:700;cursor:pointer}
+#fin39 #f39-det{flex:3 1 0;background:var(--accento);color:#fff}
+#fin39 #f39-x{flex:2 1 0}
+#fin39 button:focus-visible{outline:3px solid #1f4e79;outline-offset:2px}
+
+:root{
+  color-scheme: dark;
+  --fondo:#000000; --carta:#0e0e0e; --carta2:#121212; --testo:#f2efe9; --tenue:#b5aea6; --linea:#2a2a2a; --linea2:#3a3a3a;
+  --accento:#ff8a4c; --sulaccento:#000000; --link:#ffb27a; --focus:#ffd23f; --accento-chiaro:#1c140f;
+  --piu:#ff7a55; --meno:#7db4ff;
+  --font:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--fondo);color:var(--testo)}
+body{font-family:var(--font);line-height:1.5;padding-top:64px;overflow-x:hidden}
+a{color:var(--link)}
+*:focus-visible{outline:3px solid var(--focus) !important;outline-offset:2px}
+#testata41{position:fixed;top:0;left:0;right:0;height:64px;z-index:60;background:#000;border-bottom:1px solid var(--linea);display:flex;align-items:center;gap:16px;padding:0 24px}
+.marchio41{display:inline-flex;align-items:center;gap:10px;color:var(--testo);text-decoration:none;font-weight:600;font-size:1.3rem;letter-spacing:.01em;min-height:44px}
+.marchio41 svg{width:26px;height:26px;color:var(--accento);flex:none}
+.nav41{margin-left:auto;display:flex;align-items:center;gap:14px;min-width:0}
+.link41{color:var(--link);font-weight:500;text-decoration:none;padding:0 4px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
+.link41:hover{text-decoration:underline}
+.pillola45{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border:1px solid var(--accento);border-radius:999px;background:var(--accento);color:var(--sulaccento);font-weight:700;font-size:.95rem;text-decoration:none;white-space:nowrap}
+.contenitore45{max-width:1760px;margin:0 auto;padding:20px 24px 40px}
+h1{font-size:1.5rem;line-height:1.25;margin:0 0 8px}
+.testa45 .intro45{margin:0}
+h2{font-size:1.1rem;line-height:1.3;margin:0 0 8px}
+.intro45{margin:0 0 16px;max-width:62ch;color:var(--testo)}
+.griglia45{display:grid;grid-template-columns:minmax(0,1fr) 456px;grid-template-areas:"mappa testa" "mappa stag" "mappa vento" "mappa leg" "mappa .";grid-template-rows:auto auto auto auto 1fr;column-gap:24px;row-gap:16px;align-items:start}
+.testa45{grid-area:testa;min-width:0}
+.stag45{grid-area:stag}.vento-c{grid-area:vento}.leg-c{grid-area:leg}
+.colonna45{grid-area:mappa;min-width:0}
+#mappa45box{position:relative;width:min(100%,640px);aspect-ratio:854/994;margin:0 auto;background:#000;border:1px solid var(--linea2);border-radius:12px;overflow:hidden;touch-action:manipulation}
+#mappa45{position:absolute;inset:0;outline-offset:-3px}
+#tela45{display:block;width:100%;height:100%}
+#etichetta45{position:absolute;left:10px;top:10px;z-index:3;max-width:calc(100% - 20px);margin:0;padding:6px 12px;border-radius:999px;background:rgba(14,14,14,.9);border:1px solid var(--linea2);font-size:.9rem;font-weight:600;line-height:1.3;pointer-events:none}
+#x45{position:absolute;z-index:4;width:13px;height:13px;margin:-6.5px 0 0 -6.5px;pointer-events:none;display:none}
+#attrib45{position:absolute;left:6px;bottom:6px;z-index:3;margin:0;padding:2px 8px;border-radius:6px;background:rgba(0,0,0,.82);font-size:.78rem;line-height:1.3;color:var(--testo)}
+#attrib45{pointer-events:none}
+#attrib45 a{color:var(--link);pointer-events:auto}
+/* come passo 41: la finestrella e' scura */
+#fin39{background:var(--carta2);color:var(--testo);border:1px solid var(--linea2);box-shadow:0 4px 18px rgba(0,0,0,.7)}
+#fin39 .f39-s,#fin39 .f39-p{color:var(--tenue)}
+#fin39 .f39-dn.piu{color:var(--piu)}#fin39 .f39-dn.meno{color:var(--meno)}
+#fin39 button{background:var(--carta2);color:var(--accento);border:2px solid var(--accento)}
+.carta45{background:var(--carta);border:1px solid var(--linea2);border-radius:16px;padding:20px}
+.etichetta45{display:block;margin:0 0 8px;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tenue)}
+.segmenti45{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:0;border:0}
+.stag45 .segmenti45{margin:0}
+.segmenti45 button{font:inherit;font-size:.95rem;min-height:44px;min-width:44px;padding:0 16px;border:1px solid var(--accento);border-radius:999px;background:transparent;color:var(--accento);font-weight:600;cursor:pointer}
+.segmenti45 button[aria-pressed="true"]{background:var(--accento);color:var(--sulaccento)}
+.legenda45{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.legenda45 li{display:flex;align-items:center;gap:12px;font-size:.95rem}
+.legenda45 .campione{flex:none;width:34px;height:16px;border-radius:3px;display:inline-block}
+.legenda45 .linea{height:0;border-top-width:4px;border-top-style:solid;border-radius:0;background:none}
+.legenda45 .tratteggio{border-top-style:dashed}
+.legenda45 small{display:block;color:var(--tenue);font-size:.85rem}
+.vento45 p{margin:0 0 6px}
+.vento45 .grande45{font-size:1.15rem;font-weight:700}
+.piccolo45{font-size:.85rem;color:var(--tenue)}
+.fonti45{margin-top:24px;max-width:90ch}
+.fonti45 ul{margin:0;padding-left:1.2rem}
+.fonti45 li{margin:0 0 8px}
+#carico45{margin:0;padding:12px 0;color:var(--tenue)}
+@media (min-width:1000px){
+  #mappa45box{width:min(100%,640px,max(320px,calc((100vh - 104px) * .859)))}
+}
+@media (max-width:999px){
+  body{padding-top:56px}
+  #testata41{height:56px;padding:0 8px;gap:6px}
+  .marchio41{font-size:1.05rem;gap:0}
+  .marchio41 svg{display:none}
+  .link41{display:none}
+  .nav41{gap:6px}
+  .pillola45{padding:0 12px;font-size:.88rem}
+  .contenitore45{padding:12px 12px 32px}
+  .griglia45{grid-template-columns:minmax(0,1fr);grid-template-areas:"testa" "stag" "mappa" "vento" "leg";grid-template-rows:auto;row-gap:16px}
+  /* passo 46: come nella pagina principale, fasce libere da 28 px ai lati della mappa e mai piu' alta dello schermo */
+  #mappa45box{width:min(calc(100% - 32px),calc((100vh - 209px) * .859));max-width:640px;margin-left:auto;margin-right:auto;border-radius:12px;border:1px solid var(--linea2)}
+  #etichetta45{font-size:.88rem}
+}
+</style>
+</head>
+<body>
+<header id="testata41" role="banner">
+  <a class="marchio41" href="mappa-v1.html" aria-label="Rilievo, pagina della mappa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 17c3-1 4-4 8-4s5 3 8 3 3-1 4-2"/><path d="M2 12c3-1 4-5 8-5s5 4 8 4 3-1 4-2"/><path d="M2 7c3-1 4-4 8-4s5 3 8 3 3-1 4-2"/></svg><span>Rilievo</span></a>
+  <nav class="nav41" aria-label="Scelte principali">
+    <a class="pillola45" href="mappa-v1.html">Torna alla mappa</a>
+    <a class="link41" href="metodo.html">Metodo e limiti</a>
+  </nav>
+</header>
+<main class="contenitore45">
+  <div class="griglia45">
+    <div class="testa45">
+      <h1 id="tit45">Cosa fa caldo o fresco a Reggio</h1>
+      <p class="intro45">Questa è una mappa semplificata della città. Mostra ciò che cambia di più la temperatura: gli edifici, il verde, gli alberi, l'acqua, le strade e il vento. Tocca la mappa per vedere la temperatura di un punto.</p>
+    </div>
+    <section class="carta45 stag45" aria-labelledby="tit-stag45">
+      <span class="etichetta45" id="tit-stag45">Stagione</span>
+      <div class="segmenti45" id="stagioni45" role="group" aria-labelledby="tit-stag45"></div>
+    </section>
+    <div class="colonna45">
+      <div id="mappa45box">
+        <div id="mappa45" tabindex="0" role="group" aria-label="Mappa di Reggio. Con le frecce sposti il punto, con Invio vedi la temperatura.">
+          <canvas id="tela45" role="img" aria-label="Mappa semplificata di Reggio: edifici, parchi e prati, alberi, fiumi e canali, strade principali e vento."></canvas>
+        </div>
+        <p id="etichetta45"></p>
+        <svg id="x45" viewBox="0 0 13 13" aria-hidden="true"><path d="M1.5 1.5l10 10M11.5 1.5l-10 10" stroke="#000" stroke-width="4.2" stroke-linecap="round"/><path d="M1.5 1.5l10 10M11.5 1.5l-10 10" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+        <p id="attrib45">© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL)</p>
+      </div>
+      <p id="carico45" role="status">Sto caricando la mappa…</p>
+    </div>
+    <section class="carta45 vento-c" aria-labelledby="tit-vento45">
+      <span class="etichetta45" id="tit-vento45">Vento</span>
+      <div class="vento45" id="vento45" aria-live="polite"></div>
+    </section>
+    <section class="carta45 leg-c" aria-labelledby="tit-leg45">
+      <span class="etichetta45" id="tit-leg45">Che cosa si vede</span>
+      <ul class="legenda45">
+        <li><span class="campione" style="background:#ff8a4c"></span>Edifici</li>
+        <li><span class="campione" style="background:#c5e063"></span>Parchi e prati</li>
+        <li><span class="campione" style="background:#1ea86b"></span>Alberi</li>
+        <li><span class="campione" style="background:#3fa7ff"></span>Fiumi e canali</li>
+        <li><span class="campione linea" style="border-top-color:#ffd23f"></span>Strada principale alberata</li>
+        <li><span class="campione linea" style="border-top-color:#c77dff"></span>Strada principale non alberata</li>
+        <li><span class="campione linea tratteggio" style="border-top-color:#9aa6b2"></span><span>Strada principale non nota<small>Non c'è una fonte per sapere se ha gli alberi.</small></span></li>
+        <li><span class="campione" style="background:transparent;border:2px solid #f2efe9;border-radius:50%;width:22px;height:22px"></span>Freccia del vento: da dove soffia</li>
+      </ul>
+    </section>
+  </div>
+  <section class="fonti45" aria-labelledby="tit-fonti45">
+    <h2 id="tit-fonti45">Fonti e licenze</h2>
+    <ul id="fonti45"></ul>
+  </section>
+</main>
+<script>
+
+(function(){
+'use strict';
+var $ = function(i){ return document.getElementById(i); };
+var STAG = ['primavera', 'estate', 'autunno', 'inverno'], NOMI = {primavera:'Primavera', estate:'Estate', autunno:'Autunno', inverno:'Inverno'};
+var COL = {sfondo:'#000000', prati:'#c5e063', alberi:[30, 168, 107], acqua:'#3fa7ff', edifici:'#ff8a4c', alb:'#ffd23f', non:'#c77dff', nota:'#9aa6b2', vento:'#f2efe9'};
+var S = {stagione:'estate', punto:null, M:null, E:null, V:null, FIN:null, path:{}, off:null, W:0, H:0};
+// ---------- dati: si caricano solo quando la pagina si apre
+function carica(file, fatto){ var s = document.createElement('script'); s.src = 'laboratorio/' + file; s.onload = fatto; s.onerror = function(){ $('carico45').textContent = 'Non riesco a caricare la mappa. Riprova più tardi.'; }; document.head.appendChild(s); }
+// ---------- decodifica: numeri interi a lunghezza variabile con segno, in base64
+function bytes(b64){ var s = atob(b64), a = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return a; }
+function Lettore(a){ this.a = a; this.p = 0; }
+Lettore.prototype.n = function(){ var r = 0, m = 1, b; do { b = this.a[this.p++]; r += (b & 127) * m; m *= 128; } while (b & 128); return (r % 2 === 0) ? r / 2 : -(r + 1) / 2; };
+function leggiFeat(b64){ var L = new Lettore(bytes(b64)), out = []; while (L.p < L.a.length) { var nr = L.n(), rings = []; for (var r = 0; r < nr; r++) { var np = L.n(), pts = new Float32Array(np * 2), x = 0, y = 0; for (var i = 0; i < np; i++) { if (i === 0) { x = L.n(); y = L.n(); } else { x += L.n(); y += L.n(); } pts[i * 2] = x; pts[i * 2 + 1] = y; } rings.push(pts); } out.push(rings); } return out; }
+function leggiInt(b64){ var L = new Lettore(bytes(b64)), out = []; while (L.p < L.a.length) out.push(L.n()); return out; }
+function tracciato(feats, chiudi, scelta){ var P = new Path2D(); feats.forEach(function(rings, k){ if (scelta && !scelta(k)) return; rings.forEach(function(pts){ P.moveTo(pts[0], pts[1]); for (var i = 2; i < pts.length; i += 2) P.lineTo(pts[i], pts[i + 1]); if (chiudi) P.closePath(); }); }); return P; }
+function preparaMappa(){
+  var M = window.LAB45_MAPPA, E = window.LAB45_EDIFICI; S.M = M; S.E = E;
+  S.path.edifici = tracciato(leggiFeat(E.g), true);
+  S.path.verde = tracciato(leggiFeat(M.verde), true);
+  var ac = leggiFeat(M.acqua_linee), cl = leggiInt(M.acqua_classi);
+  S.path.acqua = {}; [1, 2, 3, 4].forEach(function(c){ S.path.acqua[c] = tracciato(ac, false, function(k){ return cl[k] === c; }); });
+  S.path.acquaAree = tracciato(leggiFeat(M.acqua_aree), true);
+  var st = leggiFeat(M.strade), sc = leggiInt(M.strade_stati); S.path.strade = {};
+  [1, 2, 3].forEach(function(c){ S.path.strade[c] = tracciato(st, false, function(k){ return sc[k] === c; }); });
+  // alberi: una maschera da 854 x 994 pixel (10 m), colorata una volta sola
+  var L = new Lettore(bytes(M.alberi_rle)), H = L.n(), W = L.n(), off = document.createElement('canvas'); off.width = W; off.height = H;
+  var cx = off.getContext('2d'), img = cx.createImageData(W, H), d = img.data;
+  for (var r = 0; r < H; r++) { var nr = L.n(), x = 0; for (var q = 0; q < nr; q++) { x += L.n(); var len = L.n(); for (var k = x; k < x + len; k++) { var o = (r * W + k) * 4; d[o] = COL.alberi[0]; d[o + 1] = COL.alberi[1]; d[o + 2] = COL.alberi[2]; d[o + 3] = 255; } x += len; } }
+  cx.putImageData(img, 0, 0); S.off = off;
+}
+// ---------- disegno
+function disegna(){
+  var box = $('mappa45box'), cv = $('tela45'), r = box.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
+  var W = Math.max(1, Math.round(r.width)), H = Math.max(1, Math.round(r.height));
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); S.W = W; S.H = H;
+  var c = cv.getContext('2d'), M = S.M, U = M.U, sc = W / (M.W * U) * dpr;
+  c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = COL.sfondo; c.fillRect(0, 0, cv.width, cv.height);
+  c.setTransform(sc, 0, 0, sc, 0, 0); c.lineJoin = 'round'; c.lineCap = 'round';
+  c.fillStyle = COL.prati; c.fill(S.path.verde, 'evenodd');
+  c.setTransform(1, 0, 0, 1, 0, 0); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high'; c.drawImage(S.off, 0, 0, cv.width, cv.height);
+  c.setTransform(sc, 0, 0, sc, 0, 0);
+  c.fillStyle = COL.acqua; c.fill(S.path.acquaAree, 'evenodd');
+  c.strokeStyle = COL.acqua; [[1, 3.2], [2, 2.2], [3, 1.6], [4, 1.1]].forEach(function(q){ c.lineWidth = q[1] * dpr / sc; c.stroke(S.path.acqua[q[0]]); });
+  c.fillStyle = COL.edifici; c.fill(S.path.edifici, 'evenodd');
+  c.lineWidth = 2.6 * dpr / sc; c.strokeStyle = COL.alb; c.stroke(S.path.strade[1]);
+  c.lineWidth = 2.2 * dpr / sc; c.strokeStyle = COL.non; c.stroke(S.path.strade[2]);
+  c.lineWidth = 1.6 * dpr / sc; c.strokeStyle = COL.nota; c.setLineDash([6 * dpr / sc, 4 * dpr / sc]); c.stroke(S.path.strade[3]); c.setLineDash([]);
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  freccia(c, dpr, W);
+  posizionaPunto();
+}
+// freccia del vento: in alto a destra, dentro un cerchio; la punta va dove il vento va, la coda sta da dove arriva
+function freccia(c, dpr, W){
+  var v = S.V.stagioni[S.stagione], R = Math.max(30, Math.min(42, W * 0.1)), cx = (W - R - 12) * dpr, cy = (R + 12) * dpr, rr = R * dpr;
+  c.save(); c.translate(cx, cy);
+  c.fillStyle = 'rgba(0,0,0,.82)'; c.strokeStyle = COL.vento; c.lineWidth = 1.5 * dpr; c.beginPath(); c.arc(0, 0, rr, 0, Math.PI * 2); c.fill(); c.stroke();
+  c.fillStyle = COL.vento; c.font = '700 ' + Math.round(11 * dpr) + 'px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('N', 0, -rr + 9 * dpr);
+  c.rotate((v.gradi + 180) * Math.PI / 180);                   // verso dove va il vento (0 = su)
+  var L = rr * 0.62, a = rr * 0.26;
+  c.lineWidth = 3.2 * dpr; c.lineCap = 'round'; c.lineJoin = 'round'; c.strokeStyle = COL.vento; c.fillStyle = COL.vento;
+  c.beginPath(); c.moveTo(0, L); c.lineTo(0, -L + a * 0.6); c.stroke();
+  c.beginPath(); c.moveTo(0, -L - a * 0.35); c.lineTo(-a, -L + a * 1.0); c.lineTo(a, -L + a * 1.0); c.closePath(); c.fill();
+  c.restore();
+}
+// ---------- stagione, vento, etichetta
+function fmt(n, d){ return n.toFixed(d).replace('.', ','); }
+function testoVento(){
+  var v = S.V.stagioni[S.stagione], n = NOMI[S.stagione];
+  $('vento45').innerHTML = '<p class="grande45">Vento in ' + (S.stagione === 'autunno' ? 'autunno' : S.stagione === 'inverno' ? 'inverno' : S.stagione === 'primavera' ? 'primavera' : 'estate') + '</p>' +
+    '<p>Soffia più spesso da <strong>' + v.da_nome + '</strong> (per il ' + Math.round(v.frequenza_pct) + ' % delle ore).</p>' +
+    '<p>Velocità media: <strong>' + fmt(v.velocita_ms, 1) + ' m/s</strong>.</p>' +
+    '<p class="piccolo45">Dati della centralina Arpae di Reggio. Anni dal 2006 al 2025. Giorni con dati: ' + v.giorni_validi + ' su ' + v.giorni_totali + '.</p>';
+  $('etichetta45').textContent = 'Reggio · ' + n + ' · vento da ' + v.da_nome;
+}
+function creaStagioni(){
+  var g = $('stagioni45'); g.innerHTML = '';
+  STAG.forEach(function(s){ var b = document.createElement('button'); b.type = 'button'; b.textContent = NOMI[s]; b.setAttribute('data-stagione', s); b.setAttribute('aria-pressed', s === S.stagione ? 'true' : 'false');
+    b.addEventListener('click', function(){ S.stagione = s; Array.prototype.forEach.call(g.children, function(x){ x.setAttribute('aria-pressed', x.getAttribute('data-stagione') === s ? 'true' : 'false'); }); testoVento(); disegna(); finestrella(); }); g.appendChild(b); });
+}
+// ---------- punto toccato e finestrella (stessi testi della pagina principale, letti da laboratorio/finestrella.js)
+function cellaDi(fx, fy){ var F = S.FIN; var col = Math.min(F.colonne - 1, Math.max(0, Math.floor(fx * F.colonne))), riga = Math.min(F.righe - 1, Math.max(0, Math.floor(fy * F.righe))); return riga * F.colonne + col; }
+function posizionaPunto(){
+  var x = $('x45'); if (!S.punto) { x.style.display = 'none'; return; }
+  x.style.display = 'block'; x.style.left = (S.punto.fx * S.W) + 'px'; x.style.top = (S.punto.fy * S.H) + 'px';
+}
+function finestrella(){
+  var e = $('fin39'); if (!S.punto) { if (e) e.hidden = true; return; }
+  var F = S.FIN, st = F.stagioni[S.stagione], c = st.celle[cellaDi(S.punto.fx, S.punto.fy)];
+  if (!e) {
+    e = document.createElement('div'); e.id = 'fin39'; e.setAttribute('role', 'group'); e.setAttribute('aria-label', 'Risultato per il punto scelto');
+    e.innerHTML = '<p class="f39-t" id="f39-t"></p><p class="f39-m" id="f39-m"></p><p class="f39-d" id="f39-d"></p><div class="f39-b"><button type="button" id="f39-x">Chiudi</button></div>';
+    e.querySelector('#f39-x').addEventListener('click', function(){ chiudi(true); });
+    $('mappa45box').appendChild(e);
+  }
+  e.querySelector('#f39-t').textContent = st.titolo;
+  var pm = e.querySelector('#f39-m'); pm.innerHTML = '<span class="f39-n"></span> <span class="f39-s"></span>';
+  var pd = e.querySelector('#f39-d'); pd.innerHTML = '';
+  if (!c) { pm.firstChild.textContent = 'Qui non ci sono dati'; pm.lastChild.textContent = ''; }
+  else {
+    pm.firstChild.textContent = c[0]; pm.lastChild.textContent = c[1];
+    if (c[2]) {
+      var a = document.createElement('span'); a.className = 'f39-dn ' + c[3]; a.textContent = c[2]; pd.appendChild(a); pd.appendChild(document.createTextNode(' rispetto al 1986-2006'));
+      var p = document.createElement('span'); p.className = 'f39-p'; p.textContent = c[4]; pd.appendChild(p);
+    } else pd.textContent = c[5];
+  }
+  e.hidden = false; poni(e);
+}
+function poni(e){
+  var W = S.W, H = S.H, M = 6, G = 12, px = S.punto.fx * W, py = S.punto.fy * H;
+  e.style.visibility = 'hidden'; e.style.left = '0px'; e.style.top = '0px';
+  var w = e.offsetWidth, h = e.offsetHeight, x = Math.max(M, Math.min(W - w - M, px - w / 2)), y;
+  if (py - G - h >= M) y = py - G - h; else if (py + G + h <= H - M) y = py + G; else y = Math.max(M, Math.min(H - h - M, py - h / 2));
+  e.style.left = Math.round(x) + 'px'; e.style.top = Math.round(y) + 'px'; e.style.visibility = '';
+}
+function chiudi(fuoco){ var e = $('fin39'); if (e) e.hidden = true; S.punto = null; posizionaPunto(); if (fuoco) $('mappa45').focus({preventScroll:true}); }
+function scegli(fx, fy){ S.punto = {fx:Math.max(0, Math.min(1, fx)), fy:Math.max(0, Math.min(1, fy))}; posizionaPunto(); finestrella(); }
+function eventi(){
+  var m = $('mappa45'), giu = null;
+  m.addEventListener('pointerdown', function(e){ giu = {x:e.clientX, y:e.clientY}; });
+  m.addEventListener('pointerup', function(e){
+    if (e.target.closest && e.target.closest('#fin39')) return;
+    var g = giu; giu = null; if (!g || Math.abs(e.clientX - g.x) + Math.abs(e.clientY - g.y) > 6) return;
+    var r = m.getBoundingClientRect(); scegli((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height);
+  });
+  $('mappa45box').addEventListener('pointerup', function(e){ if (e.target.closest && e.target.closest('#fin39')) e.stopPropagation(); });
+  m.addEventListener('keydown', function(e){
+    var F = S.FIN, dx = 1 / F.colonne, dy = 1 / F.righe, p = S.punto || {fx:0.5 - dx / 2, fy:0.5 - dy / 2}, k = e.key;
+    if (k === 'ArrowLeft') scegli(p.fx - dx, p.fy); else if (k === 'ArrowRight') scegli(p.fx + dx, p.fy); else if (k === 'ArrowUp') scegli(p.fx, p.fy - dy); else if (k === 'ArrowDown') scegli(p.fx, p.fy + dy);
+    else if (k === 'Enter' || k === ' ') scegli(p.fx, p.fy); else if (k === 'Escape') { chiudi(false); return; } else return;
+    e.preventDefault();
+  });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && $('fin39') && !$('fin39').hidden) chiudi(true); });
+  document.addEventListener('pointerdown', function(e){ var f = $('fin39'); if (!f || f.hidden) return; if (e.target.closest('#mappa45box') || e.target.closest('#fin39')) return; chiudi(false); }, true);
+  var t = null; window.addEventListener('resize', function(){ clearTimeout(t); t = setTimeout(function(){ disegna(); if (S.punto) finestrella(); }, 80); });
+}
+function fonti(){
+  var o = S.M.osm;
+  $('fonti45').innerHTML =
+    '<li>Edifici, parchi e prati, fiumi e canali, strade e alberi singoli: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, licenza ODbL 1.0. Dati di OpenStreetMap del ' + o.estratto_il.slice(8, 10) + '/' + o.estratto_il.slice(5, 7) + '/' + o.estratto_il.slice(0, 4) + '.</li>' +
+    '<li>Alberi (le zone con alberi): © ESA WorldCover project / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium, licenza CC BY 4.0. Zanaga et al. 2022, ESA WorldCover 10 m 2021 v200, <a href="https://doi.org/10.5281/zenodo.7254221">https://doi.org/10.5281/zenodo.7254221</a>.</li>' +
+    '<li>Vento: misure della centralina «Reggio nell\'Emilia urbana», © Arpae Emilia-Romagna, licenza CC BY 4.0, elaborate dal progetto (2006-2025).</li>' +
+    '<li>Temperature nella finestrella: centraline © Arpae Emilia-Romagna (CC BY 4.0); Eraclito (ARPAE); ERA5-Land. Sono stime. <a href="metodo.html#aria-2m">Come è stimata l\'aria</a> · <a href="metodo.html#fonte-arpae-osservati">Fonti e licenze</a>.</li>' +
+    '<li>Le strade «non note» sono quelle per cui non abbiamo una fonte che dica se hanno gli alberi.</li>';
+}
+function avvia(){
+  S.V = window.LAB45_VENTO; S.FIN = window.LAB45_FIN;
+  preparaMappa(); creaStagioni(); testoVento(); fonti(); $('carico45').hidden = true; disegna(); eventi();
+  window.LAB45 = {stato:S, disegna:disegna, scegli:scegli};
+}
+var file = ['edifici.js', 'mappa.js', 'vento.js', 'finestrella.js'], n = 0;
+file.forEach(function(f){ carica(f, function(){ if (++n === file.length) avvia(); }); });
+})();
+
+</script>
+</body>
+</html>

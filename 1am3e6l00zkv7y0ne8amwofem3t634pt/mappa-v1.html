@@ -573,6 +573,58 @@ body{padding-top:64px}
 
 /* passo 44: la barra della legenda dell'aria della Provincia si scurisce come lo strato dei colori sulla mappa (il fattore e' quello del cursore «Colori sulla mappa») */
 body.prov-aria44 #semplice-scala .scala-barra{filter:brightness(var(--op44,.9))}
+
+/* passo 45: pulsante «Sperimentazione» nella barra (collegamento alla pagina nuova) */
+.sper45{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--accento);border-radius:999px;color:var(--accento);font-weight:600;font-size:.95rem;text-decoration:none;white-space:nowrap;flex:none}
+.sper45 svg{width:20px;height:20px;flex:none}
+.sper45:hover{background:var(--accento-chiaro)}
+@media (max-width:1199px){
+  /* fino a 1199 px la barra non ha spazio per la scritta: resta l'icona da 44 px (la scritta e' per i lettori di schermo) */
+  .sper45{width:44px;min-width:44px;padding:0}
+  .sper45 span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+}
+@media (max-width:399px){
+  /* con il pulsante in piu' la barra a 360 px non ci stava: spazi e margini dei pulsanti un po' piu' stretti (stessi pulsanti, stessi testi, sempre da 44 px) */
+  #testata41{gap:3px;padding:0 6px}
+  #testata41 .nav41{gap:3px}
+  #testata41 .scelta-luogo,#testata41 .scelta-tipo{gap:3px}
+  #testata41 .scelta-luogo button{padding:0 6px;font-size:.82rem;min-width:44px}
+  .marchio41{font-size:.95rem}
+}
+
+/* ===== passo 46: smartphone (solo sotto i 1000 px) ===== */
+@media (max-width:999px){
+  :root{--stag46:60px;--h46:0px;--pb46:16px}
+  html,body{overscroll-behavior-y:auto}
+  body{padding-top:calc(56px + var(--stag46)) !important;padding-bottom:calc(var(--pb46) + env(safe-area-inset-bottom,0px)) !important}
+  /* 1) stagioni fisse sotto la barra */
+  #stagioni41{position:fixed;top:56px;left:0;right:0;z-index:55;display:block;background:#000;border-bottom:1px solid var(--linea);padding:6px 12px;margin:0}
+  #stagioni41 .gruppo{margin:0}
+  #stagioni41 .gruppo>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  #stagioni41 .segmenti{margin:0}
+  #stagioni41 .segmenti button{min-height:44px}
+  /* 2) foglio: nascosto finche' non c'e' un punto; altezza libera */
+  #pannello41{display:none !important;transform:none !important;transition:none !important;max-height:85vh !important;max-height:min(85dvh,calc(100dvh - 56px - var(--stag46) - 8px)) !important;height:var(--h46);bottom:0;z-index:45;
+    padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;overflow:hidden}
+  html.fg46-on #pannello41{display:flex !important}
+  #testa41{display:flex !important;align-items:center;gap:8px;min-height:44px;padding:4px 12px 0;touch-action:none;cursor:grab}
+  #maniglia41{flex:1 1 auto;display:block;height:44px;margin:0 !important;background:none !important;position:relative;touch-action:none}
+  #maniglia41::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:5px;margin:-2px 0 0 -22px;border-radius:3px;background:var(--tenue)}
+  #apri41{flex:none;width:auto !important;min-width:44px;padding:0 14px;min-height:44px}
+  #apri41 .chev41{transform:rotate(180deg) !important}
+  #pannello41 #riep41{display:none !important}
+  #pannello41.riep46 #riep41{display:block !important}
+  #pannello41.riep46 #corpo41{display:none !important}
+  #corpo41{overscroll-behavior:auto !important}
+  /* pulsante «Scheda» quando il foglio e' nascosto e c'e' un punto */
+  #scheda46{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:45;align-items:center;justify-content:center;gap:8px;
+    min-height:44px;min-width:112px;padding:0 20px;font:inherit;font-weight:700;font-size:.95rem;color:var(--sulaccento);background:var(--accento);border:1px solid var(--accento);border-radius:999px;box-shadow:0 4px 16px rgba(0,0,0,.7);cursor:pointer}
+  html.fg46-btn #scheda46{display:inline-flex}
+  /* la mappa non e' mai alta quanto lo schermo: sotto restano le strisce dove il dito fa scorrere la pagina */
+  /* fasce libere ai lati della mappa (28 px a destra e a sinistra): li' il dito fa sempre scorrere la pagina, anche quando la mappa riempie tutta la parte visibile */
+  .semplice-griglia .mappa-box{max-height:none;width:calc(100% - 32px);margin-left:auto;margin-right:auto;border-radius:12px;border:1px solid var(--linea2)}
+}
+@media (min-width:1000px){#scheda46{display:none !important}}
 </style>
 </head>
 <body>
@@ -5435,6 +5487,8 @@ window.addEventListener('resize', function(){
     var nav = nuovo('nav', null, 'nav41'); nav.setAttribute('aria-label', 'Scelte principali');
     nav.appendChild(luogo); nav.appendChild(tipo);
     var lk = nuovo('a', null, 'link41'); lk.href = 'metodo.html'; lk.textContent = 'Metodo e limiti'; nav.appendChild(lk);
+    var sp45 = nuovo('a', null, 'sper45'); sp45.href = 'laboratorio.html'; sp45.setAttribute('aria-label', 'Sperimentazione'); sp45.title = 'Sperimentazione';
+    sp45.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6.2L4.6 18.2A2 2 0 0 0 6.3 21h11.4a2 2 0 0 0 1.7-2.8L14 9.2V3"/><path d="M7.5 15h9"/></svg><span>Sperimentazione</span>'; nav.appendChild(sp45);
     th.appendChild(a); th.appendChild(nav); document.body.insertBefore(th, document.body.firstChild);
     // icone sottili nei pulsanti Aria / Suolo (il testo resta quello di prima)
     [['tipo-aria', IC.aria], ['tipo-suolo', IC.suolo]].forEach(function(x){
@@ -5468,7 +5522,7 @@ window.addEventListener('resize', function(){
       P.st.appendChild(grp);
       if (com.parentNode !== P.sx) P.sx.insertBefore(com, P.sx.firstChild);
       chiudi(false); document.documentElement.classList.add('tel41'); document.documentElement.classList.remove('pc41');
-      P.corpo.inert = !S.aperto; P.dx.setAttribute('role', 'dialog'); P.dx.setAttribute('aria-modal', 'false');
+      P.corpo.inert = window.FOGLIO46 ? false : !S.aperto; P.dx.setAttribute('role', 'dialog'); P.dx.setAttribute('aria-modal', 'false');
     } else {
       com.insertBefore(grp, com.firstChild);
       if (com.parentNode !== P.corpo) P.corpo.insertBefore(com, P.corpo.firstChild);
@@ -5554,6 +5608,7 @@ window.addEventListener('resize', function(){
 
   // ---- foglio: apri / chiudi
   function apri(chi){
+    if (MQ.matches && window.FOGLIO46) { window.FOGLIO46.apri(); return; }
     if (!MQ.matches || S.aperto) return;
     S.aperto = true; S.opener = chi || document.activeElement; P.dx.classList.add('aperto41'); P.corpo.inert = false;
     P.btn.setAttribute('aria-expanded', 'true'); $('apri41-t').textContent = 'Chiudi';
@@ -5569,6 +5624,7 @@ window.addEventListener('resize', function(){
     var t = $('tit-scheda-semplice'); if (t) { t.setAttribute('tabindex', '-1'); setTimeout(function(){ t.focus({preventScroll:true}); }, RID.matches ? 0 : 280); }
   }
   function chiudi(rendiFocus){
+    if (MQ.matches && window.FOGLIO46) { window.FOGLIO46.chiudi(); return; }
     if (!S.aperto && P.dx && !P.dx.classList.contains('aperto41')) { if (P.corpo && MQ.matches) P.corpo.inert = true; return; }
     S.aperto = false; P.dx.classList.remove('aperto41'); if (MQ.matches) P.corpo.inert = true;
     P.btn.setAttribute('aria-expanded', 'false'); $('apri41-t').textContent = 'Apri la scheda';
@@ -5576,16 +5632,9 @@ window.addEventListener('resize', function(){
     S.opener = null;
   }
   function eventi(){
-    P.btn.addEventListener('click', function(){ if (S.trascinato) { S.trascinato = false; return; } if (S.aperto) chiudi(true); else apri(P.btn); });
-    // trascinamento: giu' chiude, su apre
+    P.btn.addEventListener('click', function(){ if (MQ.matches && window.FOGLIO46) return; if (S.trascinato) { S.trascinato = false; return; } if (S.aperto) chiudi(true); else apri(P.btn); });
+    // trascinamento: sotto i 1000 px lo fa il passo 46 (foglio con altezza libera); sopra i 1000 px non c'e' foglio
     var y0 = null, mosso = false;
-    P.testa.addEventListener('pointerdown', function(e){ if (!MQ.matches) return; y0 = e.clientY; mosso = false; });
-    window.addEventListener('pointermove', function(e){ if (y0 === null) return; var dy = e.clientY - y0; if (Math.abs(dy) > 10) mosso = true; });
-    window.addEventListener('pointerup', function(e){
-      if (y0 === null) return; var dy = e.clientY - y0; y0 = null;
-      if (Math.abs(dy) >= 40) { S.trascinato = mosso; if (dy > 0 && S.aperto) chiudi(true); else if (dy < 0 && !S.aperto) apri(P.btn); setTimeout(function(){ S.trascinato = false; }, 350); }
-    });
-    window.addEventListener('pointercancel', function(){ y0 = null; });
     // «Vedi dettagli» della finestrella apre il foglio
     document.addEventListener('click', function(e){ var b = e.target.closest && e.target.closest('#f39-det'); if (b && MQ.matches) apri(b); }, true);
     // Esc chiude il foglio (la finestrella ha il suo gestore)
@@ -5605,6 +5654,128 @@ window.addEventListener('resize', function(){
     if (costruisci()) { dispon(); riepilogo(); eventi(); window.FOGLIO41 = {apri:function(){ apri(P.btn); }, chiudi:function(){ chiudi(true); }, aperto:function(){ return S.aperto; }, punto:puntoScelto}; setTimeout(function(){ limita(); misura(); }, 400); return; }
     if (++tent < 200) setTimeout(prova, 50);
   })();
+})();
+</script>
+<script>
+// ===== passo 46: stagioni fisse e foglio mobile (solo sotto i 1000 px) (prova_passo46_v1.py) =====
+(function(){
+  var $ = function(i){ return document.getElementById(i); };
+  var MQ = window.matchMedia('(max-width: 999px)');
+  var RID = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var S = {h:0, ultima:0, punto:false, nascostoDaUtente:false, drag:null, pronto:false};
+  var R = document.documentElement;
+  function vh(){ return Math.round((window.visualViewport && window.visualViewport.height) || window.innerHeight); }
+  function stagH(){ var e = $('stagioni41'); return e ? Math.round(e.getBoundingClientRect().height) : 60; }
+  function maxH(){ var v = vh(); return Math.max(120, Math.min(Math.round(v * (v < 500 ? 0.5 : 0.85)), v - 56 - stagH() - 8)); }   // in orizzontale (schermo basso) al massimo il 50 %: resta spazio per far scorrere la pagina
+  function standard(){ var v = vh(); return v < 500 ? Math.min(maxH(), Math.max(140, Math.round(v * 0.4))) : Math.max(230, Math.min(maxH(), Math.round(v * 0.38))); }   // in orizzontale (schermo basso) il foglio parte piu' basso, per lasciare spazio alla pagina
+  var SONDA = null;
+  function inset(){   // area di sicurezza in basso (iPhone con indicatore di Home): 0 sugli schermi senza
+    if (!SONDA) { SONDA = document.createElement('div'); SONDA.setAttribute('aria-hidden', 'true'); SONDA.style.cssText = 'position:fixed;left:0;bottom:0;width:1px;height:0;visibility:hidden;pointer-events:none;padding-bottom:env(safe-area-inset-bottom,0px)'; document.body.appendChild(SONDA); }
+    return Math.round(parseFloat(getComputedStyle(SONDA).paddingBottom) || 0);
+  }
+  function haPunto(){
+    var A = window.ARIA69 && ARIA69.A, G = window.AREA33;
+    try { if (G && G.vertici && G.vertici().length) return true; } catch (e) {}
+    if (A && A.tipo === 'aria') return !!A.toccato;
+    var sc = $('scheda-semplice-testo'); if (!sc) return false;
+    var t = sc.textContent || ''; return t.length > 30 && !/^\s*Tocca un punto/.test(t);
+  }
+  function imposta(h, daUtente){
+    var P = $('pannello41'); if (!P) return;
+    if (!MQ.matches) {   // computer: nessun segno del passo 46
+      R.classList.remove('fg46-on', 'fg46-btn'); P.classList.remove('riep46'); P.style.removeProperty('height');
+      R.style.removeProperty('--h46'); R.style.removeProperty('--pb46'); return;
+    }
+    var m = maxH(); h = Math.max(0, Math.min(m, Math.round(h)));
+    if (h >= 40 && h < 52 + inset()) h = Math.min(m, 52 + inset());   // passo 47: il foglio visibile non e' mai piu' basso della maniglia (4 px di margine + 44 px + 1 px di bordo + 3 di respiro) piu' l'area di sicurezza in basso, cosi' la maniglia non finisce sotto l'indicatore di Home
+    S.h = h; if (h >= 40 && !S.drag) S.ultima = h;
+    var visibile = MQ.matches && S.punto && h >= 40, bottone = MQ.matches && S.punto && h < 40;
+    if (h < 40 && daUtente) S.nascostoDaUtente = true;
+    if (visibile) { S.nascostoDaUtente = false; }
+    R.classList.toggle('fg46-on', visibile); R.classList.toggle('fg46-btn', bottone);
+    R.style.setProperty('--h46', (visibile ? h : 0) + 'px');
+    P.classList.toggle('riep46', visibile && h < 260);
+    P.style.setProperty('height', visibile ? h + 'px' : '0px');
+    R.style.setProperty('--pb46', (visibile ? h + 16 : bottone ? 72 : 16) + 'px');
+    var c = $('corpo41'); if (c) c.inert = false;   // nascosto = display:none (fuori da tastiera e lettori di schermo), non serve inert
+    var b = $('apri41-t'); if (b) b.textContent = 'Nascondi';
+    var ab = $('apri41'); if (ab) { ab.setAttribute('aria-expanded', visibile ? 'true' : 'false'); ab.setAttribute('aria-label', 'Nascondi la scheda'); }
+    var mg = $('maniglia41'); if (mg) { mg.setAttribute('role', 'slider'); mg.setAttribute('aria-label', 'Altezza della scheda'); mg.setAttribute('aria-orientation', 'vertical'); mg.setAttribute('tabindex', '0'); mg.setAttribute('aria-valuemin', '0'); mg.setAttribute('aria-valuemax', String(m)); mg.setAttribute('aria-valuenow', String(visibile ? h : 0)); mg.removeAttribute('aria-hidden'); }
+  }
+  function mostraPunto(){
+    // la pagina scorre finche' il punto sta fra le stagioni e il foglio (stesso scopo del passo 41)
+    var pt = window.FOGLIO41 && FOGLIO41.punto && FOGLIO41.punto(); if (!pt) return;
+    var P = $('pannello41'), top = P ? P.getBoundingClientRect().top : vh(), alto = 56 + stagH() + 8;
+    if (!R.classList.contains('fg46-on')) top = vh() - 72;
+    var sotto = pt.y + 18 - (top - 10);
+    if (sotto > 0) window.scrollBy({top:sotto, behavior:RID.matches ? 'auto' : 'smooth'});
+    else if (pt.y - 18 < alto) window.scrollBy({top:pt.y - 18 - alto, behavior:RID.matches ? 'auto' : 'smooth'});
+  }
+  function aggiorna(){
+    if (!$('pannello41')) return;
+    var era = S.punto; S.punto = MQ.matches && haPunto();
+    var st = stagH(); if (st > 20) R.style.setProperty('--stag46', st + 'px');
+    if (S.punto && !era) { if (!S.nascostoDaUtente) imposta(S.ultima >= 40 ? S.ultima : standard(), false); else imposta(0, false); setTimeout(mostraPunto, 120); }
+    else if (!S.punto && era) { S.nascostoDaUtente = false; S.ultima = 0; imposta(0, false); }
+    else imposta(S.h > maxH() ? maxH() : S.h, false);
+    mappe();
+  }
+  // la mappa non e' mai alta quanto lo schermo: si restringe (resta centrata); a destra e a sinistra il dito fa scorrere la pagina
+  function mappe(){
+    ['aria-box', 'det-box', 'prov-box'].forEach(function(id){
+      var b = $(id); if (!b) return;
+      ['width', 'max-width', 'margin-left', 'margin-right'].forEach(function(p){ if (b.getAttribute('data-m46')) b.style.removeProperty(p); });
+      b.removeAttribute('data-m46');
+      if (!MQ.matches) return;
+      var r = b.getBoundingClientRect(); if (r.width < 50 || r.height < 50) return;
+      var riserva = vh() < 500 ? 40 : 96, cap = vh() - 56 - stagH() - riserva;
+      if (r.height > cap && cap > 120) {
+        var w = Math.round(cap * r.width / r.height);
+        b.setAttribute('data-m46', '1');
+        b.style.setProperty('width', w + 'px', 'important'); b.style.setProperty('max-width', w + 'px', 'important');
+        b.style.setProperty('margin-left', 'auto', 'important'); b.style.setProperty('margin-right', 'auto', 'important');
+      }
+    });
+  }
+  function costruisci(){
+    var P = $('pannello41'), t = $('testa41'), ap = $('apri41'); if (!P || !t || !ap || !$('stagioni41') || $('scheda46')) return !!$('scheda46');
+    var bt = document.createElement('button'); bt.type = 'button'; bt.id = 'scheda46'; bt.textContent = 'Scheda'; bt.setAttribute('aria-label', 'Mostra la scheda del punto');
+    document.body.appendChild(bt);
+    bt.addEventListener('click', function(){ S.nascostoDaUtente = false; imposta(S.ultima >= 40 ? S.ultima : standard(), false); setTimeout(mostraPunto, 60); try { var tt = $('tit-scheda-semplice'); if (tt) { tt.setAttribute('tabindex', '-1'); tt.focus({preventScroll:true}); } } catch (e) {} });
+    ap.addEventListener('click', function(ev){ if (!MQ.matches) return; ev.stopImmediatePropagation(); imposta(0, true); try { bt.focus({preventScroll:true}); } catch (e) {} }, true);
+    // trascinamento dalla maniglia (tocco, penna o mouse): altezza libera, nessuno scatto obbligato
+    t.addEventListener('pointerdown', function(e){
+      if (!MQ.matches || (e.target.closest && e.target.closest('#apri41'))) return;
+      S.drag = {y:e.clientY, h:S.h, id:e.pointerId}; try { t.setPointerCapture(e.pointerId); } catch (x) {}
+    });
+    t.addEventListener('pointermove', function(e){ if (!S.drag || e.pointerId !== S.drag.id) return; imposta(S.drag.h + (S.drag.y - e.clientY), false); e.preventDefault(); });
+    function fine(e){ if (!S.drag) return; var d = S.drag; S.drag = null; try { t.releasePointerCapture(d.id); } catch (x) {}
+      if (S.h < 40) { if (d.h >= 40) S.ultima = d.h; imposta(0, true); } else { imposta(S.h, true); setTimeout(mostraPunto, 60); } }
+    t.addEventListener('pointerup', fine); t.addEventListener('pointercancel', fine);
+    // tastiera sulla maniglia: frecce su/giu' cambiano l'altezza di 40 px, Invio la porta alla scheda piena, Esc la nasconde
+    t.addEventListener('keydown', function(e){
+      var h = S.h, k = e.key; if (e.target.id !== 'maniglia41') return;
+      if (k === 'ArrowUp') imposta(h + 40, true); else if (k === 'ArrowDown') imposta(h - 40, true); else if (k === 'Home') imposta(maxH(), true); else if (k === 'End') imposta(0, true); else return;
+      e.preventDefault();
+    });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && R.classList.contains('fg46-on') && !($('fin39') && !$('fin39').hidden)) { imposta(0, true); try { bt.focus({preventScroll:true}); } catch (x) {} } });
+    window.addEventListener('resize', function(){ aggiorna(); });
+    window.addEventListener('orientationchange', function(){ setTimeout(aggiorna, 250); });
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', function(){ aggiorna(); });
+    (MQ.addEventListener ? MQ.addEventListener.bind(MQ, 'change') : MQ.addListener.bind(MQ))(function(){ aggiorna(); });
+    // il foglio si apre/chiude al riepilogo e a «Vedi dettagli»: vedi FOGLIO46
+    window.FOGLIO46 = {
+      apri:function(){ if (!MQ.matches || !S.punto) return; S.nascostoDaUtente = false; imposta(Math.max(S.h, Math.min(maxH(), Math.round(vh() * 0.7))), false); setTimeout(mostraPunto, 60); try { var tt = $('tit-scheda-semplice'); if (tt) { tt.setAttribute('tabindex', '-1'); tt.focus({preventScroll:true}); } } catch (e) {} },
+      chiudi:function(){ if (!MQ.matches) return; if (S.h > 0 && S.h < 40) imposta(0, false); },
+      altezza:function(){ return S.h; }, massima:maxH, nascondi:function(){ imposta(0, true); }, mostra:function(h){ S.nascostoDaUtente = false; imposta(h || standard(), false); },
+      punto:function(){ return S.punto; }, stato:S, aggiorna:aggiorna
+    };
+    setInterval(aggiorna, 400);
+    aggiorna();
+    return true;
+  }
+  var tent = 0;
+  (function prova(){ if (costruisci()) return; if (++tent < 300) setTimeout(prova, 60); })();
 })();
 </script>
 </body>
